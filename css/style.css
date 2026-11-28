@@ -748,3 +748,67 @@ blockquote footer {
   .card-sources { font-size: 0.78rem; }
   .feedback-form { padding: 1.1rem 0.95rem 1rem; }
 }
+
+/* Book summary pages */
+.card-summary {
+  margin: 0.7rem 0 0;
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.card-summary a {
+  color: var(--burgundy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(180, 150, 100, 0.45);
+}
+.card-summary a:hover { border-bottom-color: var(--burgundy); }
+.detail-main { min-width: 0; }
+.edition-note {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.prose .summary-heading {
+  font-family: "Cinzel", serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gilt);
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(180, 150, 100, 0.35);
+}
+.chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chapter-list li {
+  padding: 0.9rem 0 0.35rem;
+  border-bottom: 1px solid rgba(180, 150, 100, 0.2);
+}
+.chapter-list li:last-child { border-bottom: 0; }
+.chapter-list h3 {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-weight: 600;
+  font-size: 1.22rem;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.chapter-list p { margin: 0 0 0.6rem; }
+.prose .summary-note {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 1.4rem;
+}
+.back-link-bottom { margin-top: 1.6rem; }
+@media (min-width: 721px) {
+  .book-detail .detail-cover { position: sticky; top: 1.5rem; }
+}
+@media (max-width: 720px) {
+  .prose p { font-size: 1.04rem; }
+  .chapter-list h3 { font-size: 1.12rem; }
+}
