@@ -6,6 +6,7 @@
   <meta name="description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
   <title>Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Recovered Pages — new books" href="feed.xml">
 </head>
 <body>
   <header class="site-header">
@@ -14,6 +15,10 @@
       <h1 class="site-title">Recovered Pages</h1>
       <div class="ornament" aria-hidden="true"><svg class="fleuron" viewBox="0 0 40 18" width="32" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" d="M1.5 9h9.2M29.3 9h9.2"/><path fill="currentColor" d="M20 1.1c-1.7 3.3-4.6 5.3-8.2 5.7 3.6.3 6.3 2.3 8.2 6 1.9-3.7 4.6-5.7 8.2-6C24.6 6.4 21.7 4.4 20 1.1z"/><circle cx="20" cy="7.15" r="1.05" fill="currentColor"/></svg></div>
       <p class="mission">Classic public-domain books, recovered and freshly typeset, free forever</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html" class="is-current" aria-current="page">Library</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
   </header>
 
@@ -679,6 +684,27 @@
     </div>
   </main>
 
+
+  <section class="updates" id="updates" aria-labelledby="updates-heading">
+    <div class="wrap">
+      <div class="updates-box">
+        <h2 id="updates-heading">New books</h2>
+        <p>New books are added to the library from time to time. The simplest way to hear about them is the RSS feed, which any feed reader can follow.</p>
+        <div class="updates-actions">
+          <a class="btn btn-pdf" href="feed.xml">RSS feed</a>
+          <button class="btn btn-epub" type="button" data-copy-feed>Copy feed address</button>
+        </div>
+        <p class="feed-copied" hidden>Feed address copied.</p>
+        <!-- Email signup is left hidden until a mailing-list endpoint is connected. Do not point it at the typo feedback form. -->
+        <form class="updates-email" hidden method="post">
+          <label for="updates-email">Email</label>
+          <input id="updates-email" type="email" name="email" autocomplete="email">
+          <button type="submit">Notify me of new books</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="feedback" id="feedback">
     <div class="wrap feedback-inner">
       <h2>Feedback &amp; Suggestions</h2>
@@ -753,11 +779,20 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>Recovered Pages</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Library</a>
+        <a href="about.html">About</a>
+        <a href="index.html#feedback">Feedback</a>
+        <a href="feed.xml">RSS</a>
+        <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats</a>
+      </nav>
       <p>The original texts on this site are in the public domain.</p>
       <p class="small">Freshly typeset editions in book-style 6×9 PDF and EPUB.</p>
+      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerPolicy="unsafe-url" width="0" height="0" alt="">
     </div>
   </footer>
 
+  <script src="js/site.js" defer></script>
   <script>
     (function () {
       var buttons = document.querySelectorAll(".filter-btn");
