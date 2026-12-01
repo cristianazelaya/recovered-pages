@@ -6,7 +6,6 @@
   <meta name="description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
   <title>Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="alternate" type="application/atom+xml" title="Recovered Pages — new books" href="feed.xml">
 </head>
 <body>
   <header class="site-header">
@@ -22,18 +21,29 @@
     </div>
   </header>
 
-  <nav class="filters wrap" aria-label="Filter by category">
-    <button class="filter-btn is-active" type="button" data-filter="all">All</button>
-    <button class="filter-btn" type="button" data-filter="theology">Theology</button>
-    <button class="filter-btn" type="button" data-filter="church-history">Church History</button>
-    <button class="filter-btn" type="button" data-filter="history">History</button>
-    <button class="filter-btn" type="button" data-filter="fiction">Fiction</button>
-  </nav>
+  <div class="library-tools wrap">
+    <nav class="filters" aria-label="Filter by category">
+      <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+      <button class="filter-btn" type="button" data-filter="theology">Theology</button>
+      <button class="filter-btn" type="button" data-filter="church-history">Church History</button>
+      <button class="filter-btn" type="button" data-filter="history">History</button>
+      <button class="filter-btn" type="button" data-filter="fiction">Fiction</button>
+    </nav>
+    <div class="sort">
+      <label for="sort-books">Sort by</label>
+      <select id="sort-books">
+        <option value="author" selected>Author (A–Z)</option>
+        <option value="title">Title (A–Z)</option>
+        <option value="year-asc">Year (oldest first)</option>
+        <option value="year-desc">Year (newest first)</option>
+      </select>
+    </div>
+  </div>
 
   <main class="library wrap">
     <div class="book-grid">
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Alexander, Archibald" data-work="Evidences of the Christian Religion" data-volume="0" data-year="1832">
         <a class="cover-link" href="books/alexander.html"><img src="images/covers/alexander.jpg" alt="Cover of The Evidences of the Christian Religion" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/alexander.html">The Evidences of the Christian Religion</a></h2>
@@ -50,7 +60,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="1" data-year="1872">
         <a class="cover-link" href="books/anderson.html"><img src="images/covers/anderson.jpg" alt="Cover of Missions to the Oriental Churches, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/anderson.html">Missions to the Oriental Churches, Vol. I</a></h2>
@@ -67,7 +77,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="2" data-year="1872">
         <a class="cover-link" href="books/anderson2.html"><img src="images/covers/anderson2.jpg" alt="Cover of Missions to the Oriental Churches, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/anderson2.html">Missions to the Oriental Churches, Vol. II</a></h2>
@@ -84,7 +94,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="history">
+      <article class="card" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="1" data-year="1882">
         <a class="cover-link" href="books/bancroft1.html"><img src="images/covers/bancroft1.jpg" alt="Cover of History of Central America, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft1.html">History of Central America, Vol. I</a></h2>
@@ -101,7 +111,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="history">
+      <article class="card" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="2" data-year="1883">
         <a class="cover-link" href="books/bancroft2.html"><img src="images/covers/bancroft2.jpg" alt="Cover of History of Central America, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft2.html">History of Central America, Vol. II</a></h2>
@@ -118,7 +128,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="history">
+      <article class="card" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="3" data-year="1887">
         <a class="cover-link" href="books/bancroft3.html"><img src="images/covers/bancroft3.jpg" alt="Cover of History of Central America, Vol. III" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft3.html">History of Central America, Vol. III</a></h2>
@@ -135,7 +145,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Blanco White, Joseph" data-work="Practical and Internal Evidence against Catholicism" data-volume="0" data-year="1826">
         <a class="cover-link" href="books/blanco.html"><img src="images/covers/blanco.jpg" alt="Cover of Practical and Internal Evidence against Catholicism" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/blanco.html">Practical and Internal Evidence against Catholicism</a></h2>
@@ -152,7 +162,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="history">
+      <article class="card" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="1" data-year="1900">
         <a class="cover-link" href="books/burke1.html"><img src="images/covers/burke1.jpg" alt="Cover of A History of Spain, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/burke1.html">A History of Spain, Vol. I</a></h2>
@@ -169,7 +179,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="history">
+      <article class="card" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="2" data-year="1900">
         <a class="cover-link" href="books/burke2.html"><img src="images/covers/burke2.jpg" alt="Cover of A History of Spain, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/burke2.html">A History of Spain, Vol. II</a></h2>
@@ -186,7 +196,25 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Chiniquy, Charles" data-work="Fifty Years in the Church of Rome" data-volume="0" data-year="1886">
+        <a class="cover-link" href="books/chiniquy.html"><img src="images/covers/chiniquy.jpg" alt="Cover of Fifty Years in the Church of Rome" width="480" height="768" loading="lazy"></a>
+        <div class="card-body">
+          <h2 class="card-title"><a href="books/chiniquy.html">Fifty Years in the Church of Rome</a></h2>
+          <p class="card-author">Charles Chiniquy</p>
+          <p class="card-meta">Church History · 1886</p>
+          <p class="card-sources"><span>Source: <a href="https://archive.org/details/fiftyyearsinchur00chin" target="_blank" rel="noopener noreferrer">Internet Archive</a></span></p>
+          <p class="card-desc">Charles Chiniquy’s autobiography of his life as a French-Canadian priest who left the Roman Catholic Church and became a Presbyterian minister. He recounts his priesthood in Quebec, his temperance work, the St. Anne colony in Illinois, his conflict with Bishop O’Regan, and his later charges about Rome and the Civil War, including Lincoln’s assassination. Newly typeset from the 1886 Revell edition with printer’s errors corrected and the original illustrations restored.</p>
+          <div class="downloads">
+            <a class="btn btn-pdf" href="https://github.com/cristianazelaya/recovered-pages/releases/download/books-v1/Chiniquy-Fifty-Years-in-the-Church-of-Rome.pdf" aria-label="Download Fifty Years in the Church of Rome as PDF">PDF</a>
+            <a class="btn btn-epub" href="https://github.com/cristianazelaya/recovered-pages/releases/download/books-v1/Chiniquy-Fifty-Years-in-the-Church-of-Rome.epub" aria-label="Download Fifty Years in the Church of Rome as EPUB">EPUB</a>
+          </div>
+          <p class="card-summary"><a href="books/chiniquy.html">Read summary</a></p>
+          <p class="card-feedback"><a href="?book=chiniquy#feedback">Report a typo / feedback</a></p>
+        </div>
+      </article>
+
+
+      <article class="card" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity in Turkey" data-volume="0" data-year="1854">
         <a class="cover-link" href="books/dwightturkey.html"><img src="images/covers/dwightturkey.jpg" alt="Cover of Christianity in Turkey" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dwightturkey.html">Christianity in Turkey</a></h2>
@@ -203,7 +231,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity Revived in the East" data-volume="0" data-year="1850">
         <a class="cover-link" href="books/dwightrevived.html"><img src="images/covers/dwightrevived.jpg" alt="Cover of Christianity Revived in the East" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dwightrevived.html">Christianity Revived in the East</a></h2>
@@ -220,7 +248,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Edgar, Samuel" data-work="Variations of Popery" data-volume="0" data-year="1831">
         <a class="cover-link" href="books/edgar.html"><img src="images/covers/edgar.jpg" alt="Cover of The Variations of Popery" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/edgar.html">The Variations of Popery</a></h2>
@@ -237,7 +265,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Elliott, Charles" data-work="Delineation of Roman Catholicism" data-volume="0" data-year="1842">
         <a class="cover-link" href="books/elliott.html"><img src="images/covers/elliott.jpg" alt="Cover of Delineation of Roman Catholicism" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/elliott.html">Delineation of Roman Catholicism</a></h2>
@@ -254,7 +282,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Faber, George Stanley" data-work="Difficulties of Romanism in Respect to Evidence" data-volume="0" data-year="1853">
         <a class="cover-link" href="books/faber.html"><img src="images/covers/faber.jpg" alt="Cover of The Difficulties of Romanism in Respect to Evidence" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/faber.html">The Difficulties of Romanism in Respect to Evidence</a></h2>
@@ -271,7 +299,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Giustiniani, L." data-work="Papal Rome As It Is, by a Roman" data-volume="0" data-year="1843">
         <a class="cover-link" href="books/giustiniani.html"><img src="images/covers/giustiniani.jpg" alt="Cover of Papal Rome As It Is, by a Roman" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/giustiniani.html">Papal Rome As It Is, by a Roman</a></h2>
@@ -288,7 +316,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Guericke, Henry E. F." data-work="Manual of Church History" data-volume="0" data-year="1870">
         <a class="cover-link" href="books/guericke.html"><img src="images/covers/guericke.jpg" alt="Cover of A Manual of Church History" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/guericke.html">A Manual of Church History</a></h2>
@@ -305,7 +333,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Hopkins, John Henry" data-work="Church of Rome in Her Primitive Purity" data-volume="0" data-year="1837">
         <a class="cover-link" href="books/hopkins.html"><img src="images/covers/hopkins.jpg" alt="Cover of The Church of Rome in Her Primitive Purity" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hopkins.html">The Church of Rome in Her Primitive Purity</a></h2>
@@ -322,7 +350,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="history">
+      <article class="card" data-category="history" data-author="Hume, Martin A. S." data-work="Spanish People" data-volume="0" data-year="1901">
         <a class="cover-link" href="books/hume.html"><img src="images/covers/hume.jpg" alt="Cover of The Spanish People" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hume.html">The Spanish People</a></h2>
@@ -339,7 +367,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Kenrick, Peter Richard" data-work="Inside View of the Vatican Council" data-volume="0" data-year="1871">
         <a class="cover-link" href="books/bacon.html"><img src="images/covers/bacon.jpg" alt="Cover of An Inside View of the Vatican Council" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bacon.html">An Inside View of the Vatican Council</a></h2>
@@ -356,7 +384,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="King, Jonas" data-work="Oriental Church and the Latin" data-volume="0" data-year="1865">
         <a class="cover-link" href="books/king.html"><img src="images/covers/king.jpg" alt="Cover of The Oriental Church and the Latin" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/king.html">The Oriental Church and the Latin</a></h2>
@@ -373,7 +401,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Littledale, Richard Frederick" data-work="Plain Reasons against Joining the Church of Rome" data-volume="0" data-year="1890">
         <a class="cover-link" href="books/littledale.html"><img src="images/covers/littledale.jpg" alt="Cover of Plain Reasons against Joining the Church of Rome" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/littledale.html">Plain Reasons against Joining the Church of Rome</a></h2>
@@ -390,7 +418,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Majlisi, Muhammad Baqir" data-work="Life and Religion of Mohammed" data-volume="0" data-year="1850">
         <a class="cover-link" href="books/majlisi.html"><img src="images/covers/majlisi.jpg" alt="Cover of The Life and Religion of Mohammed" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/majlisi.html">The Life and Religion of Mohammed</a></h2>
@@ -407,7 +435,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Mcrie, Thomas" data-work="Reformation in Italy in the Sixteenth Century" data-volume="0" data-year="1827">
         <a class="cover-link" href="books/mcrie.html"><img src="images/covers/mcrie.jpg" alt="Cover of The Reformation in Italy in the Sixteenth Century" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/mcrie.html">The Reformation in Italy in the Sixteenth Century</a></h2>
@@ -424,7 +452,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Monk, Maria" data-work="Awful Disclosures and Six Months in a Convent" data-volume="0" data-year="1836">
         <a class="cover-link" href="books/monk.html"><img src="images/covers/monk.jpg" alt="Cover of Awful Disclosures and Six Months in a Convent" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/monk.html">Awful Disclosures and Six Months in a Convent</a></h2>
@@ -441,7 +469,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Murray, Nicholas" data-work="Letters to the Right Rev. John Hughes" data-volume="0" data-year="1855">
         <a class="cover-link" href="books/murray.html"><img src="images/covers/murray.jpg" alt="Cover of Letters to the Right Rev. John Hughes" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/murray.html">Letters to the Right Rev. John Hughes</a></h2>
@@ -458,7 +486,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="1" data-year="1888">
         <a class="cover-link" href="books/platina1.html"><img src="images/covers/platina1.jpg" alt="Cover of The Lives of the Popes, Vol. I" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/platina1.html">The Lives of the Popes, Vol. I</a></h2>
@@ -475,7 +503,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="2" data-year="1888">
         <a class="cover-link" href="books/platina2.html"><img src="images/covers/platina2.jpg" alt="Cover of The Lives of the Popes, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/platina2.html">The Lives of the Popes, Vol. II</a></h2>
@@ -492,7 +520,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Prime, E. D. G." data-work="Forty Years in the Turkish Empire" data-volume="0" data-year="1876">
         <a class="cover-link" href="books/goodell.html"><img src="images/covers/goodell.jpg" alt="Cover of Forty Years in the Turkish Empire" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/goodell.html">Forty Years in the Turkish Empire</a></h2>
@@ -509,7 +537,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Rycaut, Paul" data-work="Continuation of the Lives of the Popes" data-volume="0" data-year="1685">
         <a class="cover-link" href="books/rycaut.html"><img src="images/covers/rycaut.jpg" alt="Cover of A Continuation of the Lives of the Popes" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/rycaut.html">A Continuation of the Lives of the Popes</a></h2>
@@ -527,7 +555,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Schaff, David S." data-work="Our Fathers’ Faith and Ours" data-volume="0" data-year="1928">
         <a class="cover-link" href="books/schaff.html"><img src="images/covers/schaff.jpg" alt="Cover of Our Fathers’ Faith and Ours" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/schaff.html">Our Fathers’ Faith and Ours</a></h2>
@@ -544,7 +572,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Seymour, M. Hobart" data-work="Mornings among the Jesuits at Rome" data-volume="0" data-year="1850">
         <a class="cover-link" href="books/seymour.html"><img src="images/covers/seymour.jpg" alt="Cover of Mornings among the Jesuits at Rome" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/seymour.html">Mornings among the Jesuits at Rome</a></h2>
@@ -561,7 +589,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Smyth, Thomas" data-work="Prelatical Doctrine of Apostolical Succession Examined" data-volume="0" data-year="1841">
         <a class="cover-link" href="books/smyth.html"><img src="images/covers/smyth.jpg" alt="Cover of The Prelatical Doctrine of Apostolical Succession Examined" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/smyth.html">The Prelatical Doctrine of Apostolical Succession Examined</a></h2>
@@ -578,7 +606,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="church-history">
+      <article class="card" data-category="church-history" data-author="Watchman" data-work="History of Popery" data-volume="0" data-year="1834">
         <a class="cover-link" href="books/popery.html"><img src="images/covers/popery.jpg" alt="Cover of A History of Popery" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/popery.html">A History of Popery</a></h2>
@@ -595,7 +623,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="1" data-year="1882">
         <a class="cover-link" href="books/wherry1.html"><img src="images/covers/wherry1.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry1.html">A Comprehensive Commentary on the Qurán, Vol. I</a></h2>
@@ -613,7 +641,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="2" data-year="1884">
         <a class="cover-link" href="books/wherry2.html"><img src="images/covers/wherry2.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry2.html">A Comprehensive Commentary on the Qurán, Vol. II</a></h2>
@@ -630,7 +658,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="3" data-year="1885">
         <a class="cover-link" href="books/wherry3.html"><img src="images/covers/wherry3.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. III" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry3.html">A Comprehensive Commentary on the Qurán, Vol. III</a></h2>
@@ -647,7 +675,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="theology">
+      <article class="card" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="4" data-year="1886">
         <a class="cover-link" href="books/wherry4.html"><img src="images/covers/wherry4.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. IV" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry4.html">A Comprehensive Commentary on the Qurán, Vol. IV</a></h2>
@@ -664,7 +692,7 @@
         </div>
       </article>
 
-      <article class="card" data-category="fiction">
+      <article class="card" data-category="fiction" data-author="Wright, Julia McNair" data-work="Priest and Nun" data-volume="0" data-year="1870">
         <a class="cover-link" href="books/wright.html"><img src="images/covers/wright.jpg" alt="Cover of Priest and Nun" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wright.html">Priest and Nun</a></h2>
@@ -688,18 +716,14 @@
   <section class="updates" id="updates" aria-labelledby="updates-heading">
     <div class="wrap">
       <div class="updates-box">
-        <h2 id="updates-heading">New books</h2>
-        <p>New books are added to the library from time to time. The simplest way to hear about them is the RSS feed, which any feed reader can follow.</p>
-        <div class="updates-actions">
-          <a class="btn btn-pdf" href="feed.xml">RSS feed</a>
-          <button class="btn btn-epub" type="button" data-copy-feed>Copy feed address</button>
-        </div>
-        <p class="feed-copied" hidden>Feed address copied.</p>
-        <!-- Email signup is left hidden until a mailing-list endpoint is connected. Do not point it at the typo feedback form. -->
-        <form class="updates-email" hidden method="post">
+        <h2 id="updates-heading">Email updates</h2>
+        <p>Get an email when new books are added. No spam; unsubscribe anytime.</p>
+        <form class="updates-email" action="https://buttondown.com/api/emails/embed-subscribe/recoveredpages" method="post" target="popupwindow">
           <label for="updates-email">Email</label>
-          <input id="updates-email" type="email" name="email" autocomplete="email">
-          <button type="submit">Notify me of new books</button>
+          <div class="updates-email-row">
+            <input id="updates-email" type="email" name="email" autocomplete="email" required>
+            <button class="btn btn-pdf" type="submit">Subscribe</button>
+          </div>
         </form>
       </div>
     </div>
@@ -726,6 +750,7 @@
             <option value="blanco">Practical and Internal Evidence against Catholicism (Joseph Blanco White, 1826)</option>
             <option value="burke1">A History of Spain, Vol. I (Ulick Ralph Burke, 1900)</option>
             <option value="burke2">A History of Spain, Vol. II (Ulick Ralph Burke, 1900)</option>
+            <option value="chiniquy">Fifty Years in the Church of Rome (Charles Chiniquy, 1886)</option>
             <option value="dwightturkey">Christianity in Turkey (H. G. O. Dwight, 1854)</option>
             <option value="dwightrevived">Christianity Revived in the East (H. G. O. Dwight, 1850)</option>
             <option value="edgar">The Variations of Popery (Samuel Edgar, 1831)</option>
@@ -783,7 +808,6 @@
         <a href="index.html">Library</a>
         <a href="about.html">About</a>
         <a href="index.html#feedback">Feedback</a>
-        <a href="feed.xml">RSS</a>
         <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats</a>
       </nav>
       <p>The original texts on this site are in the public domain.</p>
@@ -796,17 +820,67 @@
   <script>
     (function () {
       var buttons = document.querySelectorAll(".filter-btn");
-      var cards = document.querySelectorAll(".card");
+      var grid = document.querySelector(".book-grid");
+      var sortSel = document.getElementById("sort-books");
+      var activeFilter = "all";
+
+      function cards() {
+        return Array.prototype.slice.call(grid.querySelectorAll(".card"));
+      }
+
+      function cmpStr(a, b) {
+        return a.localeCompare(b, "en", { sensitivity: "base", numeric: true });
+      }
+
+      function vol(card) {
+        return parseInt(card.getAttribute("data-volume") || "0", 10) || 0;
+      }
+
+      function year(card) {
+        return parseInt(card.getAttribute("data-year") || "0", 10) || 0;
+      }
+
+      function author(card) {
+        return card.getAttribute("data-author") || "";
+      }
+
+      function work(card) {
+        return card.getAttribute("data-work") || "";
+      }
+
+      function sortCards() {
+        var mode = sortSel ? sortSel.value : "author";
+        var list = cards();
+        list.sort(function (a, b) {
+          var byVol = vol(a) - vol(b);
+          var byWork = cmpStr(work(a), work(b));
+          var byAuthor = cmpStr(author(a), author(b));
+          if (mode === "title") return byWork || byVol || byAuthor;
+          if (mode === "year-asc") return (year(a) - year(b)) || byWork || byVol || byAuthor;
+          if (mode === "year-desc") return (year(b) - year(a)) || byWork || byVol || byAuthor;
+          return byAuthor || byWork || byVol;
+        });
+        list.forEach(function (card) { grid.appendChild(card); });
+      }
+
+      function applyFilter() {
+        cards().forEach(function (card) {
+          var show = activeFilter === "all" || card.getAttribute("data-category") === activeFilter;
+          card.style.display = show ? "" : "none";
+        });
+      }
+
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var filter = btn.getAttribute("data-filter");
+          activeFilter = btn.getAttribute("data-filter");
           buttons.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-          cards.forEach(function (card) {
-            var show = filter === "all" || card.getAttribute("data-category") === filter;
-            card.style.display = show ? "" : "none";
-          });
+          applyFilter();
         });
       });
+
+      if (sortSel) {
+        sortSel.addEventListener("change", sortCards);
+      }
 
       var sel = document.getElementById("feedback-book");
       var params = new URLSearchParams(window.location.search);

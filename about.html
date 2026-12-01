@@ -6,7 +6,6 @@
   <meta name="description" content="Why Recovered Pages exists: public-domain books, newly typeset and given away free as PDF and EPUB.">
   <title>About — Recovered Pages</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="alternate" type="application/atom+xml" title="Recovered Pages — new books" href="feed.xml">
 </head>
 <body>
   <header class="site-header">
@@ -36,18 +35,14 @@
   <section class="updates" id="updates" aria-labelledby="updates-heading">
     <div class="wrap">
       <div class="updates-box">
-        <h2 id="updates-heading">New books</h2>
-        <p>New books are added to the library from time to time. The simplest way to hear about them is the RSS feed, which any feed reader can follow.</p>
-        <div class="updates-actions">
-          <a class="btn btn-pdf" href="feed.xml">RSS feed</a>
-          <button class="btn btn-epub" type="button" data-copy-feed>Copy feed address</button>
-        </div>
-        <p class="feed-copied" hidden>Feed address copied.</p>
-        <!-- Email signup is left hidden until a mailing-list endpoint is connected. Do not point it at the typo feedback form. -->
-        <form class="updates-email" hidden method="post">
+        <h2 id="updates-heading">Email updates</h2>
+        <p>Get an email when new books are added. No spam; unsubscribe anytime.</p>
+        <form class="updates-email" action="https://buttondown.com/api/emails/embed-subscribe/recoveredpages" method="post" target="popupwindow">
           <label for="updates-email-about">Email</label>
-          <input id="updates-email-about" type="email" name="email" autocomplete="email">
-          <button type="submit">Notify me of new books</button>
+          <div class="updates-email-row">
+            <input id="updates-email-about" type="email" name="email" autocomplete="email" required>
+            <button class="btn btn-pdf" type="submit">Subscribe</button>
+          </div>
         </form>
       </div>
     </div>
@@ -71,7 +66,6 @@
         <a href="index.html">Library</a>
         <a href="about.html">About</a>
         <a href="index.html#feedback">Feedback</a>
-        <a href="feed.xml">RSS</a>
         <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats</a>
       </nav>
       <p>The original texts on this site are in the public domain.</p>
