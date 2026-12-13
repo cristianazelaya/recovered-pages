@@ -32,9 +32,9 @@
     <div class="sort">
       <label for="sort-books">Sort by</label>
       <select id="sort-books">
-        <option value="author" selected>Author (A–Z)</option>
+        <option value="author">Author (A–Z)</option>
         <option value="title">Title (A–Z)</option>
-        <option value="added-desc">Recently added (newest first)</option>
+        <option value="added-desc" selected>Recently added (newest first)</option>
         <option value="added-asc">Oldest added first</option>
       </select>
     </div>
@@ -1334,6 +1334,8 @@
 
       if (sortSel) {
         sortSel.addEventListener("change", sortCards);
+        // Apply the default sort (the selected option) on page load.
+        sortCards();
       }
 
       var sel = document.getElementById("feedback-book");
