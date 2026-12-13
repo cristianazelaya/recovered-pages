@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
+  <link rel="canonical" href="https://cristianazelaya.github.io/recovered-pages/">
+  <meta property="og:title" content="Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever">
+  <meta property="og:description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
+  <meta property="og:image" content="https://cristianazelaya.github.io/recovered-pages/images/og-image.jpg">
+  <meta property="og:url" content="https://cristianazelaya.github.io/recovered-pages/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Recovered Pages">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever">
+  <meta name="twitter:description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
+  <meta name="twitter:image" content="https://cristianazelaya.github.io/recovered-pages/images/og-image.jpg">
   <title>Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -40,10 +51,26 @@
     </div>
   </div>
 
+  <nav class="collections wrap" aria-labelledby="collections-label">
+    <p class="collections-label" id="collections-label">Browse by collection</p>
+    <div class="collection-chips">
+        <a class="collection-chip is-active" href="./" data-collection="">All collections</a>
+        <a class="collection-chip" href="?collection=spain-and-the-spanish-conquest" data-collection="spain-and-the-spanish-conquest">Spain and the Spanish Conquest</a>
+        <a class="collection-chip" href="?collection=the-inquisition" data-collection="the-inquisition">The Inquisition</a>
+        <a class="collection-chip" href="?collection=protestant-missions-to-the-eastern-churches" data-collection="protestant-missions-to-the-eastern-churches">Protestant Missions to the Eastern and Oriental Churches</a>
+        <a class="collection-chip" href="?collection=roman-catholicism-and-reformation-controversy" data-collection="roman-catholicism-and-reformation-controversy">Roman Catholicism and Reformation Controversy</a>
+        <a class="collection-chip" href="?collection=the-jesuits" data-collection="the-jesuits">The Jesuits</a>
+        <a class="collection-chip" href="?collection=islam-and-the-quran" data-collection="islam-and-the-quran">Islam and the Qurán</a>
+        <a class="collection-chip" href="?collection=church-history" data-collection="church-history">Church History</a>
+    </div>
+    <p class="collection-status" id="collection-status" role="status" aria-live="polite"></p>
+    <noscript><p class="collection-status">Choosing a collection needs JavaScript; every book is listed below.</p></noscript>
+  </nav>
+
   <main class="library wrap">
     <div class="book-grid">
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Alexander, Archibald" data-work="Evidences of the Christian Religion" data-volume="0" data-year="1832">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Alexander, Archibald" data-work="Evidences of the Christian Religion" data-volume="0" data-collections="" data-year="1832">
         <a class="cover-link" href="books/alexander.html"><img src="images/covers/alexander.jpg" alt="Cover of The Evidences of the Christian Religion" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/alexander.html">The Evidences of the Christian Religion</a></h2>
@@ -60,7 +87,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="1" data-year="1872">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="1" data-collections="protestant-missions-to-the-eastern-churches" data-year="1872">
         <a class="cover-link" href="books/anderson.html"><img src="images/covers/anderson.jpg" alt="Cover of Missions to the Oriental Churches, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/anderson.html">Missions to the Oriental Churches, Vol. I</a></h2>
@@ -77,7 +104,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="2" data-year="1872">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="2" data-collections="protestant-missions-to-the-eastern-churches" data-year="1872">
         <a class="cover-link" href="books/anderson2.html"><img src="images/covers/anderson2.jpg" alt="Cover of Missions to the Oriental Churches, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/anderson2.html">Missions to the Oriental Churches, Vol. II</a></h2>
@@ -94,7 +121,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="1" data-year="1882">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1882">
         <a class="cover-link" href="books/bancroft1.html"><img src="images/covers/bancroft1.jpg" alt="Cover of History of Central America, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft1.html">History of Central America, Vol. I</a></h2>
@@ -111,7 +138,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="2" data-year="1883">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1883">
         <a class="cover-link" href="books/bancroft2.html"><img src="images/covers/bancroft2.jpg" alt="Cover of History of Central America, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft2.html">History of Central America, Vol. II</a></h2>
@@ -128,7 +155,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="3" data-year="1887">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="3" data-collections="spain-and-the-spanish-conquest" data-year="1887">
         <a class="cover-link" href="books/bancroft3.html"><img src="images/covers/bancroft3.jpg" alt="Cover of History of Central America, Vol. III" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft3.html">History of Central America, Vol. III</a></h2>
@@ -145,7 +172,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Blanco White, Joseph" data-work="Practical and Internal Evidence against Catholicism" data-volume="0" data-year="1826">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Blanco White, Joseph" data-work="Practical and Internal Evidence against Catholicism" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1826">
         <a class="cover-link" href="books/blanco.html"><img src="images/covers/blanco.jpg" alt="Cover of Practical and Internal Evidence against Catholicism" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/blanco.html">Practical and Internal Evidence against Catholicism</a></h2>
@@ -162,7 +189,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Bourne, Edward Gaylord" data-work="Narratives of the Career of Hernando de Soto" data-volume="0" data-year="1904">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Bourne, Edward Gaylord" data-work="Narratives of the Career of Hernando de Soto" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1904">
         <a class="cover-link" href="books/bourne.html"><img src="images/covers/bourne.jpg" alt="Cover of Narratives of the Career of Hernando de Soto in the Conquest of Florida" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bourne.html">Narratives of the Career of Hernando de Soto in the Conquest of Florida</a></h2>
@@ -179,7 +206,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="1" data-year="1900">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1900">
         <a class="cover-link" href="books/burke1.html"><img src="images/covers/burke1.jpg" alt="Cover of A History of Spain, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/burke1.html">A History of Spain, Vol. I</a></h2>
@@ -196,7 +223,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="2" data-year="1900">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1900">
         <a class="cover-link" href="books/burke2.html"><img src="images/covers/burke2.jpg" alt="Cover of A History of Spain, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/burke2.html">A History of Spain, Vol. II</a></h2>
@@ -213,7 +240,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Chapman, Charles E." data-work="History of Spain" data-volume="0" data-year="1918">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Chapman, Charles E." data-work="History of Spain" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1918">
         <a class="cover-link" href="books/chapman.html"><img src="images/covers/chapman.jpg" alt="Cover of A History of Spain" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/chapman.html">A History of Spain</a></h2>
@@ -230,7 +257,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-30" data-category="church-history" data-author="Chiniquy, Charles" data-work="Fifty Years in the Church of Rome" data-volume="0" data-year="1886">
+      <article class="card" data-added="2026-11-30" data-category="church-history" data-author="Chiniquy, Charles" data-work="Fifty Years in the Church of Rome" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1886">
         <a class="cover-link" href="books/chiniquy.html"><img src="images/covers/chiniquy.jpg" alt="Cover of Fifty Years in the Church of Rome" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/chiniquy.html">Fifty Years in the Church of Rome</a></h2>
@@ -248,7 +275,7 @@
       </article>
 
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Chiniquy, Charles" data-work="Priest, the Woman and the Confessional" data-volume="0" data-year="1887">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Chiniquy, Charles" data-work="Priest, the Woman and the Confessional" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1887">
         <a class="cover-link" href="books/chiniquypriest.html"><img src="images/covers/chiniquypriest.jpg" alt="Cover of The Priest, the Woman and the Confessional" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/chiniquypriest.html">The Priest, the Woman and the Confessional</a></h2>
@@ -265,7 +292,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="1" data-year="1908">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1908">
         <a class="cover-link" href="books/bernal1.html"><img src="images/covers/bernal1.jpg" alt="Cover of The True History of the Conquest of New Spain, Vol. I" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bernal1.html">The True History of the Conquest of New Spain, Vol. I</a></h2>
@@ -282,7 +309,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="2" data-year="1910">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1910">
         <a class="cover-link" href="books/bernal2.html"><img src="images/covers/bernal2.jpg" alt="Cover of The True History of the Conquest of New Spain, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bernal2.html">The True History of the Conquest of New Spain, Vol. II</a></h2>
@@ -299,7 +326,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity in Turkey" data-volume="0" data-year="1854">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity in Turkey" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1854">
         <a class="cover-link" href="books/dwightturkey.html"><img src="images/covers/dwightturkey.jpg" alt="Cover of Christianity in Turkey" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dwightturkey.html">Christianity in Turkey</a></h2>
@@ -316,7 +343,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity Revived in the East" data-volume="0" data-year="1850">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity Revived in the East" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1850">
         <a class="cover-link" href="books/dwightrevived.html"><img src="images/covers/dwightrevived.jpg" alt="Cover of Christianity Revived in the East" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dwightrevived.html">Christianity Revived in the East</a></h2>
@@ -333,7 +360,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Edgar, Samuel" data-work="Variations of Popery" data-volume="0" data-year="1831">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Edgar, Samuel" data-work="Variations of Popery" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1831">
         <a class="cover-link" href="books/edgar.html"><img src="images/covers/edgar.jpg" alt="Cover of The Variations of Popery" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/edgar.html">The Variations of Popery</a></h2>
@@ -350,7 +377,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Elliott, Charles" data-work="Delineation of Roman Catholicism" data-volume="0" data-year="1842">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Elliott, Charles" data-work="Delineation of Roman Catholicism" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1842">
         <a class="cover-link" href="books/elliott.html"><img src="images/covers/elliott.jpg" alt="Cover of Delineation of Roman Catholicism" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/elliott.html">Delineation of Roman Catholicism</a></h2>
@@ -367,7 +394,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Faber, George Stanley" data-work="Difficulties of Romanism in Respect to Evidence" data-volume="0" data-year="1853">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Faber, George Stanley" data-work="Difficulties of Romanism in Respect to Evidence" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1853">
         <a class="cover-link" href="books/faber.html"><img src="images/covers/faber.jpg" alt="Cover of The Difficulties of Romanism in Respect to Evidence" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/faber.html">The Difficulties of Romanism in Respect to Evidence</a></h2>
@@ -384,7 +411,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Gavazzi, Alessandro" data-work="Lectures Complete of Father Gavazzi" data-volume="0" data-year="1854">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Gavazzi, Alessandro" data-work="Lectures Complete of Father Gavazzi" data-volume="0" data-collections="the-inquisition roman-catholicism-and-reformation-controversy the-jesuits" data-year="1854">
         <a class="cover-link" href="books/gavazzi.html"><img src="images/covers/gavazzi.jpg" alt="Cover of The Lectures Complete of Father Gavazzi, as Delivered in New York" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/gavazzi.html">The Lectures Complete of Father Gavazzi, as Delivered in New York</a></h2>
@@ -401,7 +428,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Giustiniani, L." data-work="Papal Rome As It Is, by a Roman" data-volume="0" data-year="1843">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Giustiniani, L." data-work="Papal Rome As It Is, by a Roman" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1843">
         <a class="cover-link" href="books/giustiniani.html"><img src="images/covers/giustiniani.jpg" alt="Cover of Papal Rome As It Is, by a Roman" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/giustiniani.html">Papal Rome As It Is, by a Roman</a></h2>
@@ -418,7 +445,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Guericke, Henry E. F." data-work="Manual of Church History" data-volume="0" data-year="1870">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Guericke, Henry E. F." data-work="Manual of Church History" data-volume="0" data-collections="church-history" data-year="1870">
         <a class="cover-link" href="books/guericke.html"><img src="images/covers/guericke.jpg" alt="Cover of A Manual of Church History" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/guericke.html">A Manual of Church History</a></h2>
@@ -435,7 +462,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="1" data-year="1911">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="1" data-collections="the-jesuits" data-year="1911">
         <a class="cover-link" href="books/hoensbroech1.html"><img src="images/covers/hoensbroech1.jpg" alt="Cover of Fourteen Years a Jesuit, Vol. I" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hoensbroech1.html">Fourteen Years a Jesuit, Vol. I</a></h2>
@@ -452,7 +479,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="2" data-year="1911">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="2" data-collections="the-jesuits" data-year="1911">
         <a class="cover-link" href="books/hoensbroech2.html"><img src="images/covers/hoensbroech2.jpg" alt="Cover of Fourteen Years a Jesuit, Vol. II" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hoensbroech2.html">Fourteen Years a Jesuit, Vol. II</a></h2>
@@ -469,7 +496,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Headley, J. T." data-work="Letters from Italy" data-volume="0" data-year="1853">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Headley, J. T." data-work="Letters from Italy" data-volume="0" data-collections="" data-year="1853">
         <a class="cover-link" href="books/headley.html"><img src="images/covers/headley.jpg" alt="Cover of Letters from Italy" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/headley.html">Letters from Italy</a></h2>
@@ -486,7 +513,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Hopkins, John Henry" data-work="Church of Rome in Her Primitive Purity" data-volume="0" data-year="1837">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Hopkins, John Henry" data-work="Church of Rome in Her Primitive Purity" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1837">
         <a class="cover-link" href="books/hopkins.html"><img src="images/covers/hopkins.jpg" alt="Cover of The Church of Rome in Her Primitive Purity" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hopkins.html">The Church of Rome in Her Primitive Purity</a></h2>
@@ -503,7 +530,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Hume, Martin A. S." data-work="Spanish People" data-volume="0" data-year="1901">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Hume, Martin A. S." data-work="Spanish People" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1901">
         <a class="cover-link" href="books/hume.html"><img src="images/covers/hume.jpg" alt="Cover of The Spanish People" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hume.html">The Spanish People</a></h2>
@@ -521,7 +548,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Irving, Washington" data-work="Chronicle of the Conquest of Granada" data-volume="0" data-year="1850">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Irving, Washington" data-work="Chronicle of the Conquest of Granada" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1850">
         <a class="cover-link" href="books/irving.html"><img src="images/covers/irving.jpg" alt="Cover of A Chronicle of the Conquest of Granada" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/irving.html">A Chronicle of the Conquest of Granada</a></h2>
@@ -538,7 +565,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="1" data-year="1883">
+      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1883">
         <a class="cover-link" href="books/james1.html"><img src="images/covers/james1.jpg" alt="Cover of The Chronicle of James I, King of Aragon, Vol. I" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/james1.html">The Chronicle of James I, King of Aragon, Vol. I</a></h2>
@@ -555,7 +582,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="2" data-year="1883">
+      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1883">
         <a class="cover-link" href="books/james2.html"><img src="images/covers/james2.jpg" alt="Cover of The Chronicle of James I, King of Aragon, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/james2.html">The Chronicle of James I, King of Aragon, Vol. II</a></h2>
@@ -572,7 +599,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Janus" data-work="Pope and the Council" data-volume="0" data-year="1869">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Janus" data-work="Pope and the Council" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1869">
         <a class="cover-link" href="books/janus.html"><img src="images/covers/janus.jpg" alt="Cover of The Pope and the Council" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/janus.html">The Pope and the Council</a></h2>
@@ -590,7 +617,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Kenrick, Peter Richard" data-work="Inside View of the Vatican Council" data-volume="0" data-year="1871">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Kenrick, Peter Richard" data-work="Inside View of the Vatican Council" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1871">
         <a class="cover-link" href="books/bacon.html"><img src="images/covers/bacon.jpg" alt="Cover of An Inside View of the Vatican Council" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bacon.html">An Inside View of the Vatican Council</a></h2>
@@ -607,7 +634,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="King, Jonas" data-work="Oriental Church and the Latin" data-volume="0" data-year="1865">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="King, Jonas" data-work="Oriental Church and the Latin" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1865">
         <a class="cover-link" href="books/king.html"><img src="images/covers/king.jpg" alt="Cover of The Oriental Church and the Latin" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/king.html">The Oriental Church and the Latin</a></h2>
@@ -624,7 +651,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="1" data-year="1906">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="1" data-collections="the-inquisition" data-year="1906">
         <a class="cover-link" href="books/lea1.html"><img src="images/covers/lea1.jpg" alt="Cover of A History of the Inquisition of Spain, Vol. I" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea1.html">A History of the Inquisition of Spain, Vol. I</a></h2>
@@ -641,7 +668,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="2" data-year="1906">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="2" data-collections="the-inquisition" data-year="1906">
         <a class="cover-link" href="books/lea2.html"><img src="images/covers/lea2.jpg" alt="Cover of A History of the Inquisition of Spain, Vol. II" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea2.html">A History of the Inquisition of Spain, Vol. II</a></h2>
@@ -658,7 +685,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="3" data-year="1907">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="3" data-collections="the-inquisition" data-year="1907">
         <a class="cover-link" href="books/lea3.html"><img src="images/covers/lea3.jpg" alt="Cover of A History of the Inquisition of Spain, Vol. III" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea3.html">A History of the Inquisition of Spain, Vol. III</a></h2>
@@ -675,7 +702,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="4" data-year="1907">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="4" data-collections="the-inquisition" data-year="1907">
         <a class="cover-link" href="books/lea4.html"><img src="images/covers/lea4.jpg" alt="Cover of A History of the Inquisition of Spain, Vol. IV" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea4.html">A History of the Inquisition of Spain, Vol. IV</a></h2>
@@ -692,7 +719,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Littledale, Richard Frederick" data-work="Plain Reasons against Joining the Church of Rome" data-volume="0" data-year="1890">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Littledale, Richard Frederick" data-work="Plain Reasons against Joining the Church of Rome" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1890">
         <a class="cover-link" href="books/littledale.html"><img src="images/covers/littledale.jpg" alt="Cover of Plain Reasons against Joining the Church of Rome" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/littledale.html">Plain Reasons against Joining the Church of Rome</a></h2>
@@ -709,7 +736,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Majlisi, Muhammad Baqir" data-work="Life and Religion of Mohammed" data-volume="0" data-year="1850">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Majlisi, Muhammad Baqir" data-work="Life and Religion of Mohammed" data-volume="0" data-collections="islam-and-the-quran" data-year="1850">
         <a class="cover-link" href="books/majlisi.html"><img src="images/covers/majlisi.jpg" alt="Cover of The Life and Religion of Mohammed" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/majlisi.html">The Life and Religion of Mohammed</a></h2>
@@ -726,7 +753,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Martin, Edward James" data-work="History of the Iconoclastic Controversy" data-volume="0" data-year="1930">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Martin, Edward James" data-work="History of the Iconoclastic Controversy" data-volume="0" data-collections="church-history" data-year="1930">
         <a class="cover-link" href="books/martinicono.html"><img src="images/covers/martinicono.jpg" alt="Cover of A History of the Iconoclastic Controversy" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/martinicono.html">A History of the Iconoclastic Controversy</a></h2>
@@ -743,7 +770,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Mcrie, Thomas" data-work="Reformation in Italy in the Sixteenth Century" data-volume="0" data-year="1827">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Mcrie, Thomas" data-work="Reformation in Italy in the Sixteenth Century" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1827">
         <a class="cover-link" href="books/mcrie.html"><img src="images/covers/mcrie.jpg" alt="Cover of The Reformation in Italy in the Sixteenth Century" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/mcrie.html">The Reformation in Italy in the Sixteenth Century</a></h2>
@@ -760,7 +787,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Monk, Maria" data-work="Awful Disclosures and Six Months in a Convent" data-volume="0" data-year="1836">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Monk, Maria" data-work="Awful Disclosures and Six Months in a Convent" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1836">
         <a class="cover-link" href="books/monk.html"><img src="images/covers/monk.jpg" alt="Cover of Awful Disclosures and Six Months in a Convent" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/monk.html">Awful Disclosures and Six Months in a Convent</a></h2>
@@ -777,7 +804,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Muir, William" data-work="Life of Mahomet from Original Sources" data-volume="0" data-year="1894">
+      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Muir, William" data-work="Life of Mahomet from Original Sources" data-volume="0" data-collections="islam-and-the-quran" data-year="1894">
         <a class="cover-link" href="books/muir.html"><img src="images/covers/muir.jpg" alt="Cover of The Life of Mahomet from Original Sources" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/muir.html">The Life of Mahomet from Original Sources</a></h2>
@@ -794,7 +821,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Murray, Nicholas" data-work="Letters to the Right Rev. John Hughes" data-volume="0" data-year="1855">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Murray, Nicholas" data-work="Letters to the Right Rev. John Hughes" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1855">
         <a class="cover-link" href="books/murray.html"><img src="images/covers/murray.jpg" alt="Cover of Letters to the Right Rev. John Hughes" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/murray.html">Letters to the Right Rev. John Hughes</a></h2>
@@ -811,7 +838,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Murray, Nicholas" data-work="Romanism at Home" data-volume="0" data-year="1852">
+      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Murray, Nicholas" data-work="Romanism at Home" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1852">
         <a class="cover-link" href="books/murrayhome.html"><img src="images/covers/murrayhome.jpg" alt="Cover of Romanism at Home: Letters to the Hon. Roger B. Taney" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/murrayhome.html">Romanism at Home: Letters to the Hon. Roger B. Taney</a></h2>
@@ -828,7 +855,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="theology" data-author="Peck, T. E." data-work="Notes on Ecclesiology" data-volume="0" data-year="1892">
+      <article class="card" data-added="2026-12-13" data-category="theology" data-author="Peck, T. E." data-work="Notes on Ecclesiology" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1892">
         <a class="cover-link" href="books/peck.html"><img src="images/covers/peck.jpg" alt="Cover of Notes on Ecclesiology" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/peck.html">Notes on Ecclesiology</a></h2>
@@ -845,7 +872,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="1" data-year="1888">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="1" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1888">
         <a class="cover-link" href="books/platina1.html"><img src="images/covers/platina1.jpg" alt="Cover of The Lives of the Popes, Vol. I" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/platina1.html">The Lives of the Popes, Vol. I</a></h2>
@@ -862,7 +889,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="2" data-year="1888">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="2" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1888">
         <a class="cover-link" href="books/platina2.html"><img src="images/covers/platina2.jpg" alt="Cover of The Lives of the Popes, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/platina2.html">The Lives of the Popes, Vol. II</a></h2>
@@ -879,7 +906,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Prime, E. D. G." data-work="Forty Years in the Turkish Empire" data-volume="0" data-year="1876">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Prime, E. D. G." data-work="Forty Years in the Turkish Empire" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1876">
         <a class="cover-link" href="books/goodell.html"><img src="images/covers/goodell.jpg" alt="Cover of Forty Years in the Turkish Empire" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/goodell.html">Forty Years in the Turkish Empire</a></h2>
@@ -896,7 +923,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Rycaut, Paul" data-work="Continuation of the Lives of the Popes" data-volume="0" data-year="1685">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Rycaut, Paul" data-work="Continuation of the Lives of the Popes" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1685">
         <a class="cover-link" href="books/rycaut.html"><img src="images/covers/rycaut.jpg" alt="Cover of A Continuation of the Lives of the Popes" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/rycaut.html">A Continuation of the Lives of the Popes</a></h2>
@@ -914,7 +941,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Schaff, David S." data-work="Our Fathers’ Faith and Ours" data-volume="0" data-year="1928">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Schaff, David S." data-work="Our Fathers’ Faith and Ours" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1928">
         <a class="cover-link" href="books/schaff.html"><img src="images/covers/schaff.jpg" alt="Cover of Our Fathers’ Faith and Ours" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/schaff.html">Our Fathers’ Faith and Ours</a></h2>
@@ -931,7 +958,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Seymour, M. Hobart" data-work="Evenings with the Romanists" data-volume="0" data-year="1856">
+      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Seymour, M. Hobart" data-work="Evenings with the Romanists" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1856">
         <a class="cover-link" href="books/seymourevenings.html"><img src="images/covers/seymourevenings.jpg" alt="Cover of Evenings with the Romanists" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/seymourevenings.html">Evenings with the Romanists</a></h2>
@@ -948,7 +975,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Seymour, M. Hobart" data-work="Mornings among the Jesuits at Rome" data-volume="0" data-year="1850">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Seymour, M. Hobart" data-work="Mornings among the Jesuits at Rome" data-volume="0" data-collections="the-jesuits" data-year="1850">
         <a class="cover-link" href="books/seymour.html"><img src="images/covers/seymour.jpg" alt="Cover of Mornings among the Jesuits at Rome" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/seymour.html">Mornings among the Jesuits at Rome</a></h2>
@@ -965,7 +992,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Smyth, Thomas" data-work="Prelatical Doctrine of Apostolical Succession Examined" data-volume="0" data-year="1841">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Smyth, Thomas" data-work="Prelatical Doctrine of Apostolical Succession Examined" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1841">
         <a class="cover-link" href="books/smyth.html"><img src="images/covers/smyth.jpg" alt="Cover of The Prelatical Doctrine of Apostolical Succession Examined" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/smyth.html">The Prelatical Doctrine of Apostolical Succession Examined</a></h2>
@@ -982,7 +1009,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Thompson, Richard Wigginton" data-work="Papacy and the Civil Power" data-volume="0" data-year="1876">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Thompson, Richard Wigginton" data-work="Papacy and the Civil Power" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1876">
         <a class="cover-link" href="books/thompson.html"><img src="images/covers/thompson.jpg" alt="Cover of The Papacy and the Civil Power" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/thompson.html">The Papacy and the Civil Power</a></h2>
@@ -999,7 +1026,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Watchman" data-work="History of Popery" data-volume="0" data-year="1834">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Watchman" data-work="History of Popery" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history" data-year="1834">
         <a class="cover-link" href="books/popery.html"><img src="images/covers/popery.jpg" alt="Cover of A History of Popery" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/popery.html">A History of Popery</a></h2>
@@ -1016,7 +1043,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Second" data-volume="0" data-year="1818">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Second" data-volume="0" data-collections="spain-and-the-spanish-conquest the-inquisition" data-year="1818">
         <a class="cover-link" href="books/watsonphilip2.html"><img src="images/covers/watsonphilip2.jpg" alt="Cover of The History of the Reign of Philip the Second, King of Spain" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/watsonphilip2.html">The History of the Reign of Philip the Second, King of Spain</a></h2>
@@ -1033,7 +1060,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Third" data-volume="0" data-year="1792">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Third" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1792">
         <a class="cover-link" href="books/watsonphilip3.html"><img src="images/covers/watsonphilip3.jpg" alt="Cover of The History of the Reign of Philip the Third, King of Spain" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/watsonphilip3.html">The History of the Reign of Philip the Third, King of Spain</a></h2>
@@ -1050,7 +1077,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="1" data-year="1882">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="1" data-collections="islam-and-the-quran" data-year="1882">
         <a class="cover-link" href="books/wherry1.html"><img src="images/covers/wherry1.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. I" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry1.html">A Comprehensive Commentary on the Qurán, Vol. I</a></h2>
@@ -1068,7 +1095,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="2" data-year="1884">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="2" data-collections="islam-and-the-quran" data-year="1884">
         <a class="cover-link" href="books/wherry2.html"><img src="images/covers/wherry2.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. II" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry2.html">A Comprehensive Commentary on the Qurán, Vol. II</a></h2>
@@ -1085,7 +1112,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="3" data-year="1885">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="3" data-collections="islam-and-the-quran" data-year="1885">
         <a class="cover-link" href="books/wherry3.html"><img src="images/covers/wherry3.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. III" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry3.html">A Comprehensive Commentary on the Qurán, Vol. III</a></h2>
@@ -1103,7 +1130,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="4" data-year="1886">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="4" data-collections="islam-and-the-quran" data-year="1886">
         <a class="cover-link" href="books/wherry4.html"><img src="images/covers/wherry4.jpg" alt="Cover of A Comprehensive Commentary on the Qurán, Vol. IV" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry4.html">A Comprehensive Commentary on the Qurán, Vol. IV</a></h2>
@@ -1120,7 +1147,7 @@
         </div>
       </article>
 
-      <article class="card" data-added="2026-11-28" data-category="fiction" data-author="Wright, Julia McNair" data-work="Priest and Nun" data-volume="0" data-year="1870">
+      <article class="card" data-added="2026-11-28" data-category="fiction" data-author="Wright, Julia McNair" data-work="Priest and Nun" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1870">
         <a class="cover-link" href="books/wright.html"><img src="images/covers/wright.jpg" alt="Cover of Priest and Nun" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wright.html">Priest and Nun</a></h2>
@@ -1317,12 +1344,71 @@
         list.forEach(function (card) { grid.appendChild(card); });
       }
 
-      function applyFilter() {
-        cards().forEach(function (card) {
-          var show = activeFilter === "all" || card.getAttribute("data-category") === activeFilter;
-          card.style.display = show ? "" : "none";
-        });
+      var chips = document.querySelectorAll(".collection-chip");
+      var status = document.getElementById("collection-status");
+      var collectionNames = {"spain-and-the-spanish-conquest": "Spain and the Spanish Conquest", "the-inquisition": "The Inquisition", "protestant-missions-to-the-eastern-churches": "Protestant Missions to the Eastern and Oriental Churches", "roman-catholicism-and-reformation-controversy": "Roman Catholicism and Reformation Controversy", "the-jesuits": "The Jesuits", "islam-and-the-quran": "Islam and the Qurán", "church-history": "Church History"};
+      var activeCollection = "";
+
+      function readCollection() {
+        var c = new URLSearchParams(window.location.search).get("collection") || "";
+        return Object.prototype.hasOwnProperty.call(collectionNames, c) ? c : "";
       }
+
+      function inCollection(card, slug) {
+        if (!slug) return true;
+        var list = (card.getAttribute("data-collections") || "").split(/\s+/);
+        return list.indexOf(slug) !== -1;
+      }
+
+      function applyFilter() {
+        var shown = 0;
+        cards().forEach(function (card) {
+          var show = (activeFilter === "all" || card.getAttribute("data-category") === activeFilter) && inCollection(card, activeCollection);
+          card.style.display = show ? "" : "none";
+          if (show) shown++;
+        });
+        chips.forEach(function (chip) {
+          var on = (chip.getAttribute("data-collection") || "") === activeCollection;
+          chip.classList.toggle("is-active", on);
+          if (on) chip.setAttribute("aria-current", "true"); else chip.removeAttribute("aria-current");
+        });
+        if (status) {
+          if (!activeCollection) { status.textContent = ""; }
+          else {
+            var noun = shown === 1 ? " book" : " books";
+            status.textContent = "Collection: " + collectionNames[activeCollection] + " \u2014 " + shown + noun +
+              (activeFilter !== "all" ? " in the selected category" : "");
+          }
+        }
+      }
+
+      function setCollection(slug, push) {
+        activeCollection = slug;
+        if (push && window.history && history.pushState) {
+          var url = new URL(window.location.href);
+          if (slug) url.searchParams.set("collection", slug); else url.searchParams.delete("collection");
+          history.pushState({ collection: slug }, "", url.pathname + url.search + url.hash);
+        }
+        applyFilter();
+        var lib = document.querySelector("main.library");
+        if (push && lib) lib.scrollIntoView({ block: "start" });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+          ev.preventDefault();
+          setCollection(chip.getAttribute("data-collection") || "", true);
+        });
+      });
+
+      window.addEventListener("popstate", function () {
+        activeCollection = readCollection();
+        applyFilter();
+      });
+
+      activeCollection = readCollection();
+      applyFilter();
 
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {

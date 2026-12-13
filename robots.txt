@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cristianazelaya.github.io/recovered-pages/sitemap.xml
