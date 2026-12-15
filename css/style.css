@@ -40,11 +40,12 @@
   --paper: #fbf7ef;
   --ink: #241c14;
   --ink-soft: #5c4e3d;
-  --muted: #7a6b57;
+  --muted: #6f614e;
   --burgundy: #6e2c2c;
   --burgundy-dark: #4a1c1c;
   --burgundy-hover: #8a3a3a;
   --gilt: #b89658;
+  --gilt-text: #7a6132;
   --gilt-light: #d4bc84;
   --rule: #c9b48a;
   --olive: #3d4a34;
@@ -1127,4 +1128,193 @@ textarea:focus-visible,
 .filter-btn:focus-visible {
   outline: 2px solid var(--burgundy);
   outline-offset: 2px;
+}
+
+/* Accessibility fixes (WCAG 2.1 AA review, 2026-12-15) */
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--burgundy);
+  padding: 0.6rem 1rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+main:focus { outline: none; }
+main:focus-visible { outline: none; }
+
+/* Gold used for text is darkened; --gilt stays for ornaments and borders */
+.eyebrow,
+.card-meta,
+.collections-label,
+.sort label,
+.updates-box h2,
+.updates-email label,
+.feedback-form label,
+.prose .summary-heading,
+.detail-category,
+.edition-box h2 {
+  color: var(--gilt-text);
+}
+
+/* Ko-fi button: darker blue so the white label passes contrast */
+.kofi-btn { background: #1478a8; }
+.kofi-btn:hover { background: #0f6c99; }
+.kofi-btn:focus-visible { outline-color: var(--burgundy-dark); }
+
+/* Feedback fields: burgundy focus outline like every other control */
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+  border-color: var(--burgundy);
+}
+
+/* Required-field marker */
+.required-note {
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+/* File size on download buttons */
+.file-size {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.downloads .btn,
+.detail-downloads .btn {
+  flex-wrap: wrap;
+  gap: 0 0.15rem;
+  text-align: center;
+}
+
+/* Small labels and buttons raised to at least 0.75rem (12px) */
+.eyebrow,
+.site-nav,
+.filter-btn,
+.card-meta,
+.btn,
+.back-link,
+.detail-category,
+.detail-year,
+.edition-box h2,
+.feedback-form label,
+.card-summary,
+.site-nav,
+.footer-nav,
+.updates-box h2,
+.sort label,
+.updates-email label,
+.collections-label,
+.collection-chip,
+.detail-collections-label {
+  font-size: 0.75rem;
+}
+.detail-downloads .btn { font-size: 0.78rem; }
+
+@media (max-width: 420px) {
+  .btn { font-size: 0.75rem; }
+  .filter-btn { font-size: 0.75rem; }
+  .sort label { font-size: 0.75rem; }
+}
+
+/* Design changes approved 2026-12-15 */
+
+/* Email signup line under the collection chips */
+.collections-signup {
+  margin: 0.9rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.collections-signup a {
+  color: var(--burgundy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(180, 150, 100, 0.55);
+}
+.collections-signup a:hover { border-bottom-color: var(--burgundy); }
+
+/* Phone: collection dropdown instead of chips */
+.collection-select-row {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.collection-select-row .collections-label { margin: 0; }
+#collection-select {
+  font-family: "EB Garamond", serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  width: min(100%, 22rem);
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  .collection-chips { display: none; }
+  .collection-select-row { display: flex; }
+}
+
+/* Phone tap targets at least 44px tall */
+@media (max-width: 640px) {
+  .filter-btn,
+  .collection-chip,
+  .btn,
+  .site-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.3rem;
+  }
+  .collections-signup a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Cover hover / focus: slight lift and deeper shadow */
+.cover-link,
+.detail-cover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cover-link:hover,
+.card:hover .cover-link,
+.detail-cover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(36, 28, 20, 0.32);
+}
+.card-title a:focus-visible { text-decoration-thickness: 2px; }
+.card:focus-within .cover-link {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(36, 28, 20, 0.32);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-link,
+  .detail-cover { transition: none; }
+  .cover-link:hover,
+  .card:hover .cover-link,
+  .detail-cover:hover,
+  .card:focus-within .cover-link { transform: none; }
 }

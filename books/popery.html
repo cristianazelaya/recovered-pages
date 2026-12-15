@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header detail-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
@@ -47,15 +48,16 @@
       <nav class="site-nav" aria-label="Site">
         <a href="../index.html">Library</a>
         <a href="../about.html">About</a>
+        <a href="../index.html#updates">Email updates</a>
       </nav>
     </div>
   </header>
 
-  <div class="wrap">
+  <nav class="wrap back-nav" aria-label="Back to the library">
     <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true"></span> Back to the library</a>
-  </div>
+  </nav>
 
-  <main class="book-detail wrap">
+  <main id="main" tabindex="-1" class="book-detail wrap">
     <div class="detail-cover">
       <img src="../images/covers/popery.jpg" alt="Cover of A History of Popery" width="480" height="768">
     </div>
@@ -64,11 +66,11 @@
       <h1 class="detail-title">A History of Popery</h1>
       <p class="detail-author">A Watchman</p>
       <p class="detail-year">1834</p>
-      <p class="detail-collections"><span class="detail-collections-label">Collections:</span> <a href="../index.html?collection=roman-catholicism-and-reformation-controversy">Roman Catholicism and Reformation Controversy</a>, <a href="../index.html?collection=church-history">Church History</a></p>
-      <p class="detail-source">Source: <a href="https://archive.org/details/historyofpoperyi01mill" target="_blank" rel="noopener noreferrer">Internet Archive</a></p>
+      <p class="detail-collections"><span class="detail-collections-label">Collections:</span> <a href="../index.html?collection=roman-catholicism-and-reformation-controversy">Roman Catholicism and Reformation Controversy</a>, <a href="../index.html?collection=church-history-and-the-papacy">Church History and the Papacy</a></p>
+      <p class="detail-source">Source: <a href="https://archive.org/details/historyofpoperyi01mill" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <div class="detail-downloads">
-        <a class="btn btn-pdf" href="https://github.com/cristianazelaya/recovered-pages/releases/download/books-v1/A-Watchman-History-of-Popery.pdf">Download PDF</a>
-        <a class="btn btn-epub" href="https://github.com/cristianazelaya/recovered-pages/releases/download/books-v1/A-Watchman-History-of-Popery.epub">Download EPUB</a>
+        <a class="btn btn-pdf" href="https://github.com/cristianazelaya/recovered-pages/releases/download/books-v1/A-Watchman-History-of-Popery.pdf">Download PDF<span class="file-size">, 2.6 MB</span></a>
+        <a class="btn btn-epub" href="https://github.com/cristianazelaya/recovered-pages/releases/download/books-v1/A-Watchman-History-of-Popery.epub">Download EPUB<span class="file-size">, 1.4 MB</span></a>
       </div>
       <p class="detail-feedback"><a href="../index.html?book=popery#feedback">Report a typo / feedback</a></p>
       <div class="prose">
@@ -141,9 +143,9 @@
     </div>
   </main>
 
-  <section class="donate" id="donate">
+  <section class="donate" id="donate" aria-labelledby="donate-heading">
     <div class="wrap">
-      <h2>Support this work</h2>
+      <h2 id="donate-heading">Support this work</h2>
       <p>Every book here may be downloaded free. If the library is useful to you, a small gift helps keep the typesetting going.</p>
       <a class="kofi-btn" href="https://ko-fi.com/recoveredpages">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v8.5A3.5 3.5 0 0 1 13.5 17h-5A3.5 3.5 0 0 1 5 13.5V6H4a1 1 0 0 1 0-2h14.5A3.5 3.5 0 0 1 22 7.5c0 1.7-1.2 3.1-2.8 3.4-.2 1.9-1.4 3.5-3.2 4.3V17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-1.3C4.2 14.7 3 12.6 3 10.2V5zm15 2.5c0-.83-.67-1.5-1.5-1.5H17v3h.5c.83 0 1.5-.67 1.5-1.5z"/></svg>
@@ -159,7 +161,7 @@
         <a href="../index.html">Library</a>
         <a href="../about.html">About</a>
         <a href="../index.html#feedback">Feedback</a>
-        <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats</a>
+        <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats<span class="visually-hidden"> (opens in a new tab)</span></a>
       </nav>
       <p>The original texts on this site are in the public domain.</p>
       <p class="small">Freshly typeset editions in book-style 6×9 PDF and EPUB.</p>
