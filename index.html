@@ -1547,7 +1547,7 @@
         if (collectionSelect) collectionSelect.value = activeCollection;
         if (emptyState) emptyState.hidden = shown !== 0;
         updateRecent();
-        if (status) {
+        if (status && searchWords.length) {
           var nounS = shown === 1 ? " book" : " books";
           status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
             (activeCollection ? " in " + collectionNames[activeCollection] : "") +
