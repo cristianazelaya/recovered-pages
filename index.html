@@ -53,6 +53,11 @@
     </div>
   </div>
 
+  <form class="library-search wrap" role="search" id="library-search" action="./" method="get">
+    <label for="book-search">Search by title or author</label>
+    <input type="search" id="book-search" name="q" autocomplete="off" placeholder="e.g. Wherry, or Spain">
+  </form>
+
   <nav class="collections wrap" aria-labelledby="collections-label">
     <p class="collections-label" id="collections-label">Browse by collection</p>
     <div class="collection-chips">
@@ -1434,10 +1439,34 @@
         return list.indexOf(slug) !== -1;
       }
 
+      function foldText(t) {
+        t = String(t || "").toLowerCase();
+        if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return t.replace(/[\u2018\u2019\u02bc]/g, "'");
+      }
+
+      function cardSearchText(card) {
+        if (!card.__searchText) {
+          var t = card.querySelector(".card-title");
+          var a = card.querySelector(".card-author");
+          card.__searchText = foldText((t ? t.textContent : "") + " " + (a ? a.textContent : "") + " " + author(card) + " " + work(card));
+        }
+        return card.__searchText;
+      }
+
+      function matchesSearch(card) {
+        if (!searchWords.length) return true;
+        var text = cardSearchText(card);
+        for (var i = 0; i < searchWords.length; i++) {
+          if (text.indexOf(searchWords[i]) === -1) return false;
+        }
+        return true;
+      }
+
       function applyFilter() {
         var shown = 0;
         cards().forEach(function (card) {
-          var show = (activeFilter === "all" || card.getAttribute("data-category") === activeFilter) && inCollection(card, activeCollection);
+          var show = (activeFilter === "all" || card.getAttribute("data-category") === activeFilter) && inCollection(card, activeCollection) && matchesSearch(card);
           card.style.display = show ? "" : "none";
           if (show) shown++;
         });
@@ -1447,7 +1476,12 @@
           if (on) chip.setAttribute("aria-current", "true"); else chip.removeAttribute("aria-current");
         });
         if (collectionSelect) collectionSelect.value = activeCollection;
-        if (status) {
+        if (status && searchWords.length) {
+          var nounS = shown === 1 ? " book" : " books";
+          status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
+            (activeCollection ? " in " + collectionNames[activeCollection] : "") +
+            (activeFilter !== "all" ? " in the selected category" : "");
+        } else if (status) {
           var noun = shown === 1 ? " book" : " books";
           if (activeCollection) {
             status.textContent = "Collection: " + collectionNames[activeCollection] + " \u2014 " + shown + noun +
@@ -1466,6 +1500,7 @@
         if (push && window.history && history.pushState) {
           var url = new URL(window.location.href);
           if (slug) url.searchParams.set("collection", slug); else url.searchParams.delete("collection");
+          if (searchQuery) url.searchParams.set("q", searchQuery); else url.searchParams.delete("q");
           history.pushState({ collection: slug }, "", url.pathname + url.search + url.hash);
         }
         applyFilter();
@@ -1492,10 +1527,48 @@
 
       window.addEventListener("popstate", function () {
         activeCollection = readCollection();
+        setSearch(readQuery(), false);
         applyFilter();
       });
 
+      var searchInput = document.getElementById("book-search");
+      var searchForm = document.getElementById("library-search");
+      var searchQuery = "";
+      var searchWords = [];
+
+      function readQuery() {
+        return (new URLSearchParams(window.location.search).get("q") || "").trim();
+      }
+
+      function setSearch(q, updateUrl) {
+        searchQuery = String(q || "").trim();
+        searchWords = foldText(searchQuery).split(/\s+/).filter(Boolean);
+        if (searchInput && searchInput.value.trim() !== searchQuery) searchInput.value = searchQuery;
+        if (searchQuery) announceCount = true;
+        if (updateUrl && window.history && history.replaceState) {
+          var url = new URL(window.location.href);
+          if (searchQuery) url.searchParams.set("q", searchQuery); else url.searchParams.delete("q");
+          history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+        }
+      }
+
+      if (searchForm) {
+        // With JavaScript, results filter live; don't reload the page on Enter.
+        searchForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          setSearch(searchInput ? searchInput.value : "", true);
+          applyFilter();
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          setSearch(searchInput.value, true);
+          applyFilter();
+        });
+      }
+
       activeCollection = readCollection();
+      setSearch(readQuery(), false);
       applyFilter();
 
       buttons.forEach(function (btn) {

@@ -1318,3 +1318,37 @@ main:focus-visible { outline: none; }
   .detail-cover:hover,
   .card:focus-within .cover-link { transform: none; }
 }
+
+/* Library search */
+.library-search {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0 0 1.1rem;
+}
+.library-search label {
+  font-family: "Cinzel", serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gilt-text);
+  white-space: nowrap;
+}
+.library-search input[type="search"] {
+  font-family: "EB Garamond", "Cormorant Garamond", serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  min-height: 44px;
+  width: min(100%, 22rem);
+}
+.library-search input[type="search"]:hover { border-color: var(--burgundy); }
+.library-search input[type="search"]:focus {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
