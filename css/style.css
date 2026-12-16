@@ -1531,3 +1531,20 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
 .more-collection .more-row {
   max-width: 100%;
 }
+
+/* Phone cards: Buy on Kindle tap target at least 24px tall (WCAG 2.2 target size).
+   The link grows downward only, so it never covers the Source link above it.
+   The underline is redrawn with a background line where the border used to be,
+   and a negative bottom margin keeps everything below in place. */
+@media (max-width: 720px) {
+  .card-sources .kindle-link {
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+    border-bottom-color: transparent;
+    background: linear-gradient(rgba(180, 150, 100, 0.45), rgba(180, 150, 100, 0.45)) left calc(100% - 6px) / 100% 1px no-repeat;
+  }
+  .card-sources .kindle-link:hover,
+  .card-sources .kindle-link:focus {
+    background-image: linear-gradient(var(--burgundy), var(--burgundy));
+  }
+}
