@@ -1502,3 +1502,7 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
   .more-collection { order: 11; }
   .back-link-bottom { order: 12; }
 }
+
+/* Readable line length for summaries, excerpts and the About page */
+.prose p,
+.prose li { max-width: 56ch; }
