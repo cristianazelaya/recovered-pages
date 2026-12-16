@@ -34,6 +34,68 @@
     </div>
   </header>
 
+  <section class="recent wrap" id="recently-added" aria-labelledby="recent-heading">
+    <h2 class="recent-heading" id="recent-heading">Recently added</h2>
+    <ul class="recent-row">
+        <li class="recent-item">
+          <a href="books/lowery.html">
+            <img src="images/covers/lowery.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span>
+            <span class="recent-author">Woodbury Lowery</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/baird.html">
+            <img src="images/covers/baird.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">Religion in America</span>
+            <span class="recent-author">Robert Baird</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/thornton.html">
+            <img src="images/covers/thornton.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">The Pulpit of the American Revolution</span>
+            <span class="recent-author">John Wingate Thornton</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/james1.html">
+            <img src="images/covers/james1.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">The Chronicle of James I, King of Aragon, Vol. I</span>
+            <span class="recent-author">James I, King of Aragon</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/james2.html">
+            <img src="images/covers/james2.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">The Chronicle of James I, King of Aragon, Vol. II</span>
+            <span class="recent-author">James I, King of Aragon</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/janus.html">
+            <img src="images/covers/janus.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">The Pope and the Council</span>
+            <span class="recent-author">Janus</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/lea2.html">
+            <img src="images/covers/lea2.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">A History of the Inquisition of Spain, Vol. II</span>
+            <span class="recent-author">Henry Charles Lea</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/martinicono.html">
+            <img src="images/covers/martinicono.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">A History of the Iconoclastic Controversy</span>
+            <span class="recent-author">Edward James Martin</span>
+          </a>
+        </li>
+    </ul>
+  </section>
+
   <div class="library-tools wrap">
     <nav class="filters" aria-label="Filter by category">
       <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -1482,6 +1544,7 @@
         });
         if (collectionSelect) collectionSelect.value = activeCollection;
         if (emptyState) emptyState.hidden = shown !== 0;
+        updateRecent();
         if (status) {
           var nounS = shown === 1 ? " book" : " books";
           status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
@@ -1536,6 +1599,12 @@
         setSearch(readQuery(), false);
         applyFilter();
       });
+
+      var recentSection = document.getElementById("recently-added");
+      function updateRecent() {
+        if (!recentSection) return;
+        recentSection.hidden = !!(searchWords.length || activeFilter !== "all" || activeCollection);
+      }
 
       var emptyState = document.getElementById("empty-state");
       var clearBtn = document.getElementById("clear-filters");
