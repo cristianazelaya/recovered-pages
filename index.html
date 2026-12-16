@@ -1620,6 +1620,7 @@
         activeCollection = readCollection();
         setSearch(readQuery(), false);
         setCategoryUI(readCategory());
+        if (activeFilter !== "all") announceCount = true;
         applyFilter();
       });
 
@@ -1694,6 +1695,9 @@
       activeCollection = readCollection();
       setSearch(readQuery(), false);
       setCategoryUI(readCategory());
+      // A category that comes from the address (direct ?category= load, reload,
+      // or returning from a book page) gets the same status line as a click.
+      if (activeFilter !== "all") announceCount = true;
       applyFilter();
       restoreLibraryScroll();
 
