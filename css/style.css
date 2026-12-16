@@ -1506,3 +1506,15 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
 /* Readable line length for summaries, excerpts and the About page */
 .prose p,
 .prose li { max-width: 56ch; }
+
+/* File size on its own line under the download label, no comma */
+.downloads .btn,
+.detail-downloads .btn {
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.file-size {
+  display: block;
+  font-size: 0.9em;
+  opacity: 0.92;
+}
