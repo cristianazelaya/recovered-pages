@@ -1597,8 +1597,6 @@
           history.pushState({ collection: slug }, "", url.pathname + url.search + url.hash);
         }
         applyFilter();
-        var lib = document.querySelector("main.library");
-        if (push && lib) lib.scrollIntoView({ block: "start" });
       }
 
       chips.forEach(function (chip) {
