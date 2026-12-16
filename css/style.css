@@ -1472,3 +1472,33 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
   padding-left: 0;
   padding-right: 0;
 }
+
+/* Phone book pages: downloads right under the title, author and year, above the cover */
+@media (max-width: 640px) {
+  .book-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .detail-main { display: contents; }
+  .detail-main > * { order: 6; }
+  .detail-category { order: 1; }
+  .detail-title { order: 2; }
+  .detail-author { order: 3; }
+  .detail-year { order: 4; }
+  .detail-downloads {
+    order: 5;
+    margin: 0.2rem 0 1.5rem;
+  }
+  .detail-cover {
+    order: 6;
+    width: 100%;
+    margin: 0 auto 1.4rem;
+  }
+  .detail-collections { order: 7; }
+  .detail-source { order: 8; }
+  .detail-feedback { order: 9; }
+  .prose { order: 10; }
+  .more-collection { order: 11; }
+  .back-link-bottom { order: 12; }
+}
