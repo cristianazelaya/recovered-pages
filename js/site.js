@@ -72,3 +72,52 @@
     });
   });
 })();
+
+/* "Back to the library": return to the filtered view and scroll position the reader left. */
+(function () {
+  var LIB_KEY = "rp-library-state";
+  var links = document.querySelectorAll("a.back-link");
+  if (!links.length) return;
+
+  function savedState() {
+    try {
+      var raw = sessionStorage.getItem(LIB_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function cameFromLibrary() {
+    if (!document.referrer) return false;
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.origin !== window.location.origin) return false;
+      var here = window.location.pathname.replace(/books\/[^\/]*$/, "");
+      return ref.pathname === here || ref.pathname === here + "index.html";
+    } catch (e) { return false; }
+  }
+
+  function libraryHref(state) {
+    var search = state && state.search ? state.search : "";
+    return "../index.html" + search;
+  }
+
+  var state = savedState();
+  if (state) {
+    Array.prototype.forEach.call(links, function (a) { a.setAttribute("href", libraryHref(state)); });
+  }
+
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener("click", function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      var st = savedState();
+      if (!st) return; // no remembered state: the plain link goes to index.html
+      ev.preventDefault();
+      if (cameFromLibrary() && window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+      try { sessionStorage.setItem("rp-library-restore", String(st.y || 0)); } catch (e) {}
+      window.location.href = libraryHref(st);
+    });
+  });
+})();

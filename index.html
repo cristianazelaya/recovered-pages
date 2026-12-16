@@ -1496,6 +1496,28 @@
       var announceCount = false;
       var categoryNames = { all: "All", theology: "Theology", "church-history": "Church History", history: "History", fiction: "Fiction" };
 
+      function readCategory() {
+        var c = new URLSearchParams(window.location.search).get("category") || "";
+        return (c !== "all" && Object.prototype.hasOwnProperty.call(categoryNames, c)) ? c : "all";
+      }
+
+      function setCategoryUI(cat) {
+        activeFilter = cat;
+        buttons.forEach(function (b) {
+          var on = b.getAttribute("data-filter") === cat;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      // Keep the category in the address, the way collections already are.
+      function writeCategoryToUrl() {
+        if (!(window.history && history.pushState)) return;
+        var url = new URL(window.location.href);
+        if (activeFilter !== "all") url.searchParams.set("category", activeFilter); else url.searchParams.delete("category");
+        history.pushState({ collection: activeCollection, category: activeFilter }, "", url.pathname + url.search + url.hash);
+      }
+
       function readCollection() {
         var c = new URLSearchParams(window.location.search).get("collection") || "";
         if (Object.prototype.hasOwnProperty.call(collectionAliases, c)) c = collectionAliases[c];
@@ -1599,6 +1621,7 @@
       window.addEventListener("popstate", function () {
         activeCollection = readCollection();
         setSearch(readQuery(), false);
+        setCategoryUI(readCategory());
         applyFilter();
       });
 
@@ -1623,6 +1646,7 @@
           if (window.history && history.pushState) {
             var url = new URL(window.location.href);
             url.searchParams.delete("collection");
+            url.searchParams.delete("category");
             url.searchParams.delete("q");
             history.pushState({ collection: "" }, "", url.pathname + url.search + url.hash);
           }
@@ -1671,7 +1695,9 @@
 
       activeCollection = readCollection();
       setSearch(readQuery(), false);
+      setCategoryUI(readCategory());
       applyFilter();
+      restoreLibraryScroll();
 
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1682,6 +1708,7 @@
             b.setAttribute("aria-pressed", on ? "true" : "false");
           });
           announceCount = true;
+          writeCategoryToUrl();
           applyFilter();
         });
       });
@@ -1690,6 +1717,40 @@
         sortSel.addEventListener("change", sortCards);
         // Apply the default sort (the selected option) on page load.
         sortCards();
+      }
+
+      var LIB_KEY = "rp-library-state";
+      function saveLibraryState() {
+        try {
+          sessionStorage.setItem(LIB_KEY, JSON.stringify({
+            search: window.location.search || "",
+            hash: window.location.hash || "",
+            y: Math.round(window.scrollY || window.pageYOffset || 0)
+          }));
+        } catch (e) {}
+      }
+      document.addEventListener("click", function (ev) {
+        var a = ev.target.closest && ev.target.closest("a[href]");
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (/^books\/[^?#]+\.html/.test(href)) saveLibraryState();
+      }, true);
+
+      function restoreLibraryScroll() {
+        var y = null;
+        try {
+          var raw = sessionStorage.getItem("rp-library-restore");
+          if (raw !== null) {
+            sessionStorage.removeItem("rp-library-restore");
+            y = parseInt(raw, 10);
+          }
+        } catch (e) {}
+        if (y === null || isNaN(y)) return;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        var go = function () { window.scrollTo(0, y); };
+        go();
+        window.addEventListener("load", function () { go(); setTimeout(go, 60); });
+        setTimeout(go, 250);
       }
 
       var sel = document.getElementById("feedback-book");
