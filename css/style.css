@@ -1352,3 +1352,21 @@ main:focus-visible { outline: none; }
   outline: 2px solid var(--burgundy);
   outline-offset: 2px;
 }
+
+/* Empty state when no book matches */
+.empty-state[hidden] { display: none; }
+.empty-state {
+  text-align: center;
+  padding: 2.2rem 1rem 2.6rem;
+  background: var(--paper);
+  border: 1px solid rgba(180, 150, 100, 0.28);
+  border-radius: var(--radius);
+}
+.empty-state-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--burgundy-dark);
+  margin: 0 0 0.4rem;
+}
+.empty-state-text { color: var(--ink-soft); margin: 0 0 1.1rem; font-size: 1.05rem; }

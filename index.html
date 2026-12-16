@@ -1237,6 +1237,11 @@
       </article>
 
     </div>
+    <div class="empty-state" id="empty-state" hidden>
+      <p class="empty-state-title">No books found</p>
+      <p class="empty-state-text">No books match the current search and filters.</p>
+      <button class="filter-btn empty-clear" type="button" id="clear-filters">Clear filters</button>
+    </div>
   </main>
 
 
@@ -1374,7 +1379,7 @@
   <script src="js/site.js" defer></script>
   <script>
     (function () {
-      var buttons = document.querySelectorAll(".filter-btn");
+      var buttons = document.querySelectorAll(".filters .filter-btn");
       var grid = document.querySelector(".book-grid");
       var sortSel = document.getElementById("sort-books");
       var activeFilter = "all";
@@ -1476,7 +1481,8 @@
           if (on) chip.setAttribute("aria-current", "true"); else chip.removeAttribute("aria-current");
         });
         if (collectionSelect) collectionSelect.value = activeCollection;
-        if (status && searchWords.length) {
+        if (emptyState) emptyState.hidden = shown !== 0;
+        if (status) {
           var nounS = shown === 1 ? " book" : " books";
           status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
             (activeCollection ? " in " + collectionNames[activeCollection] : "") +
@@ -1530,6 +1536,31 @@
         setSearch(readQuery(), false);
         applyFilter();
       });
+
+      var emptyState = document.getElementById("empty-state");
+      var clearBtn = document.getElementById("clear-filters");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          activeFilter = "all";
+          buttons.forEach(function (b) {
+            var on = b.getAttribute("data-filter") === "all";
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          activeCollection = "";
+          setSearch("", false);
+          if (window.history && history.pushState) {
+            var url = new URL(window.location.href);
+            url.searchParams.delete("collection");
+            url.searchParams.delete("q");
+            history.pushState({ collection: "" }, "", url.pathname + url.search + url.hash);
+          }
+          announceCount = true;
+          applyFilter();
+          var allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+          if (allBtn) allBtn.focus();
+        });
+      }
 
       var searchInput = document.getElementById("book-search");
       var searchForm = document.getElementById("library-search");
