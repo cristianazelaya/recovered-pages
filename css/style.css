@@ -1439,3 +1439,13 @@ main:focus-visible { outline: none; }
 @media (max-width: 420px) {
   .recent-item { flex-basis: 44%; }
 }
+
+/* Inline form confirmations */
+.form-status:empty { display: none; }
+.form-status {
+  margin: 0.8rem 0 0;
+  font-size: 1.05rem;
+  color: var(--olive);
+  font-weight: 600;
+}
+.form-status.is-error { color: var(--burgundy-dark); }
