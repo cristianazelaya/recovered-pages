@@ -17,6 +17,8 @@
   <meta name="twitter:image" content="https://recoveredpages.github.io/images/og-image.jpg">
   <title>Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prototype.css">
+  <link rel="stylesheet" href="css/prototype-b.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +35,12 @@
       </nav>
     </div>
   </header>
+
+  <form class="library-search hero-search wrap" role="search" id="library-search" action="./" method="get">
+    <label for="book-search">Search by title or author</label>
+    <input type="search" id="book-search" name="q" autocomplete="off" placeholder="Wherry, Spain, Inquisition">
+    <p class="hero-hint">Search 67 books by title or author. Press <kbd>/</kbd> to search from anywhere on the page.</p>
+  </form>
 
   <section class="recent wrap" id="recently-added" aria-labelledby="recent-heading">
     <h2 class="recent-heading" id="recent-heading">Recently added</h2>
@@ -115,10 +123,6 @@
     </div>
   </div>
 
-  <form class="library-search wrap" role="search" id="library-search" action="./" method="get">
-    <label for="book-search">Search by title or author</label>
-    <input type="search" id="book-search" name="q" autocomplete="off" placeholder="e.g. Wherry, or Spain">
-  </form>
 
   <nav class="collections wrap" aria-labelledby="collections-label">
     <p class="collections-label" id="collections-label">Browse by collection</p>
@@ -145,7 +149,7 @@
         <option value="church-history-and-the-papacy">Church History and the Papacy</option>
       </select>
     </div>
-    <p class="collections-signup">New books are added regularly. <a href="#updates">Get an email when new books are added</a>.</p>
+    <p class="collections-signup"><a href="#updates">Get an email when a new book is added</a></p>
     <p class="collection-status" id="collection-status" role="status" aria-live="polite"></p>
     <noscript><p class="collection-status">Choosing a collection needs JavaScript; every book is listed below.</p></noscript>
   </nav>
@@ -166,7 +170,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Alexander-Evidences-of-the-Christian-Religion.epub" aria-label="Download The Evidences of the Christian Religion as EPUB 248 KB">EPUB <span class="file-size">248 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/alexander.html">Read summary<span class="visually-hidden"> of The Evidences of the Christian Religion</span></a></p>
-          <p class="card-feedback"><a href="?book=alexander#feedback">Report a typo / feedback<span class="visually-hidden"> on The Evidences of the Christian Religion</span></a></p>
+          <p class="card-feedback"><a href="?book=alexander#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Evidences of the Christian Religion</span></a></p>
         </div>
       </article>
 
@@ -183,7 +187,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Anderson-Missions-to-the-Oriental-Churches-Vol-1.epub" aria-label="Download Missions to the Oriental Churches, Vol. I as EPUB 2.5 MB">EPUB <span class="file-size">2.5 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/anderson.html">Read summary<span class="visually-hidden"> of Missions to the Oriental Churches, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=anderson#feedback">Report a typo / feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=anderson#feedback">Report a typo or send feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -200,7 +204,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Anderson-Missions-to-the-Oriental-Churches-Vol-2.epub" aria-label="Download Missions to the Oriental Churches, Vol. II as EPUB 2.5 MB">EPUB <span class="file-size">2.5 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/anderson2.html">Read summary<span class="visually-hidden"> of Missions to the Oriental Churches, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=anderson2#feedback">Report a typo / feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=anderson2#feedback">Report a typo or send feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -217,7 +221,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Baird-Religion-in-America-1844.epub" aria-label="Download Religion in America as EPUB 6.2 MB">EPUB <span class="file-size">6.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/baird.html">Read summary<span class="visually-hidden"> of Religion in America</span></a></p>
-          <p class="card-feedback"><a href="?book=baird#feedback">Report a typo / feedback<span class="visually-hidden"> on Religion in America</span></a></p>
+          <p class="card-feedback"><a href="?book=baird#feedback">Report a typo or send feedback<span class="visually-hidden"> on Religion in America</span></a></p>
         </div>
       </article>
 
@@ -234,7 +238,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-1.epub" aria-label="Download History of Central America, Vol. I as EPUB 12.1 MB">EPUB <span class="file-size">12.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/bancroft1.html">Read summary<span class="visually-hidden"> of History of Central America, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=bancroft1#feedback">Report a typo / feedback<span class="visually-hidden"> on History of Central America, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=bancroft1#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of Central America, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -251,7 +255,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-2.epub" aria-label="Download History of Central America, Vol. II as EPUB 14.3 MB">EPUB <span class="file-size">14.3 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/bancroft2.html">Read summary<span class="visually-hidden"> of History of Central America, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=bancroft2#feedback">Report a typo / feedback<span class="visually-hidden"> on History of Central America, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=bancroft2#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of Central America, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -268,7 +272,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-3.epub" aria-label="Download History of Central America, Vol. III as EPUB 17.2 MB">EPUB <span class="file-size">17.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/bancroft3.html">Read summary<span class="visually-hidden"> of History of Central America, Vol. III</span></a></p>
-          <p class="card-feedback"><a href="?book=bancroft3#feedback">Report a typo / feedback<span class="visually-hidden"> on History of Central America, Vol. III</span></a></p>
+          <p class="card-feedback"><a href="?book=bancroft3#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of Central America, Vol. III</span></a></p>
         </div>
       </article>
 
@@ -285,7 +289,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Blanco-White-Practical-and-Internal-Evidence-against-Catholicism.epub" aria-label="Download Practical and Internal Evidence against Catholicism as EPUB 1.1 MB">EPUB <span class="file-size">1.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/blanco.html">Read summary<span class="visually-hidden"> of Practical and Internal Evidence against Catholicism</span></a></p>
-          <p class="card-feedback"><a href="?book=blanco#feedback">Report a typo / feedback<span class="visually-hidden"> on Practical and Internal Evidence against Catholicism</span></a></p>
+          <p class="card-feedback"><a href="?book=blanco#feedback">Report a typo or send feedback<span class="visually-hidden"> on Practical and Internal Evidence against Catholicism</span></a></p>
         </div>
       </article>
 
@@ -302,7 +306,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bourne-Narratives-of-the-Career-of-Hernando-de-Soto.epub" aria-label="Download Narratives of the Career of Hernando de Soto in the Conquest of Florida as EPUB 4.2 MB">EPUB <span class="file-size">4.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/bourne.html">Read summary<span class="visually-hidden"> of Narratives of the Career of Hernando de Soto in the Conquest of Florida</span></a></p>
-          <p class="card-feedback"><a href="?book=bourne#feedback">Report a typo / feedback<span class="visually-hidden"> on Narratives of the Career of Hernando de Soto in the Conquest of Florida</span></a></p>
+          <p class="card-feedback"><a href="?book=bourne#feedback">Report a typo or send feedback<span class="visually-hidden"> on Narratives of the Career of Hernando de Soto in the Conquest of Florida</span></a></p>
         </div>
       </article>
 
@@ -319,7 +323,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burke-A-History-of-Spain-Vol-1.epub" aria-label="Download A History of Spain, Vol. I as EPUB 1.2 MB">EPUB <span class="file-size">1.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/burke1.html">Read summary<span class="visually-hidden"> of A History of Spain, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=burke1#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of Spain, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=burke1#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Spain, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -336,7 +340,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burke-A-History-of-Spain-Vol-2.epub" aria-label="Download A History of Spain, Vol. II as EPUB 1.2 MB">EPUB <span class="file-size">1.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/burke2.html">Read summary<span class="visually-hidden"> of A History of Spain, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=burke2#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of Spain, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=burke2#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Spain, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -353,7 +357,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chapman-A-History-of-Spain.epub" aria-label="Download A History of Spain as EPUB 2.9 MB">EPUB <span class="file-size">2.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/chapman.html">Read summary<span class="visually-hidden"> of A History of Spain</span></a></p>
-          <p class="card-feedback"><a href="?book=chapman#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of Spain</span></a></p>
+          <p class="card-feedback"><a href="?book=chapman#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Spain</span></a></p>
         </div>
       </article>
 
@@ -370,7 +374,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chiniquy-Fifty-Years-in-the-Church-of-Rome.epub" aria-label="Download Fifty Years in the Church of Rome as EPUB 14.9 MB">EPUB <span class="file-size">14.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/chiniquy.html">Read summary<span class="visually-hidden"> of Fifty Years in the Church of Rome</span></a></p>
-          <p class="card-feedback"><a href="?book=chiniquy#feedback">Report a typo / feedback<span class="visually-hidden"> on Fifty Years in the Church of Rome</span></a></p>
+          <p class="card-feedback"><a href="?book=chiniquy#feedback">Report a typo or send feedback<span class="visually-hidden"> on Fifty Years in the Church of Rome</span></a></p>
         </div>
       </article>
 
@@ -388,7 +392,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chiniquy-The-Priest-the-Woman-and-the-Confessional.epub" aria-label="Download The Priest, the Woman and the Confessional as EPUB 1.4 MB">EPUB <span class="file-size">1.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/chiniquypriest.html">Read summary<span class="visually-hidden"> of The Priest, the Woman and the Confessional</span></a></p>
-          <p class="card-feedback"><a href="?book=chiniquypriest#feedback">Report a typo / feedback<span class="visually-hidden"> on The Priest, the Woman and the Confessional</span></a></p>
+          <p class="card-feedback"><a href="?book=chiniquypriest#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Priest, the Woman and the Confessional</span></a></p>
         </div>
       </article>
 
@@ -405,7 +409,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-1.epub" aria-label="Download The True History of the Conquest of New Spain, Vol. I as EPUB 13.2 MB">EPUB <span class="file-size">13.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/bernal1.html">Read summary<span class="visually-hidden"> of The True History of the Conquest of New Spain, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=bernal1#feedback">Report a typo / feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=bernal1#feedback">Report a typo or send feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -422,7 +426,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-2.epub" aria-label="Download The True History of the Conquest of New Spain, Vol. II as EPUB 27.7 MB">EPUB <span class="file-size">27.7 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/bernal2.html">Read summary<span class="visually-hidden"> of The True History of the Conquest of New Spain, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=bernal2#feedback">Report a typo / feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=bernal2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -439,7 +443,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dwight-Christianity-in-Turkey.epub" aria-label="Download Christianity in Turkey as EPUB 2.0 MB">EPUB <span class="file-size">2.0 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/dwightturkey.html">Read summary<span class="visually-hidden"> of Christianity in Turkey</span></a></p>
-          <p class="card-feedback"><a href="?book=dwightturkey#feedback">Report a typo / feedback<span class="visually-hidden"> on Christianity in Turkey</span></a></p>
+          <p class="card-feedback"><a href="?book=dwightturkey#feedback">Report a typo or send feedback<span class="visually-hidden"> on Christianity in Turkey</span></a></p>
         </div>
       </article>
 
@@ -456,7 +460,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dwight-Christianity-Revived-in-the-East.epub" aria-label="Download Christianity Revived in the East as EPUB 1.9 MB">EPUB <span class="file-size">1.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/dwightrevived.html">Read summary<span class="visually-hidden"> of Christianity Revived in the East</span></a></p>
-          <p class="card-feedback"><a href="?book=dwightrevived#feedback">Report a typo / feedback<span class="visually-hidden"> on Christianity Revived in the East</span></a></p>
+          <p class="card-feedback"><a href="?book=dwightrevived#feedback">Report a typo or send feedback<span class="visually-hidden"> on Christianity Revived in the East</span></a></p>
         </div>
       </article>
 
@@ -473,7 +477,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.epub" aria-label="Download The Variations of Popery as EPUB 1.2 MB">EPUB <span class="file-size">1.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/edgar.html">Read summary<span class="visually-hidden"> of The Variations of Popery</span></a></p>
-          <p class="card-feedback"><a href="?book=edgar#feedback">Report a typo / feedback<span class="visually-hidden"> on The Variations of Popery</span></a></p>
+          <p class="card-feedback"><a href="?book=edgar#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Variations of Popery</span></a></p>
         </div>
       </article>
 
@@ -490,7 +494,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Elliott-Delineation-of-Roman-Catholicism.epub" aria-label="Download Delineation of Roman Catholicism as EPUB 3.2 MB">EPUB <span class="file-size">3.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/elliott.html">Read summary<span class="visually-hidden"> of Delineation of Roman Catholicism</span></a></p>
-          <p class="card-feedback"><a href="?book=elliott#feedback">Report a typo / feedback<span class="visually-hidden"> on Delineation of Roman Catholicism</span></a></p>
+          <p class="card-feedback"><a href="?book=elliott#feedback">Report a typo or send feedback<span class="visually-hidden"> on Delineation of Roman Catholicism</span></a></p>
         </div>
       </article>
 
@@ -507,7 +511,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Faber-The-Difficulties-of-Romanism.epub" aria-label="Download The Difficulties of Romanism in Respect to Evidence as EPUB 1.2 MB">EPUB <span class="file-size">1.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/faber.html">Read summary<span class="visually-hidden"> of The Difficulties of Romanism in Respect to Evidence</span></a></p>
-          <p class="card-feedback"><a href="?book=faber#feedback">Report a typo / feedback<span class="visually-hidden"> on The Difficulties of Romanism in Respect to Evidence</span></a></p>
+          <p class="card-feedback"><a href="?book=faber#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Difficulties of Romanism in Respect to Evidence</span></a></p>
         </div>
       </article>
 
@@ -524,7 +528,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gavazzi-Lectures-Complete.epub" aria-label="Download The Lectures Complete of Father Gavazzi, as Delivered in New York as EPUB 1.5 MB">EPUB <span class="file-size">1.5 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/gavazzi.html">Read summary<span class="visually-hidden"> of The Lectures Complete of Father Gavazzi, as Delivered in New York</span></a></p>
-          <p class="card-feedback"><a href="?book=gavazzi#feedback">Report a typo / feedback<span class="visually-hidden"> on The Lectures Complete of Father Gavazzi, as Delivered in New York</span></a></p>
+          <p class="card-feedback"><a href="?book=gavazzi#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Lectures Complete of Father Gavazzi, as Delivered in New York</span></a></p>
         </div>
       </article>
 
@@ -541,7 +545,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Giustiniani-Papal-Rome-As-It-Is.epub" aria-label="Download Papal Rome As It Is, by a Roman as EPUB 883 KB">EPUB <span class="file-size">883 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/giustiniani.html">Read summary<span class="visually-hidden"> of Papal Rome As It Is, by a Roman</span></a></p>
-          <p class="card-feedback"><a href="?book=giustiniani#feedback">Report a typo / feedback<span class="visually-hidden"> on Papal Rome As It Is, by a Roman</span></a></p>
+          <p class="card-feedback"><a href="?book=giustiniani#feedback">Report a typo or send feedback<span class="visually-hidden"> on Papal Rome As It Is, by a Roman</span></a></p>
         </div>
       </article>
 
@@ -558,7 +562,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Guericke-Manual-of-Church-History.epub" aria-label="Download A Manual of Church History as EPUB 1.7 MB">EPUB <span class="file-size">1.7 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/guericke.html">Read summary<span class="visually-hidden"> of A Manual of Church History</span></a></p>
-          <p class="card-feedback"><a href="?book=guericke#feedback">Report a typo / feedback<span class="visually-hidden"> on A Manual of Church History</span></a></p>
+          <p class="card-feedback"><a href="?book=guericke#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Manual of Church History</span></a></p>
         </div>
       </article>
 
@@ -575,7 +579,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hoensbroech-Fourteen-Years-a-Jesuit-Vol-1.epub" aria-label="Download Fourteen Years a Jesuit, Vol. I as EPUB 1.3 MB">EPUB <span class="file-size">1.3 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/hoensbroech1.html">Read summary<span class="visually-hidden"> of Fourteen Years a Jesuit, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=hoensbroech1#feedback">Report a typo / feedback<span class="visually-hidden"> on Fourteen Years a Jesuit, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=hoensbroech1#feedback">Report a typo or send feedback<span class="visually-hidden"> on Fourteen Years a Jesuit, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -592,7 +596,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hoensbroech-Fourteen-Years-a-Jesuit-Vol-2.epub" aria-label="Download Fourteen Years a Jesuit, Vol. II as EPUB 1.4 MB">EPUB <span class="file-size">1.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/hoensbroech2.html">Read summary<span class="visually-hidden"> of Fourteen Years a Jesuit, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=hoensbroech2#feedback">Report a typo / feedback<span class="visually-hidden"> on Fourteen Years a Jesuit, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=hoensbroech2#feedback">Report a typo or send feedback<span class="visually-hidden"> on Fourteen Years a Jesuit, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -609,7 +613,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Headley-Letters-from-Italy.epub" aria-label="Download Letters from Italy as EPUB 798 KB">EPUB <span class="file-size">798 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/headley.html">Read summary<span class="visually-hidden"> of Letters from Italy</span></a></p>
-          <p class="card-feedback"><a href="?book=headley#feedback">Report a typo / feedback<span class="visually-hidden"> on Letters from Italy</span></a></p>
+          <p class="card-feedback"><a href="?book=headley#feedback">Report a typo or send feedback<span class="visually-hidden"> on Letters from Italy</span></a></p>
         </div>
       </article>
 
@@ -626,7 +630,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hopkins-The-Church-of-Rome-in-Her-Primitive-Purity.epub" aria-label="Download The Church of Rome in Her Primitive Purity as EPUB 1.6 MB">EPUB <span class="file-size">1.6 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/hopkins.html">Read summary<span class="visually-hidden"> of The Church of Rome in Her Primitive Purity</span></a></p>
-          <p class="card-feedback"><a href="?book=hopkins#feedback">Report a typo / feedback<span class="visually-hidden"> on The Church of Rome in Her Primitive Purity</span></a></p>
+          <p class="card-feedback"><a href="?book=hopkins#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Church of Rome in Her Primitive Purity</span></a></p>
         </div>
       </article>
 
@@ -644,7 +648,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hume-The-Spanish-People.epub" aria-label="Download The Spanish People as EPUB 1.6 MB">EPUB <span class="file-size">1.6 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/hume.html">Read summary<span class="visually-hidden"> of The Spanish People</span></a></p>
-          <p class="card-feedback"><a href="?book=hume#feedback">Report a typo / feedback<span class="visually-hidden"> on The Spanish People</span></a></p>
+          <p class="card-feedback"><a href="?book=hume#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Spanish People</span></a></p>
         </div>
       </article>
 
@@ -661,7 +665,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Irving-Conquest-of-Granada.epub" aria-label="Download A Chronicle of the Conquest of Granada as EPUB 1.0 MB">EPUB <span class="file-size">1.0 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/irving.html">Read summary<span class="visually-hidden"> of A Chronicle of the Conquest of Granada</span></a></p>
-          <p class="card-feedback"><a href="?book=irving#feedback">Report a typo / feedback<span class="visually-hidden"> on A Chronicle of the Conquest of Granada</span></a></p>
+          <p class="card-feedback"><a href="?book=irving#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Chronicle of the Conquest of Granada</span></a></p>
         </div>
       </article>
 
@@ -678,7 +682,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chronicle-of-James-I-King-of-Aragon-Vol-1.epub" aria-label="Download The Chronicle of James I, King of Aragon, Vol. I as EPUB 1.8 MB">EPUB <span class="file-size">1.8 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/james1.html">Read summary<span class="visually-hidden"> of The Chronicle of James I, King of Aragon, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=james1#feedback">Report a typo / feedback<span class="visually-hidden"> on The Chronicle of James I, King of Aragon, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=james1#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Chronicle of James I, King of Aragon, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -695,7 +699,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chronicle-of-James-I-King-of-Aragon-Vol-2.epub" aria-label="Download The Chronicle of James I, King of Aragon, Vol. II as EPUB 1.7 MB">EPUB <span class="file-size">1.7 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/james2.html">Read summary<span class="visually-hidden"> of The Chronicle of James I, King of Aragon, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=james2#feedback">Report a typo / feedback<span class="visually-hidden"> on The Chronicle of James I, King of Aragon, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=james2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Chronicle of James I, King of Aragon, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -713,7 +717,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.epub" aria-label="Download The Pope and the Council as EPUB 706 KB">EPUB <span class="file-size">706 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/janus.html">Read summary<span class="visually-hidden"> of The Pope and the Council</span></a></p>
-          <p class="card-feedback"><a href="?book=janus#feedback">Report a typo / feedback<span class="visually-hidden"> on The Pope and the Council</span></a></p>
+          <p class="card-feedback"><a href="?book=janus#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Pope and the Council</span></a></p>
         </div>
       </article>
 
@@ -730,7 +734,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bacon-An-Inside-View-of-the-Vatican-Council.epub" aria-label="Download An Inside View of the Vatican Council as EPUB 386 KB">EPUB <span class="file-size">386 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/bacon.html">Read summary<span class="visually-hidden"> of An Inside View of the Vatican Council</span></a></p>
-          <p class="card-feedback"><a href="?book=bacon#feedback">Report a typo / feedback<span class="visually-hidden"> on An Inside View of the Vatican Council</span></a></p>
+          <p class="card-feedback"><a href="?book=bacon#feedback">Report a typo or send feedback<span class="visually-hidden"> on An Inside View of the Vatican Council</span></a></p>
         </div>
       </article>
 
@@ -747,7 +751,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/King-The-Oriental-Church-and-the-Latin.epub" aria-label="Download The Oriental Church and the Latin as EPUB 1.1 MB">EPUB <span class="file-size">1.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/king.html">Read summary<span class="visually-hidden"> of The Oriental Church and the Latin</span></a></p>
-          <p class="card-feedback"><a href="?book=king#feedback">Report a typo / feedback<span class="visually-hidden"> on The Oriental Church and the Latin</span></a></p>
+          <p class="card-feedback"><a href="?book=king#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Oriental Church and the Latin</span></a></p>
         </div>
       </article>
 
@@ -764,7 +768,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.epub" aria-label="Download A History of the Inquisition of Spain, Vol. I as EPUB 2.2 MB">EPUB <span class="file-size">2.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/lea1.html">Read summary<span class="visually-hidden"> of A History of the Inquisition of Spain, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=lea1#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=lea1#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -781,7 +785,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-2.epub" aria-label="Download A History of the Inquisition of Spain, Vol. II as EPUB 1.7 MB">EPUB <span class="file-size">1.7 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/lea2.html">Read summary<span class="visually-hidden"> of A History of the Inquisition of Spain, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=lea2#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=lea2#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -798,7 +802,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-3.epub" aria-label="Download A History of the Inquisition of Spain, Vol. III as EPUB 1.9 MB">EPUB <span class="file-size">1.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/lea3.html">Read summary<span class="visually-hidden"> of A History of the Inquisition of Spain, Vol. III</span></a></p>
-          <p class="card-feedback"><a href="?book=lea3#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. III</span></a></p>
+          <p class="card-feedback"><a href="?book=lea3#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. III</span></a></p>
         </div>
       </article>
 
@@ -815,7 +819,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-4.epub" aria-label="Download A History of the Inquisition of Spain, Vol. IV as EPUB 2.0 MB">EPUB <span class="file-size">2.0 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/lea4.html">Read summary<span class="visually-hidden"> of A History of the Inquisition of Spain, Vol. IV</span></a></p>
-          <p class="card-feedback"><a href="?book=lea4#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. IV</span></a></p>
+          <p class="card-feedback"><a href="?book=lea4#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. IV</span></a></p>
         </div>
       </article>
 
@@ -832,7 +836,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Littledale-Plain-Reasons-against-Joining-the-Church-of-Rome.epub" aria-label="Download Plain Reasons against Joining the Church of Rome as EPUB 1.3 MB">EPUB <span class="file-size">1.3 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/littledale.html">Read summary<span class="visually-hidden"> of Plain Reasons against Joining the Church of Rome</span></a></p>
-          <p class="card-feedback"><a href="?book=littledale#feedback">Report a typo / feedback<span class="visually-hidden"> on Plain Reasons against Joining the Church of Rome</span></a></p>
+          <p class="card-feedback"><a href="?book=littledale#feedback">Report a typo or send feedback<span class="visually-hidden"> on Plain Reasons against Joining the Church of Rome</span></a></p>
         </div>
       </article>
 
@@ -849,7 +853,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-I.epub" aria-label="Download The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561 as EPUB 2.2 MB">EPUB <span class="file-size">2.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/lowery.html">Read summary<span class="visually-hidden"> of The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span></a></p>
-          <p class="card-feedback"><a href="?book=lowery#feedback">Report a typo / feedback<span class="visually-hidden"> on The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span></a></p>
+          <p class="card-feedback"><a href="?book=lowery#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span></a></p>
         </div>
       </article>
 
@@ -866,7 +870,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Majlisi-Life-and-Religion-of-Mohammed.epub" aria-label="Download The Life and Religion of Mohammed as EPUB 3.9 MB">EPUB <span class="file-size">3.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/majlisi.html">Read summary<span class="visually-hidden"> of The Life and Religion of Mohammed</span></a></p>
-          <p class="card-feedback"><a href="?book=majlisi#feedback">Report a typo / feedback<span class="visually-hidden"> on The Life and Religion of Mohammed</span></a></p>
+          <p class="card-feedback"><a href="?book=majlisi#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Life and Religion of Mohammed</span></a></p>
         </div>
       </article>
 
@@ -883,7 +887,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.epub" aria-label="Download A History of the Iconoclastic Controversy as EPUB 2.9 MB">EPUB <span class="file-size">2.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/martinicono.html">Read summary<span class="visually-hidden"> of A History of the Iconoclastic Controversy</span></a></p>
-          <p class="card-feedback"><a href="?book=martinicono#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of the Iconoclastic Controversy</span></a></p>
+          <p class="card-feedback"><a href="?book=martinicono#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Iconoclastic Controversy</span></a></p>
         </div>
       </article>
 
@@ -900,7 +904,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/McCrie-Reformation-in-Italy.epub" aria-label="Download The Reformation in Italy in the Sixteenth Century as EPUB 1.0 MB">EPUB <span class="file-size">1.0 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/mcrie.html">Read summary<span class="visually-hidden"> of The Reformation in Italy in the Sixteenth Century</span></a></p>
-          <p class="card-feedback"><a href="?book=mcrie#feedback">Report a typo / feedback<span class="visually-hidden"> on The Reformation in Italy in the Sixteenth Century</span></a></p>
+          <p class="card-feedback"><a href="?book=mcrie#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Reformation in Italy in the Sixteenth Century</span></a></p>
         </div>
       </article>
 
@@ -917,7 +921,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Monk-Awful-Disclosures-and-Six-Months-in-a-Convent.epub" aria-label="Download Awful Disclosures and Six Months in a Convent as EPUB 813 KB">EPUB <span class="file-size">813 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/monk.html">Read summary<span class="visually-hidden"> of Awful Disclosures and Six Months in a Convent</span></a></p>
-          <p class="card-feedback"><a href="?book=monk#feedback">Report a typo / feedback<span class="visually-hidden"> on Awful Disclosures and Six Months in a Convent</span></a></p>
+          <p class="card-feedback"><a href="?book=monk#feedback">Report a typo or send feedback<span class="visually-hidden"> on Awful Disclosures and Six Months in a Convent</span></a></p>
         </div>
       </article>
 
@@ -934,7 +938,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.epub" aria-label="Download The Life of Mahomet from Original Sources as EPUB 5.4 MB">EPUB <span class="file-size">5.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/muir.html">Read summary<span class="visually-hidden"> of The Life of Mahomet from Original Sources</span></a></p>
-          <p class="card-feedback"><a href="?book=muir#feedback">Report a typo / feedback<span class="visually-hidden"> on The Life of Mahomet from Original Sources</span></a></p>
+          <p class="card-feedback"><a href="?book=muir#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Life of Mahomet from Original Sources</span></a></p>
         </div>
       </article>
 
@@ -951,7 +955,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Murray-Letters-to-Bishop-Hughes.epub" aria-label="Download Letters to the Right Rev. John Hughes as EPUB 1.3 MB">EPUB <span class="file-size">1.3 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/murray.html">Read summary<span class="visually-hidden"> of Letters to the Right Rev. John Hughes</span></a></p>
-          <p class="card-feedback"><a href="?book=murray#feedback">Report a typo / feedback<span class="visually-hidden"> on Letters to the Right Rev. John Hughes</span></a></p>
+          <p class="card-feedback"><a href="?book=murray#feedback">Report a typo or send feedback<span class="visually-hidden"> on Letters to the Right Rev. John Hughes</span></a></p>
         </div>
       </article>
 
@@ -968,7 +972,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Murray-Romanism-at-Home.epub" aria-label="Download Romanism at Home: Letters to the Hon. Roger B. Taney as EPUB 1.4 MB">EPUB <span class="file-size">1.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/murrayhome.html">Read summary<span class="visually-hidden"> of Romanism at Home: Letters to the Hon. Roger B. Taney</span></a></p>
-          <p class="card-feedback"><a href="?book=murrayhome#feedback">Report a typo / feedback<span class="visually-hidden"> on Romanism at Home: Letters to the Hon. Roger B. Taney</span></a></p>
+          <p class="card-feedback"><a href="?book=murrayhome#feedback">Report a typo or send feedback<span class="visually-hidden"> on Romanism at Home: Letters to the Hon. Roger B. Taney</span></a></p>
         </div>
       </article>
 
@@ -985,7 +989,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Peck-Notes-on-Ecclesiology.epub" aria-label="Download Notes on Ecclesiology as EPUB 1.1 MB">EPUB <span class="file-size">1.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/peck.html">Read summary<span class="visually-hidden"> of Notes on Ecclesiology</span></a></p>
-          <p class="card-feedback"><a href="?book=peck#feedback">Report a typo / feedback<span class="visually-hidden"> on Notes on Ecclesiology</span></a></p>
+          <p class="card-feedback"><a href="?book=peck#feedback">Report a typo or send feedback<span class="visually-hidden"> on Notes on Ecclesiology</span></a></p>
         </div>
       </article>
 
@@ -1002,7 +1006,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Platina-Lives-of-the-Popes-Vol-1.epub" aria-label="Download The Lives of the Popes, Vol. I as EPUB 1.1 MB">EPUB <span class="file-size">1.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/platina1.html">Read summary<span class="visually-hidden"> of The Lives of the Popes, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=platina1#feedback">Report a typo / feedback<span class="visually-hidden"> on The Lives of the Popes, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=platina1#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Lives of the Popes, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -1019,7 +1023,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Platina-Lives-of-the-Popes-Vol-2.epub" aria-label="Download The Lives of the Popes, Vol. II as EPUB 897 KB">EPUB <span class="file-size">897 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/platina2.html">Read summary<span class="visually-hidden"> of The Lives of the Popes, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=platina2#feedback">Report a typo / feedback<span class="visually-hidden"> on The Lives of the Popes, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=platina2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Lives of the Popes, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -1036,7 +1040,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Goodell-Forty-Years-in-the-Turkish-Empire.epub" aria-label="Download Forty Years in the Turkish Empire as EPUB 1.5 MB">EPUB <span class="file-size">1.5 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/goodell.html">Read summary<span class="visually-hidden"> of Forty Years in the Turkish Empire</span></a></p>
-          <p class="card-feedback"><a href="?book=goodell#feedback">Report a typo / feedback<span class="visually-hidden"> on Forty Years in the Turkish Empire</span></a></p>
+          <p class="card-feedback"><a href="?book=goodell#feedback">Report a typo or send feedback<span class="visually-hidden"> on Forty Years in the Turkish Empire</span></a></p>
         </div>
       </article>
 
@@ -1054,7 +1058,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Rycaut-A-Continuation-of-the-Lives-of-the-Popes.epub" aria-label="Download A Continuation of the Lives of the Popes as EPUB 1.1 MB">EPUB <span class="file-size">1.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/rycaut.html">Read summary<span class="visually-hidden"> of A Continuation of the Lives of the Popes</span></a></p>
-          <p class="card-feedback"><a href="?book=rycaut#feedback">Report a typo / feedback<span class="visually-hidden"> on A Continuation of the Lives of the Popes</span></a></p>
+          <p class="card-feedback"><a href="?book=rycaut#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Continuation of the Lives of the Popes</span></a></p>
         </div>
       </article>
 
@@ -1071,7 +1075,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Schaff-Our-Fathers-Faith-and-Ours.epub" aria-label="Download Our Fathers’ Faith and Ours as EPUB 1.7 MB">EPUB <span class="file-size">1.7 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/schaff.html">Read summary<span class="visually-hidden"> of Our Fathers’ Faith and Ours</span></a></p>
-          <p class="card-feedback"><a href="?book=schaff#feedback">Report a typo / feedback<span class="visually-hidden"> on Our Fathers’ Faith and Ours</span></a></p>
+          <p class="card-feedback"><a href="?book=schaff#feedback">Report a typo or send feedback<span class="visually-hidden"> on Our Fathers’ Faith and Ours</span></a></p>
         </div>
       </article>
 
@@ -1088,7 +1092,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Seymour-Evenings-with-the-Romanists.epub" aria-label="Download Evenings with the Romanists as EPUB 1.8 MB">EPUB <span class="file-size">1.8 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/seymourevenings.html">Read summary<span class="visually-hidden"> of Evenings with the Romanists</span></a></p>
-          <p class="card-feedback"><a href="?book=seymourevenings#feedback">Report a typo / feedback<span class="visually-hidden"> on Evenings with the Romanists</span></a></p>
+          <p class="card-feedback"><a href="?book=seymourevenings#feedback">Report a typo or send feedback<span class="visually-hidden"> on Evenings with the Romanists</span></a></p>
         </div>
       </article>
 
@@ -1105,7 +1109,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Seymour-Mornings-among-the-Jesuits-at-Rome.epub" aria-label="Download Mornings among the Jesuits at Rome as EPUB 462 KB">EPUB <span class="file-size">462 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/seymour.html">Read summary<span class="visually-hidden"> of Mornings among the Jesuits at Rome</span></a></p>
-          <p class="card-feedback"><a href="?book=seymour#feedback">Report a typo / feedback<span class="visually-hidden"> on Mornings among the Jesuits at Rome</span></a></p>
+          <p class="card-feedback"><a href="?book=seymour#feedback">Report a typo or send feedback<span class="visually-hidden"> on Mornings among the Jesuits at Rome</span></a></p>
         </div>
       </article>
 
@@ -1122,7 +1126,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Smyth-Apostolical-Succession.epub" aria-label="Download The Prelatical Doctrine of Apostolical Succession Examined as EPUB 2.0 MB">EPUB <span class="file-size">2.0 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/smyth.html">Read summary<span class="visually-hidden"> of The Prelatical Doctrine of Apostolical Succession Examined</span></a></p>
-          <p class="card-feedback"><a href="?book=smyth#feedback">Report a typo / feedback<span class="visually-hidden"> on The Prelatical Doctrine of Apostolical Succession Examined</span></a></p>
+          <p class="card-feedback"><a href="?book=smyth#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Prelatical Doctrine of Apostolical Succession Examined</span></a></p>
         </div>
       </article>
 
@@ -1139,7 +1143,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.epub" aria-label="Download The Papacy and the Civil Power as EPUB 837 KB">EPUB <span class="file-size">837 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/thompson.html">Read summary<span class="visually-hidden"> of The Papacy and the Civil Power</span></a></p>
-          <p class="card-feedback"><a href="?book=thompson#feedback">Report a typo / feedback<span class="visually-hidden"> on The Papacy and the Civil Power</span></a></p>
+          <p class="card-feedback"><a href="?book=thompson#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Papacy and the Civil Power</span></a></p>
         </div>
       </article>
 
@@ -1156,7 +1160,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.epub" aria-label="Download The Pulpit of the American Revolution as EPUB 4.6 MB">EPUB <span class="file-size">4.6 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/thornton.html">Read summary<span class="visually-hidden"> of The Pulpit of the American Revolution</span></a></p>
-          <p class="card-feedback"><a href="?book=thornton#feedback">Report a typo / feedback<span class="visually-hidden"> on The Pulpit of the American Revolution</span></a></p>
+          <p class="card-feedback"><a href="?book=thornton#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Pulpit of the American Revolution</span></a></p>
         </div>
       </article>
 
@@ -1173,7 +1177,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/A-Watchman-History-of-Popery.epub" aria-label="Download A History of Popery as EPUB 1.4 MB">EPUB <span class="file-size">1.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/popery.html">Read summary<span class="visually-hidden"> of A History of Popery</span></a></p>
-          <p class="card-feedback"><a href="?book=popery#feedback">Report a typo / feedback<span class="visually-hidden"> on A History of Popery</span></a></p>
+          <p class="card-feedback"><a href="?book=popery#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Popery</span></a></p>
         </div>
       </article>
 
@@ -1190,7 +1194,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Second.epub" aria-label="Download The History of the Reign of Philip the Second, King of Spain as EPUB 2.1 MB">EPUB <span class="file-size">2.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/watsonphilip2.html">Read summary<span class="visually-hidden"> of The History of the Reign of Philip the Second, King of Spain</span></a></p>
-          <p class="card-feedback"><a href="?book=watsonphilip2#feedback">Report a typo / feedback<span class="visually-hidden"> on The History of the Reign of Philip the Second, King of Spain</span></a></p>
+          <p class="card-feedback"><a href="?book=watsonphilip2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The History of the Reign of Philip the Second, King of Spain</span></a></p>
         </div>
       </article>
 
@@ -1207,7 +1211,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Third.epub" aria-label="Download The History of the Reign of Philip the Third, King of Spain as EPUB 1.4 MB">EPUB <span class="file-size">1.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/watsonphilip3.html">Read summary<span class="visually-hidden"> of The History of the Reign of Philip the Third, King of Spain</span></a></p>
-          <p class="card-feedback"><a href="?book=watsonphilip3#feedback">Report a typo / feedback<span class="visually-hidden"> on The History of the Reign of Philip the Third, King of Spain</span></a></p>
+          <p class="card-feedback"><a href="?book=watsonphilip3#feedback">Report a typo or send feedback<span class="visually-hidden"> on The History of the Reign of Philip the Third, King of Spain</span></a></p>
         </div>
       </article>
 
@@ -1225,7 +1229,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-1.epub" aria-label="Download A Comprehensive Commentary on the Qurán, Vol. I as EPUB 1.8 MB">EPUB <span class="file-size">1.8 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/wherry1.html">Read summary<span class="visually-hidden"> of A Comprehensive Commentary on the Qurán, Vol. I</span></a></p>
-          <p class="card-feedback"><a href="?book=wherry1#feedback">Report a typo / feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. I</span></a></p>
+          <p class="card-feedback"><a href="?book=wherry1#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. I</span></a></p>
         </div>
       </article>
 
@@ -1242,7 +1246,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-2.epub" aria-label="Download A Comprehensive Commentary on the Qurán, Vol. II as EPUB 1.5 MB">EPUB <span class="file-size">1.5 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/wherry2.html">Read summary<span class="visually-hidden"> of A Comprehensive Commentary on the Qurán, Vol. II</span></a></p>
-          <p class="card-feedback"><a href="?book=wherry2#feedback">Report a typo / feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. II</span></a></p>
+          <p class="card-feedback"><a href="?book=wherry2#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. II</span></a></p>
         </div>
       </article>
 
@@ -1260,7 +1264,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-3.epub" aria-label="Download A Comprehensive Commentary on the Qurán, Vol. III as EPUB 1.4 MB">EPUB <span class="file-size">1.4 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/wherry3.html">Read summary<span class="visually-hidden"> of A Comprehensive Commentary on the Qurán, Vol. III</span></a></p>
-          <p class="card-feedback"><a href="?book=wherry3#feedback">Report a typo / feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. III</span></a></p>
+          <p class="card-feedback"><a href="?book=wherry3#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. III</span></a></p>
         </div>
       </article>
 
@@ -1277,7 +1281,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-4.epub" aria-label="Download A Comprehensive Commentary on the Qurán, Vol. IV as EPUB 2.2 MB">EPUB <span class="file-size">2.2 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/wherry4.html">Read summary<span class="visually-hidden"> of A Comprehensive Commentary on the Qurán, Vol. IV</span></a></p>
-          <p class="card-feedback"><a href="?book=wherry4#feedback">Report a typo / feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. IV</span></a></p>
+          <p class="card-feedback"><a href="?book=wherry4#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. IV</span></a></p>
         </div>
       </article>
 
@@ -1294,7 +1298,7 @@
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wright-Priest-and-Nun.epub" aria-label="Download Priest and Nun as EPUB 4.3 MB">EPUB <span class="file-size">4.3 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/wright.html">Read summary<span class="visually-hidden"> of Priest and Nun</span></a></p>
-          <p class="card-feedback"><a href="?book=wright#feedback">Report a typo / feedback<span class="visually-hidden"> on Priest and Nun</span></a></p>
+          <p class="card-feedback"><a href="?book=wright#feedback">Report a typo or send feedback<span class="visually-hidden"> on Priest and Nun</span></a></p>
         </div>
       </article>
 
@@ -1311,7 +1315,7 @@
     <div class="wrap">
       <div class="updates-box">
         <h2 id="updates-heading">Email updates</h2>
-        <p>Get an email when new books are added. No spam; unsubscribe anytime.</p>
+        <p>One email when a new book is added. Unsubscribe anytime.</p>
         <form class="updates-email" action="https://buttondown.com/api/emails/embed-subscribe/recoveredpages" method="post" target="popupwindow">
           <label for="updates-email">Email <span class="required-note">(required)</span></label>
           <div class="updates-email-row">
@@ -1326,8 +1330,8 @@
 
   <section class="feedback" id="feedback" aria-labelledby="feedback-heading">
     <div class="wrap feedback-inner">
-      <h2 id="feedback-heading">Feedback &amp; Suggestions</h2>
-      <p class="feedback-lede">Spot a typo, leave a comment on a book, or suggest a new title to typeset. Every note is welcome.</p>
+      <h2 id="feedback-heading">Feedback and suggestions</h2>
+      <p class="feedback-lede">Report a typo, comment on a book, or suggest a title to typeset.</p>
       <form class="feedback-form" action="https://formspree.io/f/maeozjko" method="POST">
         <input type="hidden" name="_subject" value="Recovered Pages feedback">
         <label for="fb-name">Name <span class="optional">(optional)</span></label>
@@ -1406,7 +1410,7 @@
         </select>
 
         <label for="fb-message">Message <span class="required-note">(required)</span></label>
-        <textarea id="fb-message" name="message" rows="6" required placeholder="A typo, a comment, or a book you would like to see typeset…"></textarea>
+        <textarea id="fb-message" name="message" rows="6" required placeholder="A typo, a comment, or a book to typeset"></textarea>
 
         <button class="btn-submit" type="submit">Send feedback</button>
       </form>
@@ -1417,7 +1421,7 @@
   <section class="donate" id="donate" aria-labelledby="donate-heading">
     <div class="wrap">
       <h2 id="donate-heading">Support this work</h2>
-      <p>Every book here may be downloaded free. If the library is useful to you, a small gift helps keep the typesetting going.</p>
+      <p>Every book here is free to download. If the library is useful to you, a small gift helps keep the typesetting going.</p>
       <a class="kofi-btn" href="https://ko-fi.com/recoveredpages">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v8.5A3.5 3.5 0 0 1 13.5 17h-5A3.5 3.5 0 0 1 5 13.5V6H4a1 1 0 0 1 0-2h14.5A3.5 3.5 0 0 1 22 7.5c0 1.7-1.2 3.1-2.8 3.4-.2 1.9-1.4 3.5-3.2 4.3V17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-1.3C4.2 14.7 3 12.6 3 10.2V5zm15 2.5c0-.83-.67-1.5-1.5-1.5H17v3h.5c.83 0 1.5-.67 1.5-1.5z"/></svg>
         Support this work
@@ -1764,5 +1768,6 @@
       }
     })();
   </script>
+  <script src="js/prototype.js" defer></script>
 </body>
 </html>

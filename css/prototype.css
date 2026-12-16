@@ -1,0 +1,605 @@
+/* Recovered Pages prototype redesign.
+   Loaded after style.css. Tokens follow Emil Kowalski's motion guidance:
+   strong ease-out, UI motion under 300ms, press feedback, hover gated to fine pointers. */
+
+:root {
+  --paper-bg: #f7f3ea;
+  --paper-card: #fcfaf5;
+  --ink: #221b14;
+  --ink-soft: #56493b;
+  --muted: #6b5c49;
+  --rule: #d8c9ab;
+  --rule-strong: #b9a47c;
+  --burgundy: #6b2a2a;
+  --burgundy-dark: #4a1c1c;
+  --burgundy-hover: #833636;
+  --gilt-text: #755d30;
+  --olive: #3b4832;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-book: 0 1px 1px rgba(34, 27, 20, 0.10), 0 6px 14px -6px rgba(34, 27, 20, 0.28);
+  --shadow-book-hover: 0 2px 2px rgba(34, 27, 20, 0.10), 0 12px 22px -8px rgba(34, 27, 20, 0.34);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--paper-bg);
+  background-image: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 1.0625rem;
+}
+
+.wrap { width: min(1180px, calc(100% - 3rem)); }
+
+/* ---------- Prototype label ---------- */
+.proto-label {
+  margin: 0;
+  padding: 0.3rem 1rem;
+  background: var(--ink);
+  color: #f3ead8;
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  text-align: center;
+  line-height: 1.4;
+}
+.proto-note { opacity: 0.78; letter-spacing: 0.04em; font-variant: normal; font-style: italic; }
+.proto-note::before { content: "\00b7\00a0"; font-style: normal; }
+
+/* ---------- Masthead: a journal running head, left aligned ---------- */
+.site-header {
+  text-align: left;
+  padding: 1.4rem 0 0;
+}
+.site-header .wrap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "title title nav"
+    "mission mission nav";
+  align-items: baseline;
+  column-gap: 2rem;
+  row-gap: 0.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+  box-shadow: 0 3px 0 -2px var(--rule-strong);
+}
+.site-header .eyebrow,
+.site-header .ornament { display: none; }
+.site-title {
+  grid-area: title;
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem) !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none;
+  line-height: 1.05;
+}
+.site-title a { color: inherit; text-decoration: none; }
+.mission {
+  grid-area: mission;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+.site-nav {
+  grid-area: nav;
+  justify-content: flex-end;
+  align-self: center;
+  margin: 0;
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  gap: 0.25rem 1.5rem;
+}
+.site-nav a {
+  padding: 0.35rem 0 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.site-nav a.is-current { border-bottom-color: var(--burgundy); border-bottom-width: 2px; }
+.detail-header { padding-top: 1.1rem; }
+.detail-header .site-nav { margin-top: 0; }
+
+/* ---------- Section labels ---------- */
+.recent-heading,
+.collections-label,
+.library-search label,
+.sort label {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  color: var(--gilt-text);
+}
+
+/* ---------- Recently added: a shelf, not boxes ---------- */
+.recent { padding: 1.6rem 0 0.6rem; }
+.recent-heading { text-align: left; margin-bottom: 0.9rem; }
+.recent-row { gap: 1.1rem; padding: 0.2rem 0 0.8rem; }
+.recent-item a {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.recent-item img {
+  border-radius: 2px;
+  box-shadow: var(--shadow-book);
+  margin-bottom: 0.55rem;
+  transition: box-shadow 180ms ease, transform 180ms var(--ease-out);
+}
+.recent-title { font-size: 1rem; line-height: 1.18; }
+.recent-author { font-size: 0.88rem; }
+
+/* ---------- Controls ---------- */
+.library-tools {
+  justify-content: flex-start;
+  gap: 0.6rem 1.5rem;
+  padding: 1.8rem 0 0.9rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 1.2rem;
+}
+.filter-btn {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.35rem 0.15rem 0.25rem;
+  color: var(--ink-soft);
+  background: transparent;
+  transition: color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+.filters { gap: 0.25rem 1.25rem; }
+.filter-btn.is-active {
+  background: transparent;
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
+}
+.filter-btn.empty-clear {
+  border: 1px solid var(--burgundy);
+  border-radius: 2px;
+  padding: 0.5rem 1rem;
+}
+.sort { margin-left: auto; }
+.sort select,
+#collection-select {
+  font-size: 1.02rem;
+  border-radius: 2px;
+  border-color: var(--rule-strong);
+  background-color: var(--paper-card);
+}
+
+.library-search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 26rem);
+  align-items: center;
+  gap: 0.4rem 1rem;
+  justify-content: start;
+  padding-bottom: 1rem;
+}
+.library-search input[type="search"] {
+  border-radius: 2px;
+  border-color: var(--rule-strong);
+  background: var(--paper-card);
+  font-size: 1.05rem;
+}
+
+.collections { text-align: left; padding-bottom: 0.6rem; }
+.collections-label { text-align: left; margin-bottom: 0.4rem; }
+.collection-chips { justify-content: flex-start; gap: 0.1rem 1.3rem; }
+.collection-chip {
+  font-family: "EB Garamond", serif;
+  font-size: 1.04rem;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 0.3rem 0 0.15rem;
+  background: transparent;
+  color: var(--ink-soft);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.collection-chip.is-active {
+  background: transparent;
+  color: var(--burgundy);
+  border-bottom: 2px solid var(--burgundy);
+}
+.collections-signup { text-align: left; font-size: 0.98rem; margin-top: 0.5rem; }
+.collection-status {
+  text-align: left;
+  font-style: italic;
+  font-size: 1.05rem;
+  padding-top: 0.4rem;
+}
+
+/* ---------- Catalogue: covers on a shelf ---------- */
+.library { padding-top: 0.6rem; }
+.book-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2.6rem 2rem;
+}
+.card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.cover-link,
+.cover-frame {
+  background: #2a2118;
+  border-radius: 2px;
+  box-shadow: var(--shadow-book);
+  transition: box-shadow 180ms ease, transform 180ms var(--ease-out);
+}
+.card-body { padding: 0.95rem 0 0; }
+.card-title {
+  font-size: 1.32rem;
+  line-height: 1.14;
+  letter-spacing: -0.003em;
+  margin-bottom: 0.15rem;
+}
+.card-title a { text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.card-author { font-size: 1.02rem; }
+.card-meta {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  margin: 0.25rem 0 0.4rem;
+}
+.card-desc { font-size: 0.98rem; line-height: 1.38; margin-bottom: 0.8rem; }
+.card-sources { font-size: 0.88rem; order: 5; margin: 0.6rem 0 0; }
+.card-summary { order: 3; margin: 0.7rem 0 0; }
+.card-feedback { order: 4; margin: 0.2rem 0 0; }
+.downloads { order: 2; }
+
+.card-summary,
+.card-feedback {
+  font-family: "EB Garamond", serif;
+  font-size: 0.95rem;
+}
+.card-summary a {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn,
+.btn-submit {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 1rem;
+  letter-spacing: 0.07em;
+  text-transform: none;
+  border-radius: 2px;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+.file-size {
+  font-variant: normal;
+  letter-spacing: 0.02em;
+  font-size: 0.8rem;
+}
+.btn:active,
+.btn-submit:active,
+.filter-btn:active,
+.collection-chip:active,
+.kofi-btn:active { transform: scale(0.97); }
+
+/* ---------- Book page ---------- */
+.back-nav { margin-top: 1.2rem; }
+.back-link {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 1rem;
+  letter-spacing: 0.07em;
+  text-transform: none;
+  margin-bottom: 1.4rem;
+}
+.book-detail {
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 3rem;
+}
+.detail-cover {
+  border-radius: 2px;
+  box-shadow: 0 2px 3px rgba(34, 27, 20, 0.12), 0 18px 36px -14px rgba(34, 27, 20, 0.42);
+}
+.detail-category,
+.detail-year,
+.detail-collections-label,
+.book-excerpt .book-excerpt-label,
+.edition-box h2 {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  letter-spacing: 0.09em;
+  text-transform: none;
+}
+.detail-category { font-size: 1rem; font-weight: 600; }
+.detail-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.1rem);
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+}
+.detail-author { font-size: 1.35rem; }
+.detail-year { font-size: 1rem; letter-spacing: 0.05em; }
+.detail-downloads { max-width: 24rem; }
+.detail-downloads .btn { font-size: 1.08rem; }
+.prose p { font-size: 1.14rem; line-height: 1.58; }
+.edition-note { font-size: 1.05rem; }
+blockquote.book-excerpt {
+  border-left: 0;
+  padding: 0.9rem 0 0.2rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 1.4rem;
+}
+.book-excerpt p:not(.book-excerpt-label) {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-size: 1.28rem;
+  line-height: 1.45;
+}
+.prose .summary-heading {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-variant: normal;
+  font-weight: 600;
+  font-size: 1.7rem;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink);
+  margin-top: 2rem;
+}
+.chapter-list h3 { font-size: 1.18rem; }
+.more-collection { border-top-color: var(--rule); }
+
+/* ---------- Forms and lower sections ---------- */
+.updates-box,
+.feedback-form {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: none;
+}
+.updates-box h2,
+.feedback-form label,
+.updates-email label {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  letter-spacing: 0.09em;
+  text-transform: none;
+  font-size: 1rem;
+}
+.updates-box h2 { font-weight: 600; font-size: 1.15rem; }
+.feedback { background: transparent; }
+.feedback h2,
+.donate h2 {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+.feedback h2 { color: var(--ink); }
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea,
+.updates-email input[type="email"] {
+  border-radius: 2px;
+  font-size: 1.0625rem;
+}
+.donate {
+  background: #2b211a;
+  border-top: 3px double var(--rule-strong);
+}
+.kofi-btn {
+  border-radius: 2px;
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 1.05rem;
+  letter-spacing: 0.07em;
+  text-transform: none;
+  box-shadow: none;
+  transition: background-color 150ms ease, transform 140ms var(--ease-out);
+}
+.kofi-btn:hover { transform: none; }
+.site-footer { border-top: 0; }
+.footer-nav {
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+/* ---------- Hover, only on devices that can hover ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .filter-btn:hover { color: var(--burgundy); border-bottom-color: var(--rule-strong); }
+  .filter-btn.is-active:hover { border-bottom-color: var(--burgundy); }
+  .collection-chip:hover { color: var(--burgundy); border-bottom-color: var(--rule-strong); }
+  .collection-chip.is-active:hover { border-bottom-color: var(--burgundy); }
+  .cover-link:hover,
+  .card:hover .cover-link,
+  .card:focus-within .cover-link {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-book-hover);
+  }
+  .card:hover .card-title a { color: var(--burgundy); text-decoration: underline; }
+  .recent-item a:hover img { transform: translateY(-3px); box-shadow: var(--shadow-book-hover); }
+  .detail-cover:hover { transform: none; box-shadow: 0 2px 3px rgba(34, 27, 20, 0.12), 0 18px 36px -14px rgba(34, 27, 20, 0.42); }
+}
+/* Touch: no sticky hover lift */
+@media (hover: none), (pointer: coarse) {
+  .cover-link:hover,
+  .card:hover .cover-link,
+  .detail-cover:hover,
+  .recent-item a:hover img { transform: none; }
+}
+
+/* ---------- Focus ---------- */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 2rem); }
+  .site-header .wrap {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "mission" "nav";
+    row-gap: 0.25rem;
+  }
+  .site-nav { justify-content: flex-start; margin-top: 0.5rem; }
+  .sort { margin-left: 0; }
+  .library-search { grid-template-columns: 1fr; }
+  .book-grid { gap: 2rem 1.1rem; }
+  .card-title { font-size: 1.14rem; }
+  .recent-row { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 640px) {
+  .filter-btn { min-height: 44px; }
+  .collection-select-row { align-items: flex-start; }
+  .proto-note { display: none; }
+}
+@media (max-width: 420px) {
+  .filter-btn { font-size: 0.98rem; letter-spacing: 0.04em; padding: 0.35rem 0.1rem 0.25rem; }
+  .filters { gap: 0.1rem 0.95rem; }
+}
+
+/* ---------- Reduced motion: keep color, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cover-link,
+  .cover-frame,
+  .recent-item img,
+  .btn, .btn-submit, .filter-btn, .collection-chip, .kofi-btn { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+  .cover-link:hover,
+  .card:hover .cover-link,
+  .card:focus-within .cover-link,
+  .recent-item a:hover img { transform: none; }
+  .btn:active, .btn-submit:active, .filter-btn:active, .collection-chip:active, .kofi-btn:active { transform: none; }
+}
+
+/* ---------- Sticky bar: search and back to top ---------- */
+.proto-label:focus { outline: none; }
+.proto-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--paper-bg);
+  border-bottom: 1px solid var(--ink);
+  box-shadow: 0 3px 0 -2px var(--rule-strong);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 200ms var(--ease-out), visibility 0s linear 200ms;
+}
+.proto-bar[data-visible="true"] {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 200ms var(--ease-out), visibility 0s;
+}
+@starting-style {
+  .proto-bar[data-visible="true"] { transform: translateY(-100%); }
+}
+.proto-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 0;
+}
+.proto-bar-title {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.proto-bar-search { flex: 1 1 14rem; max-width: 28rem; margin-left: auto; }
+.proto-bar-search input {
+  width: 100%;
+  min-height: 40px;
+  font-family: "EB Garamond", serif;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  padding: 0.35rem 0.7rem;
+}
+.proto-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  min-width: 40px;
+  margin-left: auto;
+  padding: 0.3rem 0.8rem;
+  font-family: "EB Garamond", serif;
+  font-variant: small-caps;
+  font-size: 1rem;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+.proto-bar-search + .proto-top-btn { margin-left: 0; }
+.proto-top-btn:active { transform: scale(0.97); }
+.proto-top-arrow {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(1px, 1px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .proto-top-btn:hover { color: var(--burgundy); border-color: var(--burgundy); }
+}
+@media (max-width: 640px) {
+  .proto-bar-title { display: none; }
+  .proto-bar-search { margin-left: 0; }
+  .proto-top-btn { min-height: 44px; }
+  .proto-bar-search input { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-bar, .proto-bar[data-visible="true"] { transition: none; transform: none; }
+  .proto-top-btn:active { transform: none; }
+}
+
+/* Phone book pages: keep the live site's tight stacking (the desktop column gap must not apply). */
+@media (max-width: 640px) {
+  .book-detail { gap: 0; }
+}
+
+/* Phones keep the live two-column catalogue. */
+@media (max-width: 720px) {
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+}
+@media (max-width: 420px) {
+  .card-desc { font-size: 0.92rem; }
+}

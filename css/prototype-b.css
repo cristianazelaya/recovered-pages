@@ -1,0 +1,120 @@
+/* Prototype B: clean modern catalogue. Search first, dense cover grid, metadata table on book pages. */
+:root {
+  --paper-bg: #fbfaf7;
+  --paper-card: #ffffff;
+  --ink: #1b1a18;
+  --ink-soft: #46423c;
+  --muted: #5a554d;
+  --rule: #e4e0d8;
+  --rule-strong: #c8c2b6;
+  --burgundy: #8b1e1e;
+  --burgundy-hover: #a12727;
+  --gilt-text: #5a554d;
+  --olive: #2f4a3a;
+}
+body { background: var(--paper-bg); }
+.proto-label { letter-spacing: 0.02em; font-size: 0.8rem; }
+
+/* Header: one quiet line */
+.site-header { padding-top: 1rem; }
+.site-header .wrap { border-bottom: 1px solid var(--rule); box-shadow: none; padding-bottom: 0.9rem; }
+
+.mission { color: var(--muted); }
+.recent-heading, .collections-label, .library-search label, .sort label, .card-meta, .detail-category,
+.updates-box h2, .feedback-form label, .updates-email label, .book-excerpt .book-excerpt-label, .detail-collections-label {
+  color: var(--muted);
+}
+
+/* Search first: a large field at the top of the library */
+.library-search.hero-search {
+  display: block;
+  padding: 2.2rem 0 1.6rem;
+  text-align: left;
+}
+.hero-search label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+}
+.hero-search input[type="search"] {
+  width: 100%;
+  max-width: 44rem;
+  font-size: 1.2rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper-card);
+}
+.hero-search .hero-hint { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.hero-search kbd {
+  font-size: 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0 0.35rem;
+}
+
+/* Recently added: a compact strip */
+.recent { padding-top: 0.4rem; }
+.recent-row { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.9rem; }
+.recent-author { color: var(--muted); }
+.recent-item img { border-radius: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+
+/* Filters */
+.library-tools { border-top: 1px solid var(--rule); }
+
+
+/* Dense catalogue: big covers, little text */
+/* Same cover columns and gaps as prototype A */
+.book-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2.6rem 2rem; }
+.cover-link, .cover-frame { border-radius: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.18), 0 4px 10px -6px rgba(0,0,0,0.3); }
+.card-body { padding-top: 0.7rem; }
+.card-author { color: var(--ink-soft); }
+.card-meta { margin: 0.2rem 0 0.5rem; }
+.card-desc { display: none; }
+.downloads { gap: 0.35rem; }
+.btn { border-radius: 3px; padding: 0.45rem 0.3rem; }
+
+/* Book page: big cover, metadata table */
+.book-detail { grid-template-columns: minmax(240px, 380px) 1fr; gap: 3.2rem; }
+.detail-cover { border-radius: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.16), 0 20px 40px -18px rgba(0,0,0,0.4); }
+.detail-author { margin-bottom: 1.1rem; }
+.meta-table {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  margin: 0 0 1.4rem;
+  max-width: 34rem;
+  font-family: "EB Garamond", serif;
+  font-size: 0.92rem;
+  border-top: 1px solid var(--rule-strong);
+}
+.meta-table dt, .meta-table dd {
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.meta-table dt { font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.74rem; padding-top: 0.7rem; }
+.meta-table dd { color: var(--ink); }
+.meta-table a { color: var(--burgundy); }
+.detail-feedback { font-size: 0.88rem; }
+
+/* Lower sections */
+.updates-box, .feedback-form { border-radius: 4px; }
+.donate { background: #1f1f1d; border-top: 0; }
+
+@media (max-width: 900px) {
+  .recent-row { display: flex; }
+}
+@media (max-width: 760px) {
+  .book-grid { gap: 2rem 1.1rem; }
+}
+@media (max-width: 720px) {
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+  .library-search.hero-search { padding: 1.4rem 0 1rem; }
+  .hero-search .hero-hint { display: none; }
+}
+@media (max-width: 640px) {
+  .meta-table { order: 5; grid-template-columns: 6.5rem 1fr; }
+  .detail-downloads { order: 4; }
+  .book-detail .detail-cover { order: 6; }
+}
