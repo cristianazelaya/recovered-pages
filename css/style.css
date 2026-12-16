@@ -1503,9 +1503,11 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
   .back-link-bottom { order: 12; }
 }
 
-/* Readable line length for summaries, excerpts and the About page */
+/* Readable line length for summaries, excerpts and the About page.
+   Sized in em, not ch: ch is the width of "0", which is wider than an average
+   letter, so 56ch let 60-76 characters onto a line. 23em gives about 56. */
 .prose p,
-.prose li { max-width: 56ch; }
+.prose li { max-width: 23em; }
 
 /* File size on its own line under the download label, no comma */
 .downloads .btn,
