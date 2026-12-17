@@ -118,3 +118,36 @@ body { background: var(--paper-bg); }
   .detail-downloads { order: 4; }
   .book-detail .detail-cover { order: 6; }
 }
+
+/* Audiobook download and podcast feed on book pages that have an audiobook */
+.detail-downloads { flex-wrap: wrap; max-width: 34rem; }
+.detail-downloads .btn { flex: 1 1 9rem; }
+.btn-audio {
+  background: transparent;
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+.btn-audio:hover { background: var(--burgundy); color: #f8f1e4; }
+.detail-audio {
+  max-width: 34rem;
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.detail-audio h2 {
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0 0 0.4rem;
+}
+.detail-audio p { margin: 0 0 0.4rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
+.detail-audio .feed-url { margin: 0; overflow-wrap: anywhere; }
+.detail-audio a { color: var(--burgundy); }
+@media (max-width: 640px) {
+  .detail-audio { order: 5; margin: -0.6rem 0 1.5rem; }
+}
