@@ -209,3 +209,21 @@
   .site-nav { gap: 0.25rem 0.75rem; }
   .site-nav .theme-toggle { width: 40px; height: 40px; }
 }
+
+/* Mobile floating buttons and search overlay */
+:root[data-theme="dark"] .rp-fab-search {
+  color: #f8f1e4;
+  background: #8f3a36;
+  border-color: #a34a46;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 18px -6px rgba(0, 0, 0, 0.7), inset 0 0 0 3px #8f3a36, inset 0 0 0 4px rgba(237, 227, 208, 0.3);
+}
+:root[data-theme="dark"] .rp-fab-top {
+  color: #ede3d0;
+  background: #2a231b;
+  border-color: var(--rule-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 14px -6px rgba(0, 0, 0, 0.7);
+}
+:root[data-theme="dark"] .rp-msearch-head { border-bottom-color: var(--rule-strong); box-shadow: 0 3px 0 -2px var(--rule); }
+:root[data-theme="dark"] .rp-msearch-input { background: var(--paper-card); color: var(--ink); border-color: var(--rule-strong); }
+:root[data-theme="dark"] .rp-msearch-all { color: #f8f1e4; background: #8f3a36; border-color: #a34a46; }
+:root[data-theme="dark"] .rp-msearch-cover { background: #0f0c09; }

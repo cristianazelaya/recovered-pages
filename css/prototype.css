@@ -603,3 +603,226 @@ textarea:focus-visible {
 @media (max-width: 420px) {
   .card-desc { font-size: 0.92rem; }
 }
+
+/* ---------- Mobile (<= 768px): bottom-right floating Search + Top, full-screen search overlay ---------- */
+.rp-fabs, .rp-msearch { display: none; }
+@media (max-width: 768px) {
+  /* The top sticky bar never shows on phones: it fights the iOS Safari keyboard. */
+  .proto-bar { display: none !important; }
+
+  .rp-fabs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.7rem;
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    pointer-events: none;
+  }
+  .rp-fabs[data-hidden="true"] { visibility: hidden; }
+  .rp-fab {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 150ms ease;
+  }
+  .rp-fab svg { display: block; }
+  .rp-fab:focus-visible { outline: 2px solid var(--gilt-text); outline-offset: 3px; }
+  .rp-fab:active { transform: scale(0.94); }
+  .rp-fab-search {
+    width: 56px;
+    height: 56px;
+    color: #fbf7ef;
+    background: #6e2c2c;
+    border: 1px solid #5a2323;
+    box-shadow: 0 1px 2px rgba(34, 27, 20, 0.22), 0 8px 18px -6px rgba(34, 27, 20, 0.45), inset 0 0 0 3px #6e2c2c, inset 0 0 0 4px rgba(251, 247, 239, 0.35);
+  }
+  .rp-fab-top {
+    width: 44px;
+    height: 44px;
+    margin-right: 6px;
+    color: #6e2c2c;
+    background: #fbf7ef;
+    border: 1px solid var(--rule-strong);
+    box-shadow: 0 1px 2px rgba(34, 27, 20, 0.14), 0 6px 14px -6px rgba(34, 27, 20, 0.38);
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+  }
+  .rp-fabs[data-scrolled="true"] .rp-fab-top {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rp-fab-search:hover { background: #833636; }
+    .rp-fab-top:hover { border-color: #6e2c2c; }
+  }
+
+  /* iOS Safari zooms into inputs under 16px. */
+  .library-search input[type="search"],
+  .rp-msearch-input { font-size: 16px; }
+
+  html.rp-msearch-open,
+  html.rp-msearch-open body { overflow: hidden; }
+  html.rp-msearch-open body {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .rp-msearch {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 100;
+    background: var(--paper-bg);
+    color: var(--ink);
+    overscroll-behavior: contain;
+  }
+  .rp-msearch[hidden] { display: none; }
+  .rp-msearch-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: calc(0.6rem + env(safe-area-inset-top, 0px)) calc(0.75rem + env(safe-area-inset-right, 0px)) 0.6rem calc(0.75rem + env(safe-area-inset-left, 0px));
+    background: var(--paper-bg);
+    border-bottom: 1px solid var(--ink);
+    box-shadow: 0 3px 0 -2px var(--rule-strong);
+  }
+  .rp-msearch-form { position: relative; flex: 1 1 auto; display: flex; min-width: 0; }
+  .rp-msearch-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.4rem 2.6rem 0.4rem 0.9rem;
+    font-family: "EB Garamond", serif;
+    color: var(--ink);
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .rp-msearch-input::-webkit-search-cancel-button,
+  .rp-msearch-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  .rp-msearch-input:focus { outline: 2px solid var(--burgundy); outline-offset: 1px; }
+  .rp-msearch-clear {
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .rp-msearch-clear[hidden] { display: none; }
+  .rp-msearch-close {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .rp-msearch-close:focus-visible,
+  .rp-msearch-clear:focus-visible,
+  .rp-msearch-all:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+  .rp-msearch-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 0.6rem calc(0.9rem + env(safe-area-inset-right, 0px)) calc(1.2rem + env(safe-area-inset-bottom, 0px)) calc(0.9rem + env(safe-area-inset-left, 0px));
+  }
+  .rp-msearch-summary {
+    margin: 0.2rem 0 0.4rem;
+    font-family: "EB Garamond", serif;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .rp-msearch-results { list-style: none; margin: 0; padding: 0; }
+  .rp-msearch-item { border-bottom: 1px solid var(--rule); }
+  .rp-msearch-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 64px;
+    padding: 0.5rem 0.15rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .rp-msearch-cover {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 64px;
+    object-fit: cover;
+    background: var(--paper-card);
+    box-shadow: var(--shadow-book);
+  }
+  .rp-msearch-text { display: flex; flex-direction: column; min-width: 0; }
+  .rp-msearch-title {
+    font-family: "Cormorant Garamond", "EB Garamond", serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+  .rp-msearch-meta { font-size: 0.95rem; color: var(--ink-soft); }
+  .rp-msearch-all {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 1rem 0 0;
+    padding: 0.5rem 1rem;
+    font-family: "EB Garamond", serif;
+    font-variant: small-caps;
+    font-size: 1.05rem;
+    letter-spacing: 0.07em;
+    color: #fbf7ef;
+    background: #6e2c2c;
+    border: 1px solid #5a2323;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .rp-msearch-all[hidden] { display: none; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .rp-fab, .rp-fab-top, .rp-fabs[data-scrolled="true"] .rp-fab-top { transition: none; }
+  .rp-fab:active { transform: none; }
+}
