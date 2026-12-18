@@ -4078,6 +4078,108 @@
       "audio": null,
       "series": null,
       "proseHtml": "<p class=\"edition-note\">New York: Harper &amp; Brothers, 1875. Collected edition, with a new preface, of Gladstone’s three tracts, together with the Rev. Philip Schaff’s <em>History of the Vatican Council</em> and the Latin and English texts of the Papal Syllabus of Errors and the Vatican Decrees.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>If there has ever been, and if there still be, a question reaching far into the future, it is the question of Church Power, and of its monstrous exaggeration into Papal Power, such as it has now for the first time been accepted by the Latin Church in its corporate capacity; amid the cold indifference or half-suppressed, ineffectual murmurs of a multitude of its members, the brave and wise resistance of a portion as yet far smaller, and the apathy, amazement, or indignation of the world.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">Collected in 1875 with a new preface, <em>Rome and the Newest Fashions in Religion</em> brings together British statesman William Ewart Gladstone’s three landmark tracts on the First Vatican Council—<em>The Vatican Decrees in their Bearing on Civil Allegiance</em>, <em>Vaticanism: An Answer to Reproofs and Replies</em>, and <em>Speeches of Pope Pius IX.</em>—examining the historical, theological, and civic consequences of the 1870 dogma of papal infallibility. This Harper &amp; Brothers collected edition also includes the Rev. Philip Schaff’s concise <em>History of the Vatican Council</em> alongside the full Latin and English texts of the 1864 <em>Papal Syllabus of Errors</em> and the 1870 <em>Dogmatic Decrees of the Vatican Council</em>, making it a self-contained primary-source volume on the Ultramontane controversy.</p>"
+    },
+    {
+      "slug": "higginson",
+      "title": "History of the United States from 986 to 1905",
+      "author": "Thomas Wentworth Higginson and William MacDonald",
+      "authorSort": "Higginson, Thomas Wentworth",
+      "workSort": "History of the United States from 986 to 1905",
+      "volume": 0,
+      "category": "history",
+      "categoryLabel": "History",
+      "topics": "United States; Native Americans; colonial America; American independence; westward expansion; slavery; Civil War; Reconstruction; Spanish-American War",
+      "collections": [],
+      "year": "1905",
+      "published": "1905",
+      "length": "435 pages",
+      "dateAdded": "2026-12-18",
+      "metaDescription": "History of the United States from 986 to 1905 by Thomas Wentworth Higginson and William MacDonald (1905): description and free PDF and EPUB download from Recovered Pages.",
+      "cardDescriptionHtml": "Thomas Wentworth Higginson and William MacDonald’s illustrated <em>History of the United States from 986 to 1905</em> (New York and London: Harper &amp; Brothers, 1905) is a new edition of Higginson’s earlier history, enlarged and carried forward to the opening of the twentieth century. In twenty-four chapters it follows the story from the first Americans and the Norse voyages, through the Spanish, French, and English explorers and settlements, the Revolution and the early republic, westward expansion, the struggle over slavery, and the Civil War and Reconstruction, closing with the Spanish-American War and the years that followed. This Recovered Pages edition includes the frontispiece portrait of Washington, the maps, plans, and illustrations, and the original index with its page references linked to this edition.",
+      "sources": [
+        {
+          "label": "Internet Archive",
+          "url": "https://archive.org/details/histunitedstat00higgrich"
+        }
+      ],
+      "sourceDetailHtml": "<a href=\"https://archive.org/details/histunitedstat00higgrich\" rel=\"noopener noreferrer\" target=\"_blank\">Internet Archive<span class=\"visually-hidden\"> (opens in a new tab)</span></a>",
+      "kindleUrl": null,
+      "pdf": {
+        "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Higginson-History-of-the-United-States.pdf",
+        "filename": "Higginson-History-of-the-United-States.pdf",
+        "size": "6.3 MB"
+      },
+      "epub": {
+        "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Higginson-History-of-the-United-States.epub",
+        "filename": "Higginson-History-of-the-United-States.epub",
+        "size": "5.3 MB"
+      },
+      "cover": {
+        "path": "images/covers/higginson.jpg",
+        "ogPath": "images/og/higginson.jpg",
+        "width": 480,
+        "height": 720,
+        "credit": "Cover artwork: Gilbert Stuart, First Portrait of Washington (painted in 1795), from the frontispiece of the 1905 Harper & Brothers edition (public domain)."
+      },
+      "previews": [
+        "images/previews/higginson-1.jpg",
+        "images/previews/higginson-2.jpg"
+      ],
+      "audio": null,
+      "series": null,
+      "proseHtml": "<p class=\"edition-note\">New York and London: Harper &amp; Brothers, 1905. Twenty-four chapters, from the first Americans to 1905, with the publishers’ note, the frontispiece portrait, maps, plans, and illustrations, and the original index.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>It happened to the writer more than once, during the American Civil War, to sail up some great Southern river that was to all appearance unvisited by the ships of man. It might well have been the entrance to a newly discovered continent.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">Thomas Wentworth Higginson and William MacDonald’s illustrated <em>History of the United States from 986 to 1905</em> (New York and London: Harper &amp; Brothers, 1905) is a new edition of Higginson’s earlier history, enlarged and carried forward to the opening of the twentieth century. In twenty-four chapters it follows the story from the first Americans and the Norse voyages, through the Spanish, French, and English explorers and settlements, the Revolution and the early republic, westward expansion, the struggle over slavery, and the Civil War and Reconstruction, closing with the Spanish-American War and the years that followed. This Recovered Pages edition includes the frontispiece portrait of Washington, the maps, plans, and illustrations, and the original index with its page references linked to this edition.</p>"
+    },
+    {
+      "slug": "fairbanks",
+      "title": "History of Florida from Its Discovery by Ponce de Leon, in 1512, to the Close of the Florida War, in 1842",
+      "author": "George R. Fairbanks",
+      "authorSort": "Fairbanks, George R.",
+      "workSort": "History of Florida",
+      "volume": 0,
+      "category": "history",
+      "categoryLabel": "History",
+      "topics": "Florida; United States; colonial America; Ponce de Leon; Narvaez; De Soto; Huguenots; St. Augustine; Seminoles; Florida War",
+      "collections": [
+        "spain-and-the-spanish-conquest"
+      ],
+      "year": "1871",
+      "published": "1871",
+      "length": "233 pages",
+      "dateAdded": "2026-12-18",
+      "metaDescription": "History of Florida from Its Discovery by Ponce de Leon, in 1512, to the Close of the Florida War, in 1842 by George R. Fairbanks (1871): description and free PDF and EPUB download from Recovered Pages.",
+      "cardDescriptionHtml": "George R. Fairbanks’s <em>History of Florida from Its Discovery by Ponce de Leon, in 1512, to the Close of the Florida War, in 1842</em> (Philadelphia: J. B. Lippincott &amp; Co.; Jacksonville: Columbus Drew, 1871) was, in the author’s words, the first connected history of the state. In twenty-three chapters it traces Florida from Ponce de Leon’s discovery and the expeditions of Narvaez and De Soto, through the Huguenot colonies and their destruction by Menendez, the founding of St. Augustine, the Spanish missions, and the British and second Spanish periods, to the cession to the United States in 1821 and the long Seminole or Florida War that ended in 1842. This Recovered Pages edition includes the author’s dedication and preface, the original footnotes, and a new contents list.",
+      "sources": [
+        {
+          "label": "Internet Archive",
+          "url": "https://archive.org/details/historyofflorida00fair"
+        }
+      ],
+      "sourceDetailHtml": "<a href=\"https://archive.org/details/historyofflorida00fair\" rel=\"noopener noreferrer\" target=\"_blank\">Internet Archive<span class=\"visually-hidden\"> (opens in a new tab)</span></a>",
+      "kindleUrl": null,
+      "pdf": {
+        "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Fairbanks-History-of-Florida.pdf",
+        "filename": "Fairbanks-History-of-Florida.pdf",
+        "size": "2.5 MB"
+      },
+      "epub": {
+        "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Fairbanks-History-of-Florida.epub",
+        "filename": "Fairbanks-History-of-Florida.epub",
+        "size": "1.3 MB"
+      },
+      "cover": {
+        "path": "images/covers/fairbanks.jpg",
+        "ogPath": "images/og/fairbanks.jpg",
+        "width": 480,
+        "height": 720,
+        "credit": "Cover engraving: Theodor de Bry after Jacques Le Moyne de Morgues, Athore Showing Laudonnière the Column Erected by Ribaut (Plate VIII of Brevis Narratio, Frankfurt, 1591), from Wikimedia Commons (public domain)."
+      },
+      "previews": [
+        "images/previews/fairbanks-1.jpg",
+        "images/previews/fairbanks-2.jpg"
+      ],
+      "audio": null,
+      "series": null,
+      "proseHtml": "<p class=\"edition-note\">Philadelphia: J. B. Lippincott &amp; Co.; Jacksonville, Fla.: Columbus Drew, 1871. Twenty-three chapters, from the discovery of Florida in 1512 to the close of the Florida War in 1842, with the author’s dedication, preface, and footnotes.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>THE discovery of Florida is one of the romantic episodes of history. Columbus and his successors had, rather by chance than design, pursued a southerly line of exploration, which had led them to the discovery, in the first instance, of the West India Islands, and, subsequently, of the mainland of South America and a small part of Central America.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">George R. Fairbanks’s <em>History of Florida from Its Discovery by Ponce de Leon, in 1512, to the Close of the Florida War, in 1842</em> (Philadelphia: J. B. Lippincott &amp; Co.; Jacksonville: Columbus Drew, 1871) was, in the author’s words, the first connected history of the state. In twenty-three chapters it traces Florida from Ponce de Leon’s discovery and the expeditions of Narvaez and De Soto, through the Huguenot colonies and their destruction by Menendez, the founding of St. Augustine, the Spanish missions, and the British and second Spanish periods, to the cession to the United States in 1821 and the long Seminole or Florida War that ended in 1842. This Recovered Pages edition includes the author’s dedication and preface, the original footnotes, and a new contents list.</p>"
     }
   ]
 }

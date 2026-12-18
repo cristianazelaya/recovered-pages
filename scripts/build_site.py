@@ -177,7 +177,7 @@ def search_topics(b, coll_map):
 
 
 # Books shown under "American History" on about.html (slugs, in display order).
-AMERICAN_HISTORY_SLUGS = ["lowery", "lowery2", "bourne", "baird", "thornton", "dorchester", "smith"]
+AMERICAN_HISTORY_SLUGS = ["lowery", "lowery2", "bourne", "baird", "thornton", "dorchester", "smith", "higginson", "fairbanks"]
 
 
 def american_history_html(books):
