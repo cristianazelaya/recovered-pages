@@ -47,6 +47,69 @@ KOFI_SVG = (
 )
 
 
+# B3 shield printer's mark (images/logo.svg), drawn inline with currentColor so it
+# follows the theme accent (burgundy in light mode, warm gilt in dark mode).
+LOGO_BODY = """<path d="M100 8 C112 20 132 26 162 26 L172 26 L172 112 C172 150 146 178 100 192 C54 178 28 150 28 112 L28 26 L38 26 C68 26 88 20 100 8 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+<path d="M100 18 C112 28 130 33 162 33 L165 33 L165 111 C165 145 142 170 100 184 C58 170 35 145 35 111 L35 33 L38 33 C70 33 88 28 100 18 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="6" d="M100 82 C88 73 72 69 52 73 L52 128 C72 124 88 128 100 137 C112 128 128 124 148 128 L148 73 C128 69 112 73 100 82 Z"/>
+  <path stroke-width="4" d="M52 135 C72 131 88 135 100 144 C112 135 128 131 148 135"/>
+  <path stroke-width="4" d="M100 82 L100 137"/>
+  <g stroke-width="3.6">
+    <path d="M64 92 C74 89 84 90 92 94"/>
+    <path d="M64 108 C74 105 84 106 92 110"/>
+    <path d="M108 94 C116 90 126 89 136 92"/>
+    <path d="M108 110 C116 106 126 105 136 108"/>
+  </g>
+</g>
+<g transform="translate(100 52)" fill="currentColor"><path d="M0 -10 C-2 -4.2 -4.2 -2 -10 0 C-4.2 2 -2 4.2 0 10 C2 4.2 4.2 2 10 0 C4.2 -2 2 -4.2 0 -10 Z"/></g>"""
+
+
+def logo_svg(cls="brand-mark"):
+    return (
+        f'<svg class="{cls}" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true" focusable="false">'
+        + LOGO_BODY.replace("\n", "") + "</svg>"
+    )
+
+
+def brand_lockup(title_html):
+    return f'<div class="brand-lockup">{logo_svg()}{title_html}</div>'
+
+
+THEME_INIT_SCRIPT = """  <script>
+    /* Runs before first paint: stored choice, else the system preference. No flash of the wrong theme. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("rp-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>"""
+
+THEME_TOGGLE = (
+    '<button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">'
+    '<svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+    '<path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+    '<svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+    '<circle cx="12" cy="12" r="4.2" fill="currentColor"/>'
+    '<g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
+    '<path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/>'
+    '</g></svg></button>'
+)
+
+
+def head_theme_and_icons(prefix=""):
+    return (
+        '  <meta name="color-scheme" content="light dark">\n'
+        + THEME_INIT_SCRIPT + "\n"
+        f'  <link rel="icon" href="{prefix}images/favicon.svg" type="image/svg+xml">\n'
+        f'  <link rel="icon" href="{prefix}images/favicon-32.png" type="image/png" sizes="32x32">\n'
+        f'  <link rel="apple-touch-icon" href="{prefix}images/apple-touch-icon.png" sizes="180x180">'
+    )
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -227,6 +290,7 @@ def build_index(data):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_theme_and_icons("")}
   <meta name="description" content="{esc(site['description'])}">
   <link rel="canonical" href="{site['url']}/">
 {feed_links_head(site['url'])}
@@ -244,19 +308,21 @@ def build_index(data):
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/prototype.css">
   <link rel="stylesheet" href="css/prototype-b.css">
+  <link rel="stylesheet" href="css/dark.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      <h1 class="site-title">Recovered Pages</h1>
+      {brand_lockup('<h1 class="site-title">Recovered Pages</h1>')}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
         <a href="index.html" class="is-current" aria-current="page">Library</a>
         <a href="about.html">About</a>
         <a href="#updates">Email updates</a>
+        {THEME_TOGGLE}
       </nav>
     </div>
   </header>
@@ -843,6 +909,7 @@ def build_book_page(b, data, series_groups):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_theme_and_icons("../")}
   <meta name="description" content="{esc(b['metaDescription'])}">
   <link rel="canonical" href="{page_url}">
 {feed_links_head(site['url'])}
@@ -865,18 +932,20 @@ def build_book_page(b, data, series_groups):
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/prototype.css">
   <link rel="stylesheet" href="../css/prototype-b.css">
+  <link rel="stylesheet" href="../css/dark.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header detail-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      <p class="site-title" style="font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:0.14em;"><a href="../index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>
+      {brand_lockup('<p class="site-title" style="font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:0.14em;"><a href="../index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>')}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <nav class="site-nav" aria-label="Site">
         <a href="../index.html">Library</a>
         <a href="../about.html">About</a>
         <a href="../index.html#updates">Email updates</a>
+        {THEME_TOGGLE}
       </nav>
     </div>
   </header>
@@ -979,6 +1048,7 @@ def build_about(data):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_theme_and_icons("")}
   <meta name="description" content="Why Recovered Pages exists: public-domain books, newly typeset and given away free as PDF and EPUB.">
   <link rel="canonical" href="{site['url']}/about.html">
 {feed_links_head(site['url'])}
@@ -996,19 +1066,21 @@ def build_about(data):
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/prototype.css">
   <link rel="stylesheet" href="css/prototype-b.css">
+  <link rel="stylesheet" href="css/dark.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      <p class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>
+      {brand_lockup('<p class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>')}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
         <a href="index.html">Library</a>
         <a href="about.html" class="is-current" aria-current="page">About</a>
         <a href="#updates">Email updates</a>
+        {THEME_TOGGLE}
       </nav>
     </div>
   </header>
@@ -1195,6 +1267,24 @@ OG_SAFE_TOP = 58       # inside the inner gilt frame (y=33) with breathing room
 OG_SAFE_BOTTOM = 572   # ditto (inner frame ends at y=597)
 
 
+OG_LOGO_H = 50         # height of the B3 shield beside the brand line
+OG_LOGO_PATH = os.path.join(ROOT, "images", "logo-1024.png")
+_OG_LOGO_CACHE = {}
+
+
+def _og_logo():
+    """B3 shield (burgundy, transparent background), cropped to its ink, or None if missing."""
+    if "img" not in _OG_LOGO_CACHE:
+        from PIL import Image
+        try:
+            m = Image.open(OG_LOGO_PATH).convert("RGBA")
+            bbox = m.getchannel("A").getbbox()
+            _OG_LOGO_CACHE["img"] = m.crop(bbox) if bbox else m
+        except (OSError, ValueError):
+            _OG_LOGO_CACHE["img"] = None
+    return _OG_LOGO_CACHE["img"]
+
+
 def _og_font(name, size):
     from PIL import ImageFont
     return ImageFont.truetype(os.path.join(ROOT, "fonts", name), size)
@@ -1344,15 +1434,32 @@ def render_og_image(b):
         lt = ink_bottom + g["author_year"]
         d.text((left, lt - L["yr"][0]), _og_spaced(year), font=f_year, fill=OG_INK_SOFT)
         ink_bottom = lt + (L["yr"][1] - L["yr"][0])
-    # ornament
+    # ornament (shifted right past the B3 shield so the shield never touches the gilt line)
     oy = ink_bottom + g["year_orn"] + 8
-    d.line([left, oy, left + 90, oy], fill=OG_GILT, width=2)
-    d.polygon([(left + 106, oy - 8), (left + 114, oy), (left + 106, oy + 8), (left + 98, oy)], outline=OG_GILT)
-    d.line([left + 130, oy, left + 220, oy], fill=OG_GILT, width=2)
-    # brand
+    _m = _og_logo()
+    orn_x = left + (round(_m.width * OG_LOGO_H / _m.height) + 18 if _m is not None else 0)
+    d.line([orn_x, oy, orn_x + 90, oy], fill=OG_GILT, width=2)
+    d.polygon([(orn_x + 106, oy - 8), (orn_x + 114, oy), (orn_x + 106, oy + 8), (orn_x + 98, oy)], outline=OG_GILT)
+    d.line([orn_x + 130, oy, orn_x + 220, oy], fill=OG_GILT, width=2)
+    # brand lockup: B3 shield + "RECOVERED PAGES", vertically centred on each other
     lt = oy + 8 + g["orn_brand"]
-    d.text((left, lt - L["br"][0]), "R E C O V E R E D   P A G E S", font=f_brand, fill=OG_BURGUNDY)
-    brand_bottom = lt + (L["br"][1] - L["br"][0])
+    brand_text = "R E C O V E R E D   P A G E S"
+    b_ink_top = lt
+    b_ink_bot = lt + (L["br"][1] - L["br"][0])
+    mark = _og_logo()
+    if mark is not None:
+        mh = OG_LOGO_H
+        mw = round(mark.width * mh / mark.height)
+        mark = mark.resize((mw, mh), Image.LANCZOS)
+        my = round((b_ink_top + b_ink_bot) / 2 - mh / 2)
+        img.paste(mark, (left, my), mark)
+        d = ImageDraw.Draw(img)
+        tx = left + mw + 18
+        brand_bottom = max(b_ink_bot, my + mh)
+    else:
+        tx = left
+        brand_bottom = b_ink_bot
+    d.text((tx, lt - L["br"][0]), brand_text, font=f_brand, fill=OG_BURGUNDY)
     info = dict(slug=b["slug"], size=L["size"], lines=len(L["t_lines"]), top=top,
                 brand_bottom=brand_bottom, author_size=a_size, author_lines=len(a_lines))
     return img, info

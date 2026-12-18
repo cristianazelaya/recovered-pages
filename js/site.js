@@ -121,3 +121,56 @@
     });
   });
 })();
+
+/* Light/dark theme toggle. The initial theme is set by the inline script in <head>. */
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll(".theme-toggle");
+  if (!buttons.length) return;
+
+  function current() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function sync() {
+    var dark = current() === "dark";
+    var label = dark ? "Switch to light mode" : "Switch to dark mode";
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+  }
+
+  function apply(theme, persist) {
+    root.setAttribute("data-theme", theme);
+    if (persist) {
+      try { localStorage.setItem("rp-theme", theme); } catch (e) {}
+    }
+    sync();
+  }
+
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener("click", function () {
+      apply(current() === "dark" ? "light" : "dark", true);
+    });
+  });
+
+  // Follow the system setting while the visitor has not chosen a theme.
+  var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq) {
+    var onChange = function (e) {
+      var stored = null;
+      try { stored = localStorage.getItem("rp-theme"); } catch (err) {}
+      if (stored !== "dark" && stored !== "light") apply(e.matches ? "dark" : "light", false);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+
+  // Keep tabs in sync.
+  window.addEventListener("storage", function (e) {
+    if (e.key === "rp-theme" && (e.newValue === "dark" || e.newValue === "light")) apply(e.newValue, false);
+  });
+
+  sync();
+})();
