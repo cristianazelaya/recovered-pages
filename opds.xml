@@ -59,6 +59,23 @@
     <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Smith-The-United-States-An-Outline-of-Political-History.pdf" type="application/pdf" title="PDF (2.7 MB)"/>
   </entry>
   <entry>
+    <id>https://recoveredpages.github.io/books/gladstone.html</id>
+    <title>Rome and the Newest Fashions in Religion: Three Tracts</title>
+    <author><name>William Ewart Gladstone</name></author>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <dc:issued>1875</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Collected in 1875 with a new preface, Rome and the Newest Fashions in Religion brings together British statesman William Ewart Gladstone’s three landmark tracts on the First Vatican Council—The Vatican Decrees in their Bearing on Civil Allegiance, Vaticanism: An Answer to Reproofs and Replies, and Speeches of Pope Pius IX.—examining the historical, theological, and civic consequences of the 1870 dogma of papal infallibility. This Harper &amp;amp; Brothers collected edition also includes the Rev. Philip Schaff’s concise History of the Vatican Council alongside the full Latin and English texts of the 1864 Papal Syllabus of Errors and the 1870 Dogmatic Decrees of the Vatican Council, making it a self-contained primary-source volume on the Ultramontane controversy.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/gladstone.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/gladstone.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/gladstone.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gladstone-Rome-and-the-Newest-Fashions-in-Religion.epub" type="application/epub+zip" title="EPUB (1.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gladstone-Rome-and-the-Newest-Fashions-in-Religion.pdf" type="application/pdf" title="PDF (2.1 MB)"/>
+  </entry>
+  <entry>
     <id>https://recoveredpages.github.io/books/dorchester.html</id>
     <title>Christianity in the United States from the First Settlement Down to the Present Time</title>
     <author><name>Daniel Dorchester, D.D.</name></author>
