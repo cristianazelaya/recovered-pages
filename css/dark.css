@@ -235,3 +235,13 @@
 :root[data-theme="dark"] .btn-share.is-copied { color: var(--olive); border-color: var(--olive); background: transparent; }
 :root[data-theme="dark"] .start-here-box { background: var(--paper-card); border-color: var(--rule); }
 :root[data-theme="dark"] .path-grid { border-top-color: var(--rule); }
+
+/* === COS-42: audiobook headphones badge, dark mode === */
+:root[data-theme="dark"] .cover-audio-badge,
+:root[data-theme="dark"] .path-audio {
+  background: #2a2118;
+  color: #f1dcae;
+  border-color: #b8955a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(20, 15, 10, 0.45);
+}
+:root[data-theme="dark"] .path-audio { box-shadow: none; }

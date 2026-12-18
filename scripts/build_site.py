@@ -123,6 +123,22 @@ SHARE_ICON_SVG = (
 )
 
 
+HEADPHONES_SVG = (
+    '<svg class="hp-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+    '<path d="M4.5 14.5v-2.7a7.5 7.5 0 0 1 15 0v2.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+    '<rect x="3" y="13.2" width="4.2" height="6.6" rx="1.6" fill="currentColor"/>'
+    '<rect x="16.8" y="13.2" width="4.2" height="6.6" rx="1.6" fill="currentColor"/>'
+    '</svg>'
+)
+
+
+def cover_audio_badge(b):
+    """Headphones pill for the top-right corner of an audiobook cover (decorative: the card text names the audiobook)."""
+    if not b.get("audio"):
+        return ""
+    return f'<span class="cover-audio-badge" aria-hidden="true" title="Audiobook available">{HEADPHONES_SVG}</span>'
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -270,7 +286,8 @@ def start_here_html(books):
             b = by_slug[s]
             lis.append(
                 f'          <li><a href="books/{esc(s)}.html">{esc(b["title"])}</a>'
-                f'<span class="path-meta">{esc(b["author"])} · {esc(b["year"])}</span></li>'
+                + (f'<span class="path-audio" role="img" aria-label="Audiobook available" title="Audiobook available">{HEADPHONES_SVG}</span>' if b.get("audio") else "")
+                + f'<span class="path-meta">{esc(b["author"])} · {esc(b["year"])}</span></li>'
             )
         cards.append(
             f'      <li class="path-card">\n'
@@ -310,7 +327,7 @@ def build_index(data):
         recent_items.append(
             f'        <li class="recent-item">\n'
             f'          <a href="books/{esc(b["slug"])}.html">\n'
-            f'            <img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}" loading="lazy">\n'
+            f'            <span class="cover-badge-wrap"><img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}" loading="lazy">{cover_audio_badge(b)}</span>\n'
             f'            <span class="recent-title">{esc(b["title"])}</span>\n'
             f'            <span class="recent-author">{esc(b["author"])}</span>\n'
             f'          </a>\n'
@@ -356,7 +373,7 @@ def build_index(data):
             f'data-collections="{esc(colls_attr)}" data-year="{esc(b["year"])}" data-audiobook="{has_audio}"'
             f' data-topics="{esc(search_topics(b, coll_map))}">\n'
             f'        <a class="cover-link" href="books/{esc(b["slug"])}.html" tabindex="-1" aria-hidden="true">'
-            f'<img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}"{lazy}></a>\n'
+            f'<img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}"{lazy}>{cover_audio_badge(b)}</a>\n'
             f'        <div class="card-body">\n'
             f'          <h2 class="card-title"><a href="books/{esc(b["slug"])}.html">{title_esc}</a></h2>\n'
             f'          <p class="card-author">{esc(b["author"])}</p>\n'
@@ -444,7 +461,7 @@ def build_index(data):
       <button class="filter-btn" type="button" data-filter="church-history" aria-pressed="false">Church History</button>
       <button class="filter-btn" type="button" data-filter="history" aria-pressed="false">History</button>
       <button class="filter-btn" type="button" data-filter="fiction" aria-pressed="false">Fiction</button>
-      <button class="filter-btn" type="button" data-filter="audiobooks" aria-pressed="false">Audiobooks ({audio_count})</button>
+      <button class="filter-btn" type="button" data-filter="audiobooks" aria-pressed="false"><span class="filter-audio-icon" aria-hidden="true">{HEADPHONES_SVG}</span>Audiobooks ({audio_count})</button>
     </nav>
     <div class="sort" role="region" aria-label="Sort books">
       <label for="sort-books">Sort by</label>
@@ -1089,7 +1106,7 @@ def build_book_page(b, data, series_groups):
             rel_items.append(
                 f'          <li class="recent-item">\n'
                 f'            <a href="{esc(r["slug"])}.html">\n'
-                f'              <img src="../{esc(r["cover"]["path"])}" alt="" width="{r["cover"]["width"]}" height="{r["cover"]["height"]}" loading="lazy">\n'
+                f'              <span class="cover-badge-wrap"><img src="../{esc(r["cover"]["path"])}" alt="" width="{r["cover"]["width"]}" height="{r["cover"]["height"]}" loading="lazy">{cover_audio_badge(r)}</span>\n'
                 f'              <span class="recent-title">{esc(r["title"])}</span>\n'
                 f'              <span class="recent-author">{esc(r["author"])}</span>\n'
                 f'              <span class="recent-year">{esc(r["year"])}</span>\n'

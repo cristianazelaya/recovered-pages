@@ -114,9 +114,8 @@ body { background: var(--paper-bg); }
   .hero-search .hero-hint { display: none; }
 }
 @media (max-width: 640px) {
-  .meta-table { order: 5; grid-template-columns: 6.5rem 1fr; }
-  .detail-downloads { order: 4; }
-  .book-detail .detail-cover { order: 6; }
+  /* COS-42: phone order is title/author, details, cover, then downloads (see style.css). */
+  .meta-table { grid-template-columns: 6.5rem 1fr; }
 }
 
 /* Audiobook download and podcast feed on book pages that have an audiobook */

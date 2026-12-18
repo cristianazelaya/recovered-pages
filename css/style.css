@@ -1690,3 +1690,61 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
   .path-grid { padding-left: 0.85rem; padding-right: 0.85rem; }
   .start-here { margin-bottom: 1.2rem; }
 }
+
+/* === COS-42: audiobook headphones badge on covers, Start here and the Audiobooks filter === */
+.cover-link { position: relative; }
+.cover-badge-wrap { position: relative; display: block; }
+.cover-badge-wrap img { margin-bottom: 0; }
+.cover-badge-wrap { margin-bottom: 0.55rem; }
+.cover-audio-badge {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: #f8f1e0;
+  color: #5e2329;
+  border: 1px solid #8a6a3a;
+  box-shadow: 0 1px 2px rgba(20, 12, 6, 0.45), 0 0 0 2px rgba(248, 241, 224, 0.55);
+  pointer-events: none;
+}
+.cover-audio-badge .hp-icon { width: 1.15rem; height: 1.15rem; display: block; }
+.recent-item a:hover .cover-badge-wrap img { transform: none; }
+.filter-audio-icon { display: inline-flex; vertical-align: -0.18em; margin-right: 0.35rem; }
+.filter-audio-icon .hp-icon { width: 1.05em; height: 1.05em; display: block; }
+.path-audio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.15em;
+  margin-left: 0.35rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: #f8f1e0;
+  color: #5e2329;
+  border: 1px solid #8a6a3a;
+}
+.path-audio .hp-icon { width: 0.85rem; height: 0.85rem; display: block; }
+@media (max-width: 720px) {
+  .cover-audio-badge { top: 0.35rem; right: 0.35rem; width: 1.75rem; height: 1.75rem; }
+  .cover-audio-badge .hp-icon { width: 1rem; height: 1rem; }
+}
+@media (max-width: 420px) {
+  .cover-audio-badge { top: 0.3rem; right: 0.3rem; width: 1.55rem; height: 1.55rem; }
+  .cover-audio-badge .hp-icon { width: 0.9rem; height: 0.9rem; }
+}
+
+/* === COS-42: phone book pages — title and details, then the cover, then the download links === */
+@media (max-width: 640px) {
+  .detail-main > .meta-table { order: 4; margin-bottom: 1.1rem; }
+  .book-detail .detail-cover { order: 5; margin: 0.2rem auto 1.1rem; }
+  .detail-main > .detail-downloads { order: 6; margin: 0 0 1.1rem; }
+  .detail-main > .detail-audio,
+  .detail-main > .series-nav { order: 7; margin-top: 0; }
+}
