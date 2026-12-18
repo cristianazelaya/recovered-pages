@@ -113,6 +113,16 @@ def head_theme_and_icons(prefix=""):
     )
 
 
+SHARE_ICON_SVG = (
+    '<svg class="share-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+    '<circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+    '<circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+    '<circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+    '<path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    '</svg>'
+)
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -200,6 +210,90 @@ def american_history_html(books):
         f'      <p>{len(items)} {noun} on the history of America and the United States, '
         'from the Spanish explorers and colonial settlements to the Revolution, the Civil War and Reconstruction:</p>\n'
         '      <ul class="about-collections">\n' + "\n".join(lis) + "\n      </ul>"
+    )
+
+
+# "Start here" curated reading paths on the homepage: (id, name, orientation note, [slugs in reading order]).
+# Every slug is checked against data/books.json at build time (validate_reading_paths).
+READING_PATHS = [
+    (
+        "reformation",
+        "The Reformation",
+        "The Reformation beyond Germany and Switzerland, the age of Philip II, and the Protestant faith compared with Rome.",
+        ["mcrie", "watsonphilip2", "schaff"],
+    ),
+    (
+        "spanish-conquest",
+        "Spanish Conquest & the Americas",
+        "Follow the conquest in order: Mexico in an eyewitness account, De Soto in Florida, the early settlements, and Florida’s later history.",
+        ["bernal1", "bourne", "lowery", "fairbanks"],
+    ),
+    (
+        "american-history",
+        "American History",
+        "From the sermons of the Revolution to political histories that carry the story through the nineteenth century.",
+        ["thornton", "smith", "higginson"],
+    ),
+    (
+        "church-history",
+        "Church History & Christian Classics",
+        "Three approachable entry points: a short classic of Christian evidences, the early church, and a general church history.",
+        ["alexander", "hopkins", "guericke"],
+    ),
+]
+
+
+def validate_reading_paths(books):
+    """Fail the build if a reading path names a slug that is not in data/books.json."""
+    known = {b["slug"] for b in books}
+    problems = []
+    if len(READING_PATHS) != 4:
+        problems.append(f"expected 4 reading paths, found {len(READING_PATHS)}")
+    for pid, name, _note, slugs in READING_PATHS:
+        if not 3 <= len(slugs) <= 4:
+            problems.append(f"path {pid!r} has {len(slugs)} books (expected 3-4)")
+        for s in slugs:
+            if s not in known:
+                problems.append(f"path {pid!r} ({name}) names unknown slug {s!r}")
+            elif not os.path.isfile(os.path.join(ROOT, "books", f"{s}.html")):
+                problems.append(f"path {pid!r} slug {s!r} has no books/{s}.html")
+    if problems:
+        raise SystemExit("Reading paths check failed:\n  " + "\n  ".join(problems))
+
+
+def start_here_html(books):
+    by_slug = {b["slug"]: b for b in books}
+    cards = []
+    for i, (pid, name, note, slugs) in enumerate(READING_PATHS, 1):
+        lis = []
+        for s in slugs:
+            b = by_slug[s]
+            lis.append(
+                f'          <li><a href="books/{esc(s)}.html">{esc(b["title"])}</a>'
+                f'<span class="path-meta">{esc(b["author"])} · {esc(b["year"])}</span></li>'
+            )
+        cards.append(
+            f'      <li class="path-card">\n'
+            f'        <h3 class="path-title" id="path-{esc(pid)}"><span class="path-num" aria-hidden="true">{i}</span>{esc(name)}</h3>\n'
+            f'        <p class="path-note">{esc(note)}</p>\n'
+            f'        <ol class="path-books" aria-labelledby="path-{esc(pid)}">\n'
+            + "\n".join(lis) + "\n"
+            f'        </ol>\n'
+            f'      </li>'
+        )
+    return (
+        '  <section class="start-here wrap" id="start-here" aria-labelledby="start-here-heading">\n'
+        '    <details class="start-here-box">\n'
+        '      <summary class="start-here-summary">\n'
+        '        <span class="start-here-title" id="start-here-heading">Start here</span>\n'
+        f'        <span class="start-here-sub">{len(READING_PATHS)} reading paths for newcomers</span>\n'
+        '        <span class="start-here-cue" aria-hidden="true"></span>\n'
+        '      </summary>\n'
+        '      <ol class="path-grid">\n'
+        + "\n".join(cards) + "\n"
+        '      </ol>\n'
+        '    </details>\n'
+        '  </section>'
     )
 
 
@@ -379,6 +473,8 @@ def build_index(data):
     <p class="collection-status" id="collection-status" role="status" aria-live="polite"></p>
     <noscript><p class="collection-status">Choosing a collection needs JavaScript; every book is listed below.</p></noscript>
   </nav>
+
+{start_here_html(books)}
 
   <main id="main" tabindex="-1" class="library wrap">
     <div class="book-grid">
@@ -1088,6 +1184,8 @@ def build_book_page(b, data, series_groups):
       </dl>
       <div class="detail-downloads">
 {chr(10).join(dl_links)}
+        <button class="btn btn-share" type="button" data-share data-share-title="{esc(title)}" data-share-author="{esc(author)}" data-share-url="{esc(page_url)}" hidden>{SHARE_ICON_SVG}<span class="share-label">Share</span><span class="visually-hidden"> {esc(title)}</span></button>
+        <span class="share-status" role="status" aria-live="polite"></span>
       </div>{audio_html}{series_html}
       <p class="detail-feedback"><a href="../index.html?book={esc(slug)}#feedback">Report a typo or send feedback</a></p>
       <div class="prose">
@@ -1631,6 +1729,9 @@ def main(argv=None):
     for sid in series_groups:
         series_groups[sid].sort(key=lambda x: x["series"]["volume"])
 
+    # "Start here" reading paths must only name real books.
+    validate_reading_paths(data["books"])
+
     # Write index.html
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index(data))
@@ -1669,7 +1770,8 @@ def main(argv=None):
     print(
         f"Built site from data/books.json: {len(data['books'])} books, "
         f"{len(series_groups)} multi-volume sets ({sum(len(v) for v in series_groups.values())} vols), "
-        f"index.html, about.html, sitemap.xml, feed.xml, opds.xml."
+        f"index.html, about.html, sitemap.xml, feed.xml, opds.xml. "
+        f"Start here: {len(READING_PATHS)} reading paths, all slugs verified."
     )
     print(
         f"OG images: {len(og_missing_changed)} missing created"

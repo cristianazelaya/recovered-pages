@@ -227,3 +227,11 @@
 :root[data-theme="dark"] .rp-msearch-input { background: var(--paper-card); color: var(--ink); border-color: var(--rule-strong); }
 :root[data-theme="dark"] .rp-msearch-all { color: #f8f1e4; background: #8f3a36; border-color: #a34a46; }
 :root[data-theme="dark"] .rp-msearch-cover { background: #0f0c09; }
+
+/* COS-41: Share button and "Start here" reading paths in dark mode */
+:root[data-theme="dark"] .btn-share { color: var(--burgundy); border-color: var(--burgundy); }
+:root[data-theme="dark"] .btn-share:hover,
+:root[data-theme="dark"] .btn-share:focus-visible { background: var(--btn-fill); border-color: var(--btn-fill); color: var(--btn-text); }
+:root[data-theme="dark"] .btn-share.is-copied { color: var(--olive); border-color: var(--olive); background: transparent; }
+:root[data-theme="dark"] .start-here-box { background: var(--paper-card); border-color: var(--rule); }
+:root[data-theme="dark"] .path-grid { border-top-color: var(--rule); }

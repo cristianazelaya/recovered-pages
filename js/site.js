@@ -174,3 +174,82 @@
 
   sync();
 })();
+
+/* Share button on book pages: native share sheet where available, otherwise copy the canonical link. */
+(function () {
+  var buttons = document.querySelectorAll("button[data-share]");
+  if (!buttons.length) return;
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var label = btn.querySelector(".share-label");
+    var status = btn.parentNode.querySelector(".share-status");
+    var timer = null;
+    btn.hidden = false;
+
+    function feedback(text, isError) {
+      if (label) label.textContent = isError ? "Share" : text;
+      btn.classList.toggle("is-copied", !isError);
+      if (status) {
+        status.classList.toggle("is-error", !!isError);
+        status.textContent = "";
+        window.setTimeout(function () { status.textContent = text; }, 50);
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        if (label) label.textContent = "Share";
+        btn.classList.remove("is-copied");
+        if (status) status.textContent = "";
+      }, isError ? 6000 : 2000);
+    }
+
+    function copyLink(url) {
+      copyText(url).then(function (ok) {
+        if (ok) feedback("Link copied", false);
+        else feedback("Could not copy the link: " + url, true);
+      });
+    }
+
+    btn.addEventListener("click", function () {
+      var title = btn.getAttribute("data-share-title") || document.title;
+      var author = btn.getAttribute("data-share-author") || "";
+      var url = btn.getAttribute("data-share-url") || window.location.href;
+      var text = "\u201c" + title + "\u201d by " + author + " \u2014 free edition on Recovered Pages";
+      if (typeof navigator.share === "function") {
+        var p;
+        try { p = navigator.share({ title: title, text: text, url: url }); } catch (e) { p = Promise.reject(e); }
+        Promise.resolve(p).then(null, function (err) {
+          if (err && err.name === "AbortError") return; // visitor closed the share sheet
+          copyLink(url);
+        });
+        return;
+      }
+      copyLink(url);
+    });
+  });
+})();
+
