@@ -40,7 +40,7 @@
     var label = document.createElement("label");
     label.className = "visually-hidden";
     label.setAttribute("for", "proto-bar-search");
-    label.textContent = "Search by title or author";
+    label.textContent = "Search by title, author, or topic";
     mirror = document.createElement("input");
     mirror.type = "search";
     mirror.id = "proto-bar-search";

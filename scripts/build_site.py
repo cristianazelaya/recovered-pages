@@ -8,7 +8,17 @@ Reads data/books.json and generates:
   - sitemap.xml
   - feed.xml (Atom 1.0)
   - opds.xml (OPDS 1.2 acquisition catalog)
+  - images/og/<slug>.jpg (1200x630 link-preview cards; missing ones are generated,
+    all are regenerated with --og)
+
+Usage:
+  python3 scripts/build_site.py            build pages/feeds and any missing OG images
+  python3 scripts/build_site.py --og       also regenerate every OG image
+  python3 scripts/build_site.py --og-slug smith [--og-slug gladstone]
+                                           also regenerate the named OG image(s)
 """
+
+import argparse
 
 import html
 import json
@@ -90,6 +100,43 @@ def newest_first(books):
     return [b for _, b in indexed]
 
 
+def search_topics(b, coll_map):
+    """Concise topic text for homepage search: category, collection names and curated topics."""
+    parts = [b.get("categoryLabel", "")]
+    parts += [coll_map[c] for c in b.get("collections", []) if c in coll_map]
+    if b.get("audio"):
+        parts.append("Audiobook")
+    topics = b.get("topics") or ""
+    if isinstance(topics, list):
+        topics = "; ".join(topics)
+    parts.append(topics)
+    return "; ".join(p.strip() for p in parts if p and p.strip())
+
+
+# Books shown under "American History" on about.html (slugs, in display order).
+AMERICAN_HISTORY_SLUGS = ["lowery", "lowery2", "bourne", "baird", "thornton", "dorchester", "smith"]
+
+
+def american_history_html(books):
+    by_slug = {b["slug"]: b for b in books}
+    items = [by_slug[s] for s in AMERICAN_HISTORY_SLUGS if s in by_slug]
+    if not items:
+        return ""
+    lis = []
+    for b in items:
+        lis.append(
+            f'        <li><a href="books/{esc(b["slug"])}.html">{esc(b["title"])}</a> — '
+            f'{esc(b["author"])} ({esc(b["year"])})</li>'
+        )
+    noun = "book" if len(items) == 1 else "books"
+    return (
+        '      <h3 class="summary-heading" id="american-history">American History</h3>\n'
+        f'      <p>{len(items)} {noun} on the history of America and the United States, '
+        'from the Spanish explorers and colonial settlements to the Revolution, the Civil War and Reconstruction:</p>\n'
+        '      <ul class="about-collections">\n' + "\n".join(lis) + "\n      </ul>"
+    )
+
+
 def build_index(data):
     site = data["site"]
     books = data["books"]
@@ -146,7 +193,8 @@ def build_index(data):
         cards_html.append(
             f'      <article class="card" data-added="{esc(b["dateAdded"])}" data-category="{esc(b["category"])}" '
             f'data-author="{esc(b["authorSort"])}" data-work="{esc(b["workSort"])}" data-volume="{b["volume"]}" '
-            f'data-collections="{esc(colls_attr)}" data-year="{esc(b["year"])}" data-audiobook="{has_audio}">\n'
+            f'data-collections="{esc(colls_attr)}" data-year="{esc(b["year"])}" data-audiobook="{has_audio}"'
+            f' data-topics="{esc(search_topics(b, coll_map))}">\n'
             f'        <a class="cover-link" href="books/{esc(b["slug"])}.html" tabindex="-1" aria-hidden="true">'
             f'<img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}"{lazy}></a>\n'
             f'        <div class="card-body">\n'
@@ -214,9 +262,9 @@ def build_index(data):
   </header>
 
   <form class="library-search hero-search wrap" role="search" id="library-search" action="./" method="get">
-    <label for="book-search">Search by title or author</label>
+    <label for="book-search">Search by title, author, or topic</label>
     <input type="search" id="book-search" name="q" autocomplete="off" placeholder="Wherry, Spain, Inquisition">
-    <p class="hero-hint">Search {total_books} books by title or author. Press <kbd>/</kbd> to search from anywhere on the page.</p>
+    <p class="hero-hint">Search {total_books} books by title, author, or topic. Press <kbd>/</kbd> to search from anywhere on the page.</p>
   </form>
 
   <section class="recent wrap" id="recently-added" aria-labelledby="recent-heading">
@@ -416,7 +464,10 @@ def build_index(data):
         if (!card.__searchText) {{
           var t = card.querySelector(".card-title");
           var a = card.querySelector(".card-author");
-          card.__searchText = foldText((t ? t.textContent : "") + " " + (a ? a.textContent : "") + " " + author(card) + " " + work(card));
+          var m = card.querySelector(".card-meta");
+          var d = card.querySelector(".card-desc");
+          card.__searchText = foldText((t ? t.textContent : "") + " " + (a ? a.textContent : "") + " " + author(card) + " " + work(card) +
+            " " + (m ? m.textContent : "") + " " + (d ? d.textContent : "") + " " + (card.getAttribute("data-topics") || ""));
         }}
         return card.__searchText;
       }}
@@ -973,7 +1024,7 @@ def build_about(data):
 {chr(10).join(coll_lis)}
       </ul>
       <p>Among them are Bernal Díaz del Castillo’s <a href="books/bernal1.html">True History of the Conquest of New Spain</a>, Henry Charles Lea’s four-volume <a href="books/lea1.html">History of the Inquisition of Spain</a>, Rufus Anderson’s <a href="books/anderson.html">Missions to the Oriental Churches</a>, E. M. Wherry’s <a href="books/wherry1.html">Comprehensive Commentary on the Qurán</a>, and Archibald Alexander’s <a href="books/alexander.html">Evidences of the Christian Religion</a>.</p>
-      <p>Books on American history include Woodbury Lowery’s <a href="books/lowery.html">Spanish Settlements within the Present Limits of the United States</a>, Bourne’s <a href="books/bourne.html">Narratives of the Career of Hernando de Soto in the Conquest of Florida</a>, Robert Baird’s <a href="books/baird.html">Religion in America</a>, John Wingate Thornton’s <a href="books/thornton.html">Pulpit of the American Revolution</a> and Daniel Dorchester’s <a href="books/dorchester.html">Christianity in the United States</a>.</p>
+{american_history_html(books)}
       <p>The library began with 38 books on 28 November 2026 and has grown since. The most recent additions are {recent_prose}.</p>
 
       <h2 class="summary-heading">How the books are prepared</h2>
@@ -990,7 +1041,7 @@ def build_about(data):
       </ul>
 
       <h2 class="summary-heading">Finding a book</h2>
-      <p>On the <a href="index.html">library page</a>, search by title or author, or filter by category, collection, or audiobooks, and sort by author, title or date added. A “Recently added” row at the top shows the newest books. Once you scroll down, a bar at the top of the page gives you the search box and a Top button. Press <kbd>/</kbd> to jump to the search box from anywhere on the page.</p>
+      <p>On the <a href="index.html">library page</a>, search by title, author, or topic, or filter by category, collection, or audiobooks, and sort by author, title or date added. A “Recently added” row at the top shows the newest books. Once you scroll down, a bar at the top of the page gives you the search box and a Top button. Press <kbd>/</kbd> to jump to the search box from anywhere on the page.</p>
 
       <h2 class="summary-heading">Staying in touch</h2>
       <p>To hear about new books, use the email updates form below or subscribe via <a href="feed.xml">RSS</a>. It sends one email when a new book is added, and you can unsubscribe anytime. To report a typo or suggest a public-domain title for the library, use the <a href="index.html#feedback">feedback form</a> on the library page.</p>
@@ -1125,7 +1176,224 @@ def build_opds(data):
     return "\n".join(lines)
 
 
-def main():
+
+# ---------------------------------------------------------------- OG images
+# 1200x630 link-preview cards (images/og/<slug>.jpg): cover on the left, category,
+# title, author, year and "Recovered Pages" on the right, in the site's parchment
+# and gilt style. Metadata comes straight from data/books.json (never scraped HTML).
+
+OG_W, OG_H = 1200, 630
+OG_PARCHMENT = (243, 234, 216)
+OG_PARCHMENT_DEEP = (231, 220, 198)
+OG_INK = (36, 28, 20)
+OG_INK_SOFT = (92, 78, 61)
+OG_GILT = (184, 150, 88)
+OG_GILT_TEXT = (122, 97, 50)
+OG_RULE = (201, 180, 138)
+OG_BURGUNDY = (110, 44, 44)
+OG_SAFE_TOP = 58       # inside the inner gilt frame (y=33) with breathing room
+OG_SAFE_BOTTOM = 572   # ditto (inner frame ends at y=597)
+
+
+def _og_font(name, size):
+    from PIL import ImageFont
+    return ImageFont.truetype(os.path.join(ROOT, "fonts", name), size)
+
+
+def _og_wrap(draw, text, fnt, max_w):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=fnt) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _og_spaced(text):
+    return " ".join(text)
+
+
+def render_og_image(b):
+    """Render one book's OG card and return (PIL image, info dict)."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    title = b["title"]
+    author = b.get("author", "")
+    year = str(b.get("year") or "")
+    category = b.get("categoryLabel") or ""
+
+    img = Image.new("RGB", (OG_W, OG_H), OG_PARCHMENT)
+    shade = Image.new("L", (OG_W, OG_H), 0)
+    sd = ImageDraw.Draw(shade)
+    sd.rectangle([0, 0, OG_W, OG_H], fill=70)
+    sd.ellipse([-200, -260, OG_W + 200, OG_H + 160], fill=0)
+    shade = shade.filter(ImageFilter.GaussianBlur(80))
+    img.paste(Image.new("RGB", (OG_W, OG_H), OG_PARCHMENT_DEEP), (0, 0), shade)
+    d = ImageDraw.Draw(img)
+
+    d.rectangle([22, 22, OG_W - 23, OG_H - 23], outline=OG_GILT, width=3)
+    d.rectangle([32, 32, OG_W - 33, OG_H - 33], outline=OG_RULE, width=1)
+
+    cover = Image.open(os.path.join(ROOT, b["cover"]["path"])).convert("RGB")
+    ch = 530
+    cw = round(cover.width * ch / cover.height)
+    cover = cover.resize((cw, ch), Image.LANCZOS)
+    cx, cy = 80, (OG_H - ch) // 2
+    shadow = Image.new("RGBA", (OG_W, OG_H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rectangle([cx + 10, cy + 14, cx + cw + 10, cy + ch + 14], fill=(36, 28, 20, 110))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+    img.paste(shadow, (0, 0), shadow)
+    img.paste(cover, (cx, cy))
+    d = ImageDraw.Draw(img)
+    d.rectangle([cx - 1, cy - 1, cx + cw, cy + ch], outline=(60, 48, 34), width=1)
+
+    left = cx + cw + 70
+    right = OG_W - 75
+    max_w = right - left
+
+    f_eyebrow = _og_font("Cinzel.ttf", 24)
+    f_year = _og_font("Cinzel.ttf", 24)
+    f_brand = _og_font("Cinzel.ttf", 26)
+
+    # Author: shrink (down to 32px) and, only if still too wide, wrap onto two lines.
+    a_size = 44
+    while a_size > 32 and d.textlength(author, font=_og_font("EBGaramond-Italic.ttf", a_size)) > max_w:
+        a_size -= 1
+    f_author = _og_font("EBGaramond-Italic.ttf", a_size)
+    a_lines = [author] if d.textlength(author, font=f_author) <= max_w else _og_wrap(d, author, f_author, max_w)
+
+    def ink_h(fnt, text):
+        bb = fnt.getbbox(text or "Ag")
+        return bb[1], bb[3]  # top offset, bottom offset from the draw origin
+
+    # Build the vertical layout as a list of (kind, payload, height) using real ink extents.
+    avail = OG_SAFE_BOTTOM - OG_SAFE_TOP
+
+    def layout(size):
+        f_title = _og_font("CormorantGaramond.ttf", size)
+        t_lines = _og_wrap(d, title, f_title, max_w)
+        n = len(t_lines)
+        # Long titles get slightly tighter leading and gaps.
+        lead = 1.08 if n <= 3 else 1.02
+        gap_scale = 1.0 if n <= 3 else 0.7
+        items = []  # (kind, text, font, fill, advance_to_next_top)
+        eb_top, eb_bot = ink_h(f_eyebrow, "H")
+        items.append(("eyebrow", _og_spaced((category or "Recovered Pages").upper()), f_eyebrow, OG_GILT_TEXT, eb_top, eb_bot))
+        t_ext = [ink_h(f_title, ln) for ln in t_lines]
+        a_ext = [ink_h(f_author, ln) for ln in a_lines]
+        y_top, y_bot = ink_h(f_year, "H")
+        b_top, b_bot = ink_h(f_brand, "H")
+        line_h = round(size * lead)
+        a_line_h = round(a_size * 1.15)
+        gaps = {
+            "eb_title": round(26 * gap_scale),
+            "title_author": round(22 * gap_scale),
+            "author_year": round(16 * gap_scale),
+            "year_orn": round(26 * gap_scale),
+            "orn_brand": round(22 * gap_scale),
+        }
+        # total ink height
+        h = (eb_bot - eb_top) + gaps["eb_title"]
+        h += (n - 1) * line_h + (t_ext[-1][1] - t_ext[0][0])
+        h += gaps["title_author"]
+        h += (len(a_lines) - 1) * a_line_h + (a_ext[-1][1] - a_ext[0][0])
+        if year:
+            h += gaps["author_year"] + (y_bot - y_top)
+        h += gaps["year_orn"] + 16  # ornament (8px above/below its centre line)
+        h += gaps["orn_brand"] + (b_bot - b_top)
+        too_wide = any(d.textlength(ln, font=f_title) > max_w for ln in t_lines)
+        return dict(f_title=f_title, t_lines=t_lines, t_ext=t_ext, a_ext=a_ext, line_h=line_h,
+                    a_line_h=a_line_h, gaps=gaps, h=h, eb=(eb_top, eb_bot), yr=(y_top, y_bot),
+                    br=(b_top, b_bot), too_wide=too_wide, size=size)
+
+    chosen = None
+    for size in range(76, 39, -2):
+        L = layout(size)
+        if L["h"] <= avail and not L["too_wide"] and len(L["t_lines"]) <= 5:
+            chosen = L
+            break
+    if chosen is None:
+        chosen = layout(40)
+    L = chosen
+
+    top = OG_SAFE_TOP + max(0, (avail - L["h"]) // 2)
+    g = L["gaps"]
+    # eyebrow
+    y = top - L["eb"][0]
+    d.text((left, y), _og_spaced((category or "Recovered Pages").upper()), font=f_eyebrow, fill=OG_GILT_TEXT)
+    ink_bottom = top + (L["eb"][1] - L["eb"][0])
+    # title
+    first_top = ink_bottom + g["eb_title"]
+    for i, ln in enumerate(L["t_lines"]):
+        lt = first_top + i * L["line_h"] + (L["t_ext"][i][0] - L["t_ext"][0][0])
+        d.text((left, lt - L["t_ext"][i][0]), ln, font=L["f_title"], fill=OG_INK)
+        ink_bottom = lt + (L["t_ext"][i][1] - L["t_ext"][i][0])
+    # author
+    first_top = ink_bottom + g["title_author"]
+    for i, ln in enumerate(a_lines):
+        lt = first_top + i * L["a_line_h"] + (L["a_ext"][i][0] - L["a_ext"][0][0])
+        d.text((left, lt - L["a_ext"][i][0]), ln, font=f_author, fill=OG_INK_SOFT)
+        ink_bottom = lt + (L["a_ext"][i][1] - L["a_ext"][i][0])
+    # year
+    if year:
+        lt = ink_bottom + g["author_year"]
+        d.text((left, lt - L["yr"][0]), _og_spaced(year), font=f_year, fill=OG_INK_SOFT)
+        ink_bottom = lt + (L["yr"][1] - L["yr"][0])
+    # ornament
+    oy = ink_bottom + g["year_orn"] + 8
+    d.line([left, oy, left + 90, oy], fill=OG_GILT, width=2)
+    d.polygon([(left + 106, oy - 8), (left + 114, oy), (left + 106, oy + 8), (left + 98, oy)], outline=OG_GILT)
+    d.line([left + 130, oy, left + 220, oy], fill=OG_GILT, width=2)
+    # brand
+    lt = oy + 8 + g["orn_brand"]
+    d.text((left, lt - L["br"][0]), "R E C O V E R E D   P A G E S", font=f_brand, fill=OG_BURGUNDY)
+    brand_bottom = lt + (L["br"][1] - L["br"][0])
+    info = dict(slug=b["slug"], size=L["size"], lines=len(L["t_lines"]), top=top,
+                brand_bottom=brand_bottom, author_size=a_size, author_lines=len(a_lines))
+    return img, info
+
+
+def build_og_images(data, force=False, only=None):
+    """Generate OG cards. By default only missing ones; force=True regenerates all."""
+    import io
+    out_dir = os.path.join(ROOT, "images", "og")
+    os.makedirs(out_dir, exist_ok=True)
+    made, changed = [], []
+    for b in data["books"]:
+        slug = b["slug"]
+        if only and slug not in only:
+            continue
+        out = os.path.join(out_dir, slug + ".jpg")
+        if os.path.exists(out) and not force:
+            continue
+        img, info = render_og_image(b)
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=88, optimize=True, progressive=True)
+        new = buf.getvalue()
+        old = None
+        if os.path.exists(out):
+            with open(out, "rb") as f:
+                old = f.read()
+        if old != new:
+            with open(out, "wb") as f:
+                f.write(new)
+            changed.append(slug)
+        made.append(info)
+    return made, changed
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Build the Recovered Pages site from data/books.json.")
+    ap.add_argument("--og", action="store_true", help="regenerate every link-preview image in images/og/")
+    ap.add_argument("--og-slug", action="append", default=[], metavar="SLUG",
+                    help="regenerate the link-preview image for one book (repeatable)")
+    args = ap.parse_args(argv)
+
     with open(DATA_PATH, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -1160,10 +1428,27 @@ def main():
     with open(os.path.join(ROOT, "opds.xml"), "w", encoding="utf-8") as f:
         f.write(build_opds(data))
 
+    # Link-preview images: always create missing ones; --og / --og-slug force regeneration.
+    og_missing, og_missing_changed = build_og_images(data, force=False)
+    og_forced = []
+    if args.og:
+        _, og_forced = build_og_images(data, force=True)
+    elif args.og_slug:
+        known = {b["slug"] for b in data["books"]}
+        unknown = [s for s in args.og_slug if s not in known]
+        if unknown:
+            ap.error("unknown --og-slug: " + ", ".join(unknown))
+        _, og_forced = build_og_images(data, force=True, only=set(args.og_slug))
+
     print(
         f"Built site from data/books.json: {len(data['books'])} books, "
         f"{len(series_groups)} multi-volume sets ({sum(len(v) for v in series_groups.values())} vols), "
         f"index.html, about.html, sitemap.xml, feed.xml, opds.xml."
+    )
+    print(
+        f"OG images: {len(og_missing_changed)} missing created"
+        + (f", {len(og_forced)} regenerated" if (args.og or args.og_slug) else "")
+        + "."
     )
 
 

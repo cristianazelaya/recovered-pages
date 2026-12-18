@@ -65,6 +65,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Christian evidences; apologetics; reason and revelation; miracles; inspiration of Scripture; Presbyterian",
       "collections": [],
       "year": "1832",
       "published": "1832",
@@ -119,6 +120,7 @@
       "volume": 1,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "American Board; Ottoman Empire; Armenia; Armenians; Nestorians; Syria; Persia; Greece; missionaries",
       "collections": [
         "protestant-missions-to-the-eastern-churches"
       ],
@@ -175,6 +177,7 @@
       "volume": 2,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "American Board; Ottoman Empire; Armenia; Armenians; Nestorians; Bulgaria; Syria; Crimean War; missionaries",
       "collections": [
         "protestant-missions-to-the-eastern-churches"
       ],
@@ -231,6 +234,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "United States; American religion; Presbyterians; denominations; revivals; church and state; voluntary principle",
       "collections": [
         "church-history-and-the-papacy"
       ],
@@ -282,6 +286,7 @@
       "volume": 1,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "conquistadors; discovery; Darien; Balboa; Panama; Guatemala; Honduras; Nicaragua; Costa Rica; Native Americans",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -338,6 +343,7 @@
       "volume": 2,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "colonial era; Spanish colonies; Guatemala; Honduras; Nicaragua; Costa Rica; Panama; Chiapas; Belize; pirates",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -394,6 +400,7 @@
       "volume": 3,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "independence; republics; Guatemala; Honduras; Nicaragua; Costa Rica; Mexico; William Walker; liberals and conservatives",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -450,6 +457,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Spain; Seville; Church of England; conversion; letters",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -501,6 +509,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "conquistadors; De Soto; American Southeast; Florida; Gentleman of Elvas; Native Americans",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -556,6 +565,7 @@
       "volume": 1,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Visigoths; Moors; Muslim Spain; Cordoba; Reconquista; Castile; Aragon; Middle Ages",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -612,6 +622,7 @@
       "volume": 2,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Ferdinand and Isabella; Catholic Monarchs; Moors; Granada; Columbus; Jews; Moriscos; Castile; Aragon",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -668,6 +679,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Visigoths; Moors; Muslim Spain; Catholic Kings; Golden Age; Bourbons; 1898",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -719,6 +731,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "autobiography; Quebec; French Canada; Presbyterians; temperance; conversion; former priest",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -770,6 +783,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "auricular confession; former priest; Quebec",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -821,6 +835,7 @@
       "volume": 1,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "conquistadors; Aztecs; Cortes; New Spain; Tenochtitlan; Native Americans",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -877,6 +892,7 @@
       "volume": 2,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "conquistadors; Aztecs; Cortes; Montezuma; Tenochtitlan; Noche Triste; New Spain",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -933,6 +949,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "United States; American religion; denominations; revivals; missions; church statistics",
       "collections": [
         "church-history-and-the-papacy"
       ],
@@ -984,6 +1001,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Ottoman Empire; Armenians; Armenia; Constantinople; missionaries; American Board",
       "collections": [
         "protestant-missions-to-the-eastern-churches"
       ],
@@ -1035,6 +1053,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Ottoman Empire; Armenians; Armenia; Constantinople; missionaries; American Board",
       "collections": [
         "protestant-missions-to-the-eastern-churches"
       ],
@@ -1086,6 +1105,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Roman Catholic doctrines; councils; church fathers",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -1137,6 +1157,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Roman Catholic doctrines; Council of Trent; sacraments",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -1192,6 +1213,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Roman Catholic doctrines; evidence; Anglican",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -1243,6 +1265,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Italy; Italian patriot; former priest; lectures; New York",
       "collections": [
         "the-inquisition",
         "roman-catholicism-and-reformation-controversy",
@@ -1296,6 +1319,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "First Vatican Council; infallibility; church history; church fathers",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -1347,6 +1371,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Rome; Italy; former priest",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -1398,6 +1423,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "general church history; early church; Luther; Calvin; Lutheran; Reformation",
       "collections": [
         "church-history-and-the-papacy"
       ],
@@ -1453,6 +1479,7 @@
       "volume": 1,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Germany; Jesuit order; former Jesuit; autobiography",
       "collections": [
         "the-jesuits"
       ],
@@ -1509,6 +1536,7 @@
       "volume": 2,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Germany; Jesuit order; former Jesuit; autobiography",
       "collections": [
         "the-jesuits"
       ],
@@ -1565,6 +1593,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Italy; travel; Rome",
       "collections": [],
       "year": "1853",
       "published": "1853",
@@ -1614,6 +1643,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "early church; church fathers; apostolic succession; primacy",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -1665,6 +1695,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Moors; Muslim Spain; Visigoths; Castile; Aragon; Habsburgs; Bourbons",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -1716,6 +1747,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Moors; Boabdil; Ferdinand and Isabella; Reconquista; Alhambra",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -1767,6 +1799,7 @@
       "volume": 1,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Aragon; Catalonia; Reconquista; Moors; Majorca; Valencia; crusade",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -1823,6 +1856,7 @@
       "volume": 2,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Aragon; Catalonia; Reconquista; Moors; Murcia; crusade",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -1879,6 +1913,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "First Vatican Council; infallibility; Dollinger",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -1931,6 +1966,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "First Vatican Council; infallibility; papal infallibility",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -1983,6 +2019,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Greece; Greek Orthodox; Athens; missionaries",
       "collections": [
         "protestant-missions-to-the-eastern-churches"
       ],
@@ -2034,6 +2071,7 @@
       "volume": 1,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Spanish Inquisition; Holy Office",
       "collections": [
         "the-inquisition"
       ],
@@ -2090,6 +2128,7 @@
       "volume": 2,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Spanish Inquisition; Holy Office",
       "collections": [
         "the-inquisition"
       ],
@@ -2146,6 +2185,7 @@
       "volume": 3,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Spanish Inquisition; Holy Office",
       "collections": [
         "the-inquisition"
       ],
@@ -2202,6 +2242,7 @@
       "volume": 4,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Spanish Inquisition; Holy Office",
       "collections": [
         "the-inquisition"
       ],
@@ -2258,6 +2299,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Roman Catholic doctrines; Church of England",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -2309,6 +2351,7 @@
       "volume": 1,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "United States; colonial America; Florida; Ponce de Leon; Narvaez; Cabeza de Vaca; De Soto; Coronado; conquistadors",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -2365,6 +2408,7 @@
       "volume": 2,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "United States; colonial America; Florida; St. Augustine; Huguenots; Menendez; Fort Caroline; conquistadors",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -2421,6 +2465,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Muhammad; prophet; Persia; Shia",
       "collections": [
         "islam-and-the-quran"
       ],
@@ -2472,6 +2517,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Byzantium; Byzantine Empire; iconoclasm; icons; Eastern Church",
       "collections": [
         "church-history-and-the-papacy"
       ],
@@ -2523,6 +2569,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Italy; Protestants; Waldenses; Venice",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -2575,6 +2622,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Canada; Montreal; convent; nuns; Ursulines; Maria Monk",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -2626,6 +2674,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Muhammad; prophet; Arabia; Mecca; Medina",
       "collections": [
         "islam-and-the-quran"
       ],
@@ -2677,6 +2726,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Archbishop Hughes; New York; Presbyterians; letters; Kirwan",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -2728,6 +2778,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Chief Justice Taney; Presbyterians; letters; Kirwan",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -2779,6 +2830,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "ecclesiology; Presbyterians; church government; Southern Presbyterian",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -2830,6 +2882,7 @@
       "volume": 1,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "papacy; popes; Rome",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -2887,6 +2940,7 @@
       "volume": 2,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "papacy; popes; Rome; Avignon",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -2944,6 +2998,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Ottoman Empire; Turkey; missionaries; Armenians; American Board; Constantinople",
       "collections": [
         "protestant-missions-to-the-eastern-churches"
       ],
@@ -2995,6 +3050,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "papacy; popes; Rome",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -3052,6 +3108,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Presbyterians; creeds; Westminster; Reformation",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3103,6 +3160,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "First Vatican Council; infallibility; Old Catholics; Germany",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3154,6 +3212,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "Roman Catholic doctrines; conversations",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3205,6 +3264,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "Rome; Italy; Jesuit order",
       "collections": [
         "the-jesuits"
       ],
@@ -3261,6 +3321,7 @@
       "volume": 0,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "apostolic succession; Presbyterians; episcopacy; prelacy",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3312,6 +3373,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "United States; papacy and politics; church and state; America",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3363,6 +3425,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "United States; American independence; Revolutionary era; colonial America; sermons; Mayhew; Stiles",
       "collections": [
         "church-history-and-the-papacy"
       ],
@@ -3414,6 +3477,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "United States; republic; First Vatican Council; church and state",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3465,6 +3529,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "papacy; history of the popes",
       "collections": [
         "roman-catholicism-and-reformation-controversy",
         "church-history-and-the-papacy"
@@ -3517,6 +3582,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Philip II; Netherlands; William of Orange; Lepanto; Armada; Habsburgs",
       "collections": [
         "spain-and-the-spanish-conquest",
         "the-inquisition"
@@ -3574,6 +3640,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "Philip III; Moriscos; Netherlands; Twelve Years Truce; Lerma; Habsburgs",
       "collections": [
         "spain-and-the-spanish-conquest"
       ],
@@ -3634,6 +3701,7 @@
       "volume": 1,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "George Sale; Muhammad; Islam",
       "collections": [
         "islam-and-the-quran"
       ],
@@ -3690,6 +3758,7 @@
       "volume": 2,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "George Sale; Muhammad; Islam; suras",
       "collections": [
         "islam-and-the-quran"
       ],
@@ -3746,6 +3815,7 @@
       "volume": 3,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "George Sale; Muhammad; Islam; suras",
       "collections": [
         "islam-and-the-quran"
       ],
@@ -3802,6 +3872,7 @@
       "volume": 4,
       "category": "theology",
       "categoryLabel": "Theology",
+      "topics": "George Sale; Muhammad; Islam; suras",
       "collections": [
         "islam-and-the-quran"
       ],
@@ -3858,6 +3929,7 @@
       "volume": 0,
       "category": "fiction",
       "categoryLabel": "Fiction",
+      "topics": "novel; convent; nuns; anti-Catholic fiction",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
@@ -3914,6 +3986,7 @@
       "volume": 0,
       "category": "history",
       "categoryLabel": "History",
+      "topics": "United States; American colonies; American independence; Constitution; slavery; Civil War; Reconstruction",
       "collections": [],
       "year": "1893",
       "published": "1893",
@@ -3963,6 +4036,7 @@
       "volume": 0,
       "category": "church-history",
       "categoryLabel": "Church History",
+      "topics": "First Vatican Council; Vatican decrees; Syllabus of Errors; Philip Schaff; ultramontanism; papal infallibility",
       "collections": [
         "roman-catholicism-and-reformation-controversy"
       ],
