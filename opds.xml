@@ -51,6 +51,7 @@
     <dc:language>en</dc:language>
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="history" label="History"/>
+    <category term="american-history" label="American History"/>
     <summary>In The United States: An Outline of Political History, 1492–1871 (1893), the Anglo-Canadian historian Goldwin Smith traces the political development of the American republic from the colonial settlements through the Revolution, the framing of the Constitution, the rise of party democracy and sectional conflict over slavery, and the Civil War and Reconstruction. Written with brisk, epigrammatic clarity for British and American readers alike, this concise one-volume narrative offers a candid Victorian assessment of American institutions, statesmen, and constitutional crises. This Recovered Pages edition reproduces the 1893 Macmillan text complete with its stitched double-page frontispiece map and linked index.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/smith.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/smith.jpg" type="image/jpeg"/>
@@ -84,6 +85,7 @@
     <dc:language>en</dc:language>
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="history" label="History"/>
+    <category term="american-history" label="American History"/>
     <summary>Thomas Wentworth Higginson and William MacDonald’s illustrated History of the United States from 986 to 1905 (New York and London: Harper &amp;amp; Brothers, 1905) is a new edition of Higginson’s earlier history, enlarged and carried forward to the opening of the twentieth century. In twenty-four chapters it follows the story from the first Americans and the Norse voyages, through the Spanish, French, and English explorers and settlements, the Revolution and the early republic, westward expansion, the struggle over slavery, and the Civil War and Reconstruction, closing with the Spanish-American War and the years that followed. This Recovered Pages edition includes the frontispiece portrait of Washington, the maps, plans, and illustrations, and the original index with its page references linked to this edition.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/higginson.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/higginson.jpg" type="image/jpeg"/>
@@ -101,6 +103,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="history" label="History"/>
     <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <category term="american-history" label="American History"/>
     <summary>George R. Fairbanks’s History of Florida from Its Discovery by Ponce de Leon, in 1512, to the Close of the Florida War, in 1842 (Philadelphia: J. B. Lippincott &amp;amp; Co.; Jacksonville: Columbus Drew, 1871) was, in the author’s words, the first connected history of the state. In twenty-three chapters it traces Florida from Ponce de Leon’s discovery and the expeditions of Narvaez and De Soto, through the Huguenot colonies and their destruction by Menendez, the founding of St. Augustine, the Spanish missions, and the British and second Spanish periods, to the cession to the United States in 1821 and the long Seminole or Florida War that ended in 1842. This Recovered Pages edition includes the author’s dedication and preface, the original footnotes, and a new contents list.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/fairbanks.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/fairbanks.jpg" type="image/jpeg"/>
@@ -118,6 +121,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="church-history" label="Church History"/>
     <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <category term="american-history" label="American History"/>
     <summary>Daniel Dorchester’s Christianity in the United States (1888) is a full religious history of America from the first Spanish, French and English settlements to 1887. It traces Protestantism, Roman Catholicism and the “divergent” movements era by era, with a close eye on revivals, missions, education, morals and church statistics. This edition reproduces the author’s notes, more than 100 statistical tables and his maps, and includes the full original Index (linked in the EPUB).</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/dorchester.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/dorchester.jpg" type="image/jpeg"/>
@@ -152,6 +156,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="history" label="History"/>
     <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <category term="american-history" label="American History"/>
     <summary>Lowery’s first volume traces Spain’s attempts to explore and settle what is now the United States from 1513 to 1561. It follows Ponce de León, Ayllón, Narváez and Cabeça de Vaca, De Soto, Fray Marcos and Coronado, the California voyages and Tristán de Luna, and closes with documentary appendices.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/lowery.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lowery.jpg" type="image/jpeg"/>
@@ -169,6 +174,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="history" label="History"/>
     <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <category term="american-history" label="American History"/>
     <summary>Lowery’s second volume covers the struggle for Florida from 1562 to 1574: the Huguenot colonies of Ribaut and Laudonnière, the founding of St. Augustine and the destruction of Fort Caroline by Menéndez de Avilés. It then follows the Spanish colony through Pardo’s expeditions, the Jesuit missions in Guale and Virginia, and Gourgues’s revenge, with documentary appendices.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/lowery2.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lowery2.jpg" type="image/jpeg"/>
@@ -186,6 +192,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="church-history" label="Church History"/>
     <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <category term="american-history" label="American History"/>
     <summary>Robert Baird, an evangelical Presbyterian, wrote this to explain the American churches to European readers. It traces the colonial religious settlements, the separation of church and state after the Revolution, and how the “voluntary principle” paid for churches, missions, schools, Bible societies and charities. It then surveys each denomination and the revivals, and ends with American foreign missions.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/baird.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/baird.jpg" type="image/jpeg"/>
@@ -203,6 +210,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="church-history" label="Church History"/>
     <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <category term="american-history" label="American History"/>
     <summary>Thornton’s 1860 anthology gathers nine landmark sermons of the Revolutionary era, from Jonathan Mayhew’s 1750 Discourse Concerning Unlimited Submission to Ezra Stiles’s 1783 election sermon. A historical introduction, a prefatory note to each discourse and extensive notes show how the colonial pulpit shaped the political ideas behind American independence.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/thornton.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/thornton.jpg" type="image/jpeg"/>
@@ -340,6 +348,7 @@
     <dc:publisher>Recovered Pages</dc:publisher>
     <category term="history" label="History"/>
     <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <category term="american-history" label="American History"/>
     <summary>Edward Gaylord Bourne’s 1904 collection of the eyewitness accounts of Hernando de Soto’s expedition through the American Southeast (1539–1543). It brings together the Gentleman of Elvas’s True Relation and Biedma’s report (translated by Buckingham Smith), Ranjel’s diary as preserved by Oviedo, De Soto’s letter from Tampa Bay, and Smith’s life of De Soto. This edition is newly typeset as one volume, with Bourne’s introduction and notes and the original portrait and map.</summary>
     <link rel="alternate" href="https://recoveredpages.github.io/books/bourne.html" type="text/html"/>
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bourne.jpg" type="image/jpeg"/>

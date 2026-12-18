@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3ead8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
   <script>
     /* Runs before first paint: stored choice, else the system preference. No flash of the wrong theme. */
     (function () {
@@ -140,6 +143,7 @@
         <option value="added-desc" selected>Recently added (newest first)</option>
         <option value="added-asc">Oldest added first</option>
       </select>
+      <button class="surprise-btn" type="button" id="surprise-me" aria-label="Surprise me: open a random book from the current results">Surprise me</button>
     </div>
   </div>
 
@@ -154,6 +158,7 @@
         <a class="collection-chip" href="?collection=the-jesuits" data-collection="the-jesuits">The Jesuits</a>
         <a class="collection-chip" href="?collection=islam-and-the-quran" data-collection="islam-and-the-quran">Islam and the Qurán</a>
         <a class="collection-chip" href="?collection=church-history-and-the-papacy" data-collection="church-history-and-the-papacy">Church History and the Papacy</a>
+        <a class="collection-chip" href="?collection=american-history" data-collection="american-history">American History</a>
     </div>
     <div class="collection-select-row">
       <label class="visually-hidden" for="collection-select">Browse by collection</label>
@@ -166,6 +171,7 @@
         <option value="the-jesuits">The Jesuits</option>
         <option value="islam-and-the-quran">Islam and the Qurán</option>
         <option value="church-history-and-the-papacy">Church History and the Papacy</option>
+        <option value="american-history">American History</option>
       </select>
     </div>
     <p class="collections-signup"><a href="#updates">Get an email when a new book is added</a></p>
@@ -223,7 +229,7 @@
           <p class="card-feedback"><a href="?book=anderson2#feedback">Report a typo or send feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. II</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Baird, Robert" data-work="Religion in America" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1844" data-audiobook="false" data-topics="Church History; Church History and the Papacy; United States; American religion; Presbyterians; denominations; revivals; church and state; voluntary principle">
+      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Baird, Robert" data-work="Religion in America" data-volume="0" data-collections="church-history-and-the-papacy american-history" data-year="1844" data-audiobook="false" data-topics="Church History; Church History and the Papacy; American History; United States; American religion; Presbyterians; denominations; revivals; church and state; voluntary principle">
         <a class="cover-link" href="books/baird.html" tabindex="-1" aria-hidden="true"><img src="images/covers/baird.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/baird.html">Religion in America</a></h2>
@@ -303,7 +309,7 @@
           <p class="card-feedback"><a href="?book=blanco#feedback">Report a typo or send feedback<span class="visually-hidden"> on Practical and Internal Evidence against Catholicism</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Bourne, Edward Gaylord" data-work="Narratives of the Career of Hernando de Soto" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1904" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; conquistadors; De Soto; American Southeast; Florida; Gentleman of Elvas; Native Americans">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Bourne, Edward Gaylord" data-work="Narratives of the Career of Hernando de Soto" data-volume="0" data-collections="spain-and-the-spanish-conquest american-history" data-year="1904" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; American History; conquistadors; De Soto; American Southeast; Florida; Gentleman of Elvas; Native Americans">
         <a class="cover-link" href="books/bourne.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bourne.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bourne.html">Narratives of the Career of Hernando de Soto in the Conquest of Florida</a></h2>
@@ -431,7 +437,7 @@
           <p class="card-feedback"><a href="?book=bernal2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. II</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-17" data-category="church-history" data-author="Dorchester, Daniel" data-work="Christianity in the United States" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1888" data-audiobook="false" data-topics="Church History; Church History and the Papacy; United States; American religion; denominations; revivals; missions; church statistics">
+      <article class="card" data-added="2026-12-17" data-category="church-history" data-author="Dorchester, Daniel" data-work="Christianity in the United States" data-volume="0" data-collections="church-history-and-the-papacy american-history" data-year="1888" data-audiobook="false" data-topics="Church History; Church History and the Papacy; American History; United States; American religion; denominations; revivals; missions; church statistics">
         <a class="cover-link" href="books/dorchester.html" tabindex="-1" aria-hidden="true"><img src="images/covers/dorchester.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dorchester.html">Christianity in the United States from the First Settlement Down to the Present Time</a></h2>
@@ -849,7 +855,7 @@
           <p class="card-feedback"><a href="?book=littledale#feedback">Report a typo or send feedback<span class="visually-hidden"> on Plain Reasons against Joining the Church of Rome</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1901" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; United States; colonial America; Florida; Ponce de Leon; Narvaez; Cabeza de Vaca; De Soto; Coronado; conquistadors">
+      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="1" data-collections="spain-and-the-spanish-conquest american-history" data-year="1901" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; American History; United States; colonial America; Florida; Ponce de Leon; Narvaez; Cabeza de Vaca; De Soto; Coronado; conquistadors">
         <a class="cover-link" href="books/lowery.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lowery.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lowery.html">The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</a></h2>
@@ -865,7 +871,7 @@
           <p class="card-feedback"><a href="?book=lowery#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1905" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; United States; colonial America; Florida; St. Augustine; Huguenots; Menendez; Fort Caroline; conquistadors">
+      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="2" data-collections="spain-and-the-spanish-conquest american-history" data-year="1905" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; American History; United States; colonial America; Florida; St. Augustine; Huguenots; Menendez; Fort Caroline; conquistadors">
         <a class="cover-link" href="books/lowery2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lowery2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lowery2.html">The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</a></h2>
@@ -1170,7 +1176,7 @@
           <p class="card-feedback"><a href="?book=thompson#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Papacy and the Civil Power</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Thornton, John Wingate" data-work="Pulpit of the American Revolution" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1860" data-audiobook="false" data-topics="Church History; Church History and the Papacy; United States; American independence; Revolutionary era; colonial America; sermons; Mayhew; Stiles">
+      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Thornton, John Wingate" data-work="Pulpit of the American Revolution" data-volume="0" data-collections="church-history-and-the-papacy american-history" data-year="1860" data-audiobook="false" data-topics="Church History; Church History and the Papacy; American History; United States; American independence; Revolutionary era; colonial America; sermons; Mayhew; Stiles">
         <a class="cover-link" href="books/thornton.html" tabindex="-1" aria-hidden="true"><img src="images/covers/thornton.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/thornton.html">The Pulpit of the American Revolution</a></h2>
@@ -1332,7 +1338,7 @@
           <p class="card-feedback"><a href="?book=wright#feedback">Report a typo or send feedback<span class="visually-hidden"> on Priest and Nun</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-18" data-category="history" data-author="Smith, Goldwin" data-work="United States: An Outline of Political History" data-volume="0" data-collections="" data-year="1893" data-audiobook="false" data-topics="History; United States; American colonies; American independence; Constitution; slavery; Civil War; Reconstruction">
+      <article class="card" data-added="2026-12-18" data-category="history" data-author="Smith, Goldwin" data-work="United States: An Outline of Political History" data-volume="0" data-collections="american-history" data-year="1893" data-audiobook="false" data-topics="History; American History; United States; American colonies; American independence; Constitution; slavery; Civil War; Reconstruction">
         <a class="cover-link" href="books/smith.html" tabindex="-1" aria-hidden="true"><img src="images/covers/smith.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/smith.html">The United States: An Outline of Political History, 1492–1871</a></h2>
@@ -1364,7 +1370,7 @@
           <p class="card-feedback"><a href="?book=gladstone#feedback">Report a typo or send feedback<span class="visually-hidden"> on Rome and the Newest Fashions in Religion: Three Tracts</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-18" data-category="history" data-author="Higginson, Thomas Wentworth" data-work="History of the United States from 986 to 1905" data-volume="0" data-collections="" data-year="1905" data-audiobook="false" data-topics="History; United States; Native Americans; colonial America; American independence; westward expansion; slavery; Civil War; Reconstruction; Spanish-American War">
+      <article class="card" data-added="2026-12-18" data-category="history" data-author="Higginson, Thomas Wentworth" data-work="History of the United States from 986 to 1905" data-volume="0" data-collections="american-history" data-year="1905" data-audiobook="false" data-topics="History; American History; United States; Native Americans; colonial America; American independence; westward expansion; slavery; Civil War; Reconstruction; Spanish-American War">
         <a class="cover-link" href="books/higginson.html" tabindex="-1" aria-hidden="true"><img src="images/covers/higginson.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/higginson.html">History of the United States from 986 to 1905</a></h2>
@@ -1380,7 +1386,7 @@
           <p class="card-feedback"><a href="?book=higginson#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of the United States from 986 to 1905</span></a></p>
         </div>
       </article>
-      <article class="card" data-added="2026-12-18" data-category="history" data-author="Fairbanks, George R." data-work="History of Florida" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1871" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; Florida; United States; colonial America; Ponce de Leon; Narvaez; De Soto; Huguenots; St. Augustine; Seminoles; Florida War">
+      <article class="card" data-added="2026-12-18" data-category="history" data-author="Fairbanks, George R." data-work="History of Florida" data-volume="0" data-collections="spain-and-the-spanish-conquest american-history" data-year="1871" data-audiobook="false" data-topics="History; Spain and the Spanish Conquest; American History; Florida; United States; colonial America; Ponce de Leon; Narvaez; De Soto; Huguenots; St. Augustine; Seminoles; Florida War">
         <a class="cover-link" href="books/fairbanks.html" tabindex="-1" aria-hidden="true"><img src="images/covers/fairbanks.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/fairbanks.html">History of Florida from Its Discovery by Ponce de Leon, in 1512, to the Close of the Florida War, in 1842</a></h2>
@@ -1597,7 +1603,7 @@
 
       var chips = document.querySelectorAll(".collection-chip");
       var status = document.getElementById("collection-status");
-      var collectionNames = {"spain-and-the-spanish-conquest": "Spain and the Spanish Conquest", "the-inquisition": "The Inquisition", "protestant-missions-to-the-eastern-churches": "Protestant Missions to the Eastern and Oriental Churches", "roman-catholicism-and-reformation-controversy": "Roman Catholicism and Reformation Controversy", "the-jesuits": "The Jesuits", "islam-and-the-quran": "Islam and the Qurán", "church-history-and-the-papacy": "Church History and the Papacy"};
+      var collectionNames = {"spain-and-the-spanish-conquest": "Spain and the Spanish Conquest", "the-inquisition": "The Inquisition", "protestant-missions-to-the-eastern-churches": "Protestant Missions to the Eastern and Oriental Churches", "roman-catholicism-and-reformation-controversy": "Roman Catholicism and Reformation Controversy", "the-jesuits": "The Jesuits", "islam-and-the-quran": "Islam and the Qurán", "church-history-and-the-papacy": "Church History and the Papacy", "american-history": "American History"};
       var activeCollection = "";
       var collectionAliases = { "church-history": "church-history-and-the-papacy" };
       var announceCount = false;

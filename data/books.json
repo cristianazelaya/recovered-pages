@@ -53,6 +53,10 @@
     {
       "slug": "church-history-and-the-papacy",
       "name": "Church History and the Papacy"
+    },
+    {
+      "slug": "american-history",
+      "name": "American History"
     }
   ],
   "books": [
@@ -236,7 +240,8 @@
       "categoryLabel": "Church History",
       "topics": "United States; American religion; Presbyterians; denominations; revivals; church and state; voluntary principle",
       "collections": [
-        "church-history-and-the-papacy"
+        "church-history-and-the-papacy",
+        "american-history"
       ],
       "year": "1844",
       "published": "1844",
@@ -511,7 +516,8 @@
       "categoryLabel": "History",
       "topics": "conquistadors; De Soto; American Southeast; Florida; Gentleman of Elvas; Native Americans",
       "collections": [
-        "spain-and-the-spanish-conquest"
+        "spain-and-the-spanish-conquest",
+        "american-history"
       ],
       "year": "1904",
       "published": "1904",
@@ -951,7 +957,8 @@
       "categoryLabel": "Church History",
       "topics": "United States; American religion; denominations; revivals; missions; church statistics",
       "collections": [
-        "church-history-and-the-papacy"
+        "church-history-and-the-papacy",
+        "american-history"
       ],
       "year": "1888",
       "published": "1888",
@@ -2353,7 +2360,8 @@
       "categoryLabel": "History",
       "topics": "United States; colonial America; Florida; Ponce de Leon; Narvaez; Cabeza de Vaca; De Soto; Coronado; conquistadors",
       "collections": [
-        "spain-and-the-spanish-conquest"
+        "spain-and-the-spanish-conquest",
+        "american-history"
       ],
       "year": "1901",
       "published": "1901",
@@ -2410,7 +2418,8 @@
       "categoryLabel": "History",
       "topics": "United States; colonial America; Florida; St. Augustine; Huguenots; Menendez; Fort Caroline; conquistadors",
       "collections": [
-        "spain-and-the-spanish-conquest"
+        "spain-and-the-spanish-conquest",
+        "american-history"
       ],
       "year": "1905",
       "published": "1905",
@@ -3427,7 +3436,8 @@
       "categoryLabel": "Church History",
       "topics": "United States; American independence; Revolutionary era; colonial America; sermons; Mayhew; Stiles",
       "collections": [
-        "church-history-and-the-papacy"
+        "church-history-and-the-papacy",
+        "american-history"
       ],
       "year": "1860",
       "published": "1860",
@@ -3987,7 +3997,9 @@
       "category": "history",
       "categoryLabel": "History",
       "topics": "United States; American colonies; American independence; Constitution; slavery; Civil War; Reconstruction",
-      "collections": [],
+      "collections": [
+        "american-history"
+      ],
       "year": "1893",
       "published": "1893",
       "length": "207 pages",
@@ -4089,7 +4101,9 @@
       "category": "history",
       "categoryLabel": "History",
       "topics": "United States; Native Americans; colonial America; American independence; westward expansion; slavery; Civil War; Reconstruction; Spanish-American War",
-      "collections": [],
+      "collections": [
+        "american-history"
+      ],
       "year": "1905",
       "published": "1905",
       "length": "435 pages",
@@ -4140,7 +4154,8 @@
       "categoryLabel": "History",
       "topics": "Florida; United States; colonial America; Ponce de Leon; Narvaez; De Soto; Huguenots; St. Augustine; Seminoles; Florida War",
       "collections": [
-        "spain-and-the-spanish-conquest"
+        "spain-and-the-spanish-conquest",
+        "american-history"
       ],
       "year": "1871",
       "published": "1871",

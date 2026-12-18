@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3ead8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="../manifest.webmanifest">
   <script>
     /* Runs before first paint: stored choice, else the system preference. No flash of the wrong theme. */
     (function () {
@@ -45,13 +48,48 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Recovered Pages"
+    "name": "Recovered Pages",
+    "url": "https://recoveredpages.github.io/"
   },
   "image": "https://recoveredpages.github.io/images/covers/lea1.jpg",
   "inLanguage": "en",
   "url": "https://recoveredpages.github.io/books/lea1.html",
   "description": "A History of the Inquisition of Spain, Vol. I by Henry Charles Lea (1906): description and free PDF and EPUB download from Recovered Pages.",
-  "datePublished": "1906"
+  "datePublished": "1906",
+  "isAccessibleForFree": true,
+  "numberOfPages": 553,
+  "workExample": [
+    {
+      "@type": "Book",
+      "name": "A History of the Inquisition of Spain, Vol. I",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.pdf"
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.pdf"
+      }
+    },
+    {
+      "@type": "Book",
+      "name": "A History of the Inquisition of Spain, Vol. I",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.epub"
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/epub+zip",
+        "contentUrl": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.epub"
+      }
+    }
+  ]
 }
   </script>
   <title>A History of the Inquisition of Spain, Vol. I — Henry Charles Lea — Recovered Pages</title>
@@ -122,13 +160,14 @@
 <p class="lede">The first volume of Henry Charles Lea’s A History of the Inquisition of Spain (1906) traces the institution from its origins. Book I covers the Castilian monarchy, the Jews and the Moors, the Jews and the Conversos, the establishment of the Inquisition and the kingdoms of Aragon. Book II covers its relations with the crown, its supereminence, privileges and exemptions, conflicting jurisdictions and popular hostility, and an appendix of documents follows. Lea worked from the original sources in the Spanish archives.</p>
       </div>
       <section class="more-collection" aria-labelledby="more-collection-heading">
-        <h2 class="recent-heading" id="more-collection-heading">More from this collection</h2>
+        <h2 class="recent-heading" id="more-collection-heading">Related books</h2>
         <ul class="recent-row more-row">
           <li class="recent-item">
             <a href="gavazzi.html">
               <img src="../images/covers/gavazzi.jpg" alt="" width="480" height="768" loading="lazy">
               <span class="recent-title">The Lectures Complete of Father Gavazzi, as Delivered in New York</span>
               <span class="recent-author">Alessandro Gavazzi</span>
+              <span class="recent-year">1854</span>
             </a>
           </li>
           <li class="recent-item">
@@ -136,20 +175,23 @@
               <img src="../images/covers/watsonphilip2.jpg" alt="" width="480" height="768" loading="lazy">
               <span class="recent-title">The History of the Reign of Philip the Second, King of Spain</span>
               <span class="recent-author">Robert Watson</span>
+              <span class="recent-year">1818</span>
             </a>
           </li>
           <li class="recent-item">
-            <a href="lea2.html">
-              <img src="../images/covers/lea2.jpg" alt="" width="480" height="720" loading="lazy">
-              <span class="recent-title">A History of the Inquisition of Spain, Vol. II</span>
-              <span class="recent-author">Henry Charles Lea</span>
+            <a href="anderson.html">
+              <img src="../images/covers/anderson.jpg" alt="" width="480" height="768" loading="lazy">
+              <span class="recent-title">Missions to the Oriental Churches, Vol. I</span>
+              <span class="recent-author">Rufus Anderson</span>
+              <span class="recent-year">1872</span>
             </a>
           </li>
           <li class="recent-item">
-            <a href="lea3.html">
-              <img src="../images/covers/lea3.jpg" alt="" width="480" height="768" loading="lazy">
-              <span class="recent-title">A History of the Inquisition of Spain, Vol. III</span>
-              <span class="recent-author">Henry Charles Lea</span>
+            <a href="anderson2.html">
+              <img src="../images/covers/anderson2.jpg" alt="" width="480" height="768" loading="lazy">
+              <span class="recent-title">Missions to the Oriental Churches, Vol. II</span>
+              <span class="recent-author">Rufus Anderson</span>
+              <span class="recent-year">1872</span>
             </a>
           </li>
         </ul>
@@ -165,8 +207,8 @@
         <button class="preview-close" type="button" data-preview-close aria-label="Close preview">&times;</button>
       </div>
       <div class="preview-stage">
-        <img src="../images/previews/lea1-1.jpg" alt="Sample title page from A History of the Inquisition of Spain, Vol. I" loading="lazy" data-preview-slide>
-        <img src="../images/previews/lea1-2.jpg" alt="Sample opening page from A History of the Inquisition of Spain, Vol. I" loading="lazy" data-preview-slide hidden>
+        <img src="../images/previews/lea1-1.jpg" alt="Sample title page from A History of the Inquisition of Spain, Vol. I" width="720" height="1080" loading="lazy" data-preview-slide data-preview-label="Title page">
+        <img src="../images/previews/lea1-2.jpg" alt="Sample opening page from A History of the Inquisition of Spain, Vol. I" width="720" height="1080" loading="lazy" data-preview-slide data-preview-label="Opening page" hidden>
       </div>
       <div class="preview-footer">
         <p class="preview-caption" data-preview-caption aria-live="polite">Page 1 of 2 — Title page</p>

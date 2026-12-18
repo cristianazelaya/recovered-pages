@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3ead8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="../manifest.webmanifest">
   <script>
     /* Runs before first paint: stored choice, else the system preference. No flash of the wrong theme. */
     (function () {
@@ -45,13 +48,48 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Recovered Pages"
+    "name": "Recovered Pages",
+    "url": "https://recoveredpages.github.io/"
   },
   "image": "https://recoveredpages.github.io/images/covers/edgar.jpg",
   "inLanguage": "en",
   "url": "https://recoveredpages.github.io/books/edgar.html",
   "description": "Summary of The Variations of Popery by Samuel Edgar (1831): overview and chapter-by-chapter summary. Free PDF and EPUB from Recovered Pages.",
-  "datePublished": "1831"
+  "datePublished": "1831",
+  "isAccessibleForFree": true,
+  "numberOfPages": 595,
+  "workExample": [
+    {
+      "@type": "Book",
+      "name": "The Variations of Popery",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.pdf"
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.pdf"
+      }
+    },
+    {
+      "@type": "Book",
+      "name": "The Variations of Popery",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.epub"
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/epub+zip",
+        "contentUrl": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.epub"
+      }
+    }
+  ]
 }
   </script>
   <title>The Variations of Popery — Samuel Edgar — Recovered Pages</title>
@@ -184,34 +222,38 @@
 <p class="summary-note">These summaries describe the contents of this edition’s text and are not an endorsement or critique of its views.</p>
       </div>
       <section class="more-collection" aria-labelledby="more-collection-heading">
-        <h2 class="recent-heading" id="more-collection-heading">More from this collection</h2>
+        <h2 class="recent-heading" id="more-collection-heading">More in this collection</h2>
         <ul class="recent-row more-row">
           <li class="recent-item">
-            <a href="seymourevenings.html">
-              <img src="../images/covers/seymourevenings.jpg" alt="" width="480" height="768" loading="lazy">
-              <span class="recent-title">Evenings with the Romanists</span>
-              <span class="recent-author">M. Hobart Seymour</span>
+            <a href="blanco.html">
+              <img src="../images/covers/blanco.jpg" alt="" width="480" height="768" loading="lazy">
+              <span class="recent-title">Practical and Internal Evidence against Catholicism</span>
+              <span class="recent-author">Joseph Blanco White</span>
+              <span class="recent-year">1826</span>
             </a>
           </li>
           <li class="recent-item">
-            <a href="smyth.html">
-              <img src="../images/covers/smyth.jpg" alt="" width="480" height="768" loading="lazy">
-              <span class="recent-title">The Prelatical Doctrine of Apostolical Succession Examined</span>
-              <span class="recent-author">Thomas Smyth</span>
+            <a href="chiniquy.html">
+              <img src="../images/covers/chiniquy.jpg" alt="" width="480" height="768" loading="lazy">
+              <span class="recent-title">Fifty Years in the Church of Rome</span>
+              <span class="recent-author">Charles Chiniquy</span>
+              <span class="recent-year">1886</span>
             </a>
           </li>
           <li class="recent-item">
-            <a href="thompson.html">
-              <img src="../images/covers/thompson.jpg" alt="" width="480" height="768" loading="lazy">
-              <span class="recent-title">The Papacy and the Civil Power</span>
-              <span class="recent-author">Richard Wigginton Thompson</span>
+            <a href="chiniquypriest.html">
+              <img src="../images/covers/chiniquypriest.jpg" alt="" width="480" height="720" loading="lazy">
+              <span class="recent-title">The Priest, the Woman and the Confessional</span>
+              <span class="recent-author">Charles Chiniquy</span>
+              <span class="recent-year">1887</span>
             </a>
           </li>
           <li class="recent-item">
-            <a href="vandyke.html">
-              <img src="../images/covers/vandyke.jpg" alt="" width="480" height="768" loading="lazy">
-              <span class="recent-title">Popery: The Foe of the Church and of the Republic</span>
-              <span class="recent-author">Joseph S. Van Dyke</span>
+            <a href="elliott.html">
+              <img src="../images/covers/elliott.jpg" alt="" width="480" height="768" loading="lazy">
+              <span class="recent-title">Delineation of Roman Catholicism</span>
+              <span class="recent-author">Charles Elliott</span>
+              <span class="recent-year">1842</span>
             </a>
           </li>
         </ul>
@@ -227,8 +269,8 @@
         <button class="preview-close" type="button" data-preview-close aria-label="Close preview">&times;</button>
       </div>
       <div class="preview-stage">
-        <img src="../images/previews/edgar-1.jpg" alt="Sample title page from The Variations of Popery" loading="lazy" data-preview-slide>
-        <img src="../images/previews/edgar-2.jpg" alt="Sample opening page from The Variations of Popery" loading="lazy" data-preview-slide hidden>
+        <img src="../images/previews/edgar-1.jpg" alt="Sample title page from The Variations of Popery" width="720" height="1080" loading="lazy" data-preview-slide data-preview-label="Title page">
+        <img src="../images/previews/edgar-2.jpg" alt="Sample opening page from The Variations of Popery" width="720" height="1080" loading="lazy" data-preview-slide data-preview-label="Opening page" hidden>
       </div>
       <div class="preview-footer">
         <p class="preview-caption" data-preview-caption aria-live="polite">Page 1 of 2 — Title page</p>

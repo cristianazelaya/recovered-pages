@@ -139,7 +139,10 @@
   var nextBtn = modal.querySelector("[data-preview-next]");
   var caption = modal.querySelector("[data-preview-caption]");
   var slides = Array.prototype.slice.call(modal.querySelectorAll("[data-preview-slide]"));
-  var labels = ["Page 1 of 2 — Title page", "Page 2 of 2 — Opening page"];
+  var labels = slides.map(function (img, i) {
+    var l = img.getAttribute("data-preview-label") || ["Title page", "Opening page"][i] || "";
+    return "Page " + (i + 1) + " of " + slides.length + (l ? " — " + l : "");
+  });
   var idx = 0;
   var lastTrigger = null;
 
@@ -565,5 +568,85 @@
   // Restored from the back/forward cache: never come back with a stuck overlay.
   window.addEventListener("pageshow", function (ev) {
     if (ev.persisted && isOpen) closeOverlay({ focus: false });
+  });
+})();
+
+/* === SEARCH FROM THE STICKY BAR: BRING RESULTS INTO VIEW (2026-12-18) ===
+   Desktop sticky bar (.proto-bar): when the visitor types a non-empty query (or
+   presses Enter) while scrolled below the top of the results, scroll so the match
+   count and the first row of cards sit just under the bar. Focus stays in the
+   sticky input, and nothing moves again while the results top is already in view.
+   Clearing the search or choosing a filter while scrolled down behaves the same. */
+(function () {
+  var mainSearch = document.getElementById("book-search");
+  var grid = document.querySelector(".book-grid");
+  if (!mainSearch || !grid) return;
+  var status = document.getElementById("collection-status");
+  // The status line is display:none while empty, so fall back to the grid itself.
+  function resultsEl() {
+    if (status && status.getClientRects().length && status.textContent.trim()) return status;
+    return grid;
+  }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function barHeight() {
+    var bar = document.querySelector(".proto-bar");
+    if (!bar || getComputedStyle(bar).display === "none") return 0;
+    return bar.getBoundingClientRect().height || 0;
+  }
+
+  function docTop(el) {
+    return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+  }
+
+  // Scroll to the results only if their top is above the visible area (under the bar).
+  function revealResults() {
+    var offset = barHeight() + 12;
+    var top = docTop(resultsEl());
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (top - offset >= y - 1) return; // already in view: don't jump
+    var target = Math.max(0, top - offset);
+    var smooth = !(reduceMotion && reduceMotion.matches);
+    try { window.scrollTo({ top: target, left: 0, behavior: smooth ? "smooth" : "auto" }); }
+    catch (e) { window.scrollTo(0, target); }
+  }
+
+  document.addEventListener("input", function (ev) {
+    if (!ev.target || ev.target.id !== "proto-bar-search") return;
+    // Non-empty query, or clearing the box: either way show the top of the (new) results.
+    revealResults();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" || !ev.target || ev.target.id !== "proto-bar-search") return;
+    if (!ev.target.value.trim()) return;
+    revealResults();
+  });
+
+  // Filters / collections / clear: if the visitor is below the results, bring them back up.
+  document.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest(".filters .filter-btn, .collection-chip, #clear-filters") : null;
+    if (!t) return;
+    setTimeout(revealResults, 0);
+  });
+  var sel = document.getElementById("collection-select");
+  if (sel) sel.addEventListener("change", function () { setTimeout(revealResults, 0); });
+})();
+
+/* === SURPRISE ME (2026-12-18) ===
+   Opens a random book from the results currently shown (all books if nothing is filtered). */
+(function () {
+  var btn = document.getElementById("surprise-me");
+  var grid = document.querySelector(".book-grid");
+  if (!btn || !grid) return;
+  btn.addEventListener("click", function () {
+    var links = Array.prototype.filter.call(grid.querySelectorAll("article.card"), function (card) {
+      return card.style.display !== "none" && !card.hidden;
+    }).map(function (card) {
+      var a = card.querySelector("a[href*='books/']");
+      return a ? a.getAttribute("href") : null;
+    }).filter(Boolean);
+    if (!links.length) return;
+    var pick = links[Math.floor(Math.random() * links.length)];
+    window.location.href = pick;
   });
 })();

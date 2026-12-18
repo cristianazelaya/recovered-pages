@@ -103,6 +103,9 @@ THEME_TOGGLE = (
 def head_theme_and_icons(prefix=""):
     return (
         '  <meta name="color-scheme" content="light dark">\n'
+        '  <meta name="theme-color" content="#f3ead8" media="(prefers-color-scheme: light)">\n'
+        '  <meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">\n'
+        f'  <link rel="manifest" href="{prefix}manifest.webmanifest">\n'
         + THEME_INIT_SCRIPT + "\n"
         f'  <link rel="icon" href="{prefix}images/favicon.svg" type="image/svg+xml">\n'
         f'  <link rel="icon" href="{prefix}images/favicon-32.png" type="image/png" sizes="32x32">\n'
@@ -357,6 +360,7 @@ def build_index(data):
         <option value="added-desc" selected>Recently added (newest first)</option>
         <option value="added-asc">Oldest added first</option>
       </select>
+      <button class="surprise-btn" type="button" id="surprise-me" aria-label="Surprise me: open a random book from the current results">Surprise me</button>
     </div>
   </div>
 
@@ -765,6 +769,104 @@ def build_index(data):
 """
 
 
+def _series_id(b):
+    return (b.get("series") or {}).get("id")
+
+
+def _topic_words(b):
+    stop = {"the", "and", "of", "in", "a", "to", "on"}
+    words = set()
+    for t in str(b.get("topics") or "").split(";"):
+        for w in re.findall(r"[a-z]+", t.lower()):
+            if w not in stop and len(w) > 2:
+                words.add(w)
+    return words
+
+
+def related_books(b, books, limit=4):
+    """Deterministic related books for a book page.
+
+    Returns (heading, [books]). Priority: other books sharing a collection with b
+    (more shared collections first, then catalog order), never the book itself and
+    never sibling volumes of the same multi-volume set. If fewer than 3 such books
+    exist, top up with books in the same category, ranked by overlapping topic
+    words, then catalog order. The heading is "More in this collection" when every
+    shown book shares a collection with b, otherwise "Related books".
+    """
+    slug = b["slug"]
+    sid = _series_id(b)
+    colls = set(b.get("collections") or [])
+    order = {x["slug"]: i for i, x in enumerate(books)}
+
+    def eligible(x):
+        if x["slug"] == slug:
+            return False
+        if sid and _series_id(x) == sid:
+            return False
+        return True
+
+    pool = [x for x in books if eligible(x)]
+    chosen = []
+    if colls:
+        shared = [(len(colls & set(x.get("collections") or [])), x) for x in pool]
+        shared = [(n, x) for n, x in shared if n]
+        shared.sort(key=lambda t: (-t[0], order[t[1]["slug"]]))
+        chosen = [x for _, x in shared]
+    from_collection = len(chosen)
+    used_fallback = False
+    if len(chosen) < 3:
+        taken = {x["slug"] for x in chosen}
+        mine = _topic_words(b)
+        fill = []
+        for x in pool:
+            if x["slug"] in taken:
+                continue
+            same_cat = x.get("category") == b.get("category")
+            overlap = len(mine & _topic_words(x))
+            if same_cat or overlap:
+                fill.append((0 if same_cat else 1, -overlap, order[x["slug"]], x))
+        fill.sort(key=lambda t: t[:3])
+        for t in fill:
+            if len(chosen) >= limit:
+                break
+            chosen.append(t[3])
+            used_fallback = True
+    chosen = chosen[:limit]
+    heading = "More in this collection" if (colls and not used_fallback and from_collection >= 1) else "Related books"
+    return heading, chosen
+
+
+def preview_pages(b):
+    """Preview images: the two listed in data, plus images/previews/<slug>-3.jpg when it exists."""
+    slug = b["slug"]
+    pages = list(b["previews"][:2])
+    third = f"images/previews/{slug}-3.jpg"
+    if third not in pages and os.path.exists(os.path.join(ROOT, third)):
+        pages.append(third)
+    return pages
+
+
+PREVIEW_THIRD_LABELS = {
+    "higginson": "Map of North America, 1750",
+    "bancroft1": "Engravings of a Spanish galeaza and galleon",
+    "bancroft2": "Historical map of Belize",
+    "bancroft3": "Historical map of south-western Nicaragua",
+    "bernal1": "Illustration: the mask of Tezcatlipoca",
+    "bernal2": "Map of the Valley of Mexico, about 1560",
+    "bourne": "Map of Florida with the march of Hernando de Soto",
+    "lowery2": "Historical map of Florida, 1591",
+    "dorchester": "Map of the French, English, Dutch, Swedish and Spanish provinces",
+}
+
+
+def split_authors(author):
+    """Author strings joining several authors with ' and ' become separate Person entries."""
+    parts = [p.strip() for p in re.split(r"\s+and\s+", author or "") if p.strip()]
+    if len(parts) > 1:
+        return [{"@type": "Person", "name": p} for p in parts]
+    return {"@type": "Person", "name": author}
+
+
 def build_book_page(b, data, series_groups):
     site = data["site"]
     coll_map = {c["slug"]: c["name"] for c in data["collections"]}
@@ -775,19 +877,39 @@ def build_book_page(b, data, series_groups):
     og_image = f"{site['url']}/{b['cover']['ogPath']}"
     cover_url = f"{site['url']}/{b['cover']['path']}"
 
+    pages_match = re.search(r"\d[\d,]*", str(b.get("length") or ""))
     json_ld = {
         "@context": "https://schema.org",
         "@type": "Book",
         "name": title,
-        "author": {"@type": "Person", "name": author},
-        "publisher": {"@type": "Organization", "name": site["name"]},
+        "author": split_authors(author),
+        "publisher": {"@type": "Organization", "name": site["name"], "url": site["url"] + "/"},
         "image": cover_url,
         "inLanguage": "en",
         "url": page_url,
         "description": b["metaDescription"],
         "datePublished": b["year"],
+        "isAccessibleForFree": True,
     }
-    json_ld_str = json.dumps(json_ld, ensure_ascii=False, indent=2)
+    if pages_match:
+        json_ld["numberOfPages"] = int(pages_match.group(0).replace(",", ""))
+    json_ld["workExample"] = [
+        {
+            "@type": "Book",
+            "name": title,
+            "bookFormat": book_format,
+            "isAccessibleForFree": True,
+            "potentialAction": {"@type": "ReadAction", "target": b[fmt]["url"]},
+            "encoding": {"@type": "MediaObject", "encodingFormat": mime, "contentUrl": b[fmt]["url"]},
+        }
+        for fmt, mime, book_format in (
+            ("pdf", "application/pdf", "https://schema.org/EBook"),
+            ("epub", "application/epub+zip", "https://schema.org/EBook"),
+        )
+        if b.get(fmt)
+    ]
+    # "</" is written "<\/" so text can never close the script element; still valid JSON.
+    json_ld_str = json.dumps(json_ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
     # Meta-table rows
     meta_rows = [
@@ -862,47 +984,45 @@ def build_book_page(b, data, series_groups):
             f'      </nav>'
         )
 
-    # More from this collection
+    # More in this collection / Related books (every book page)
     related_html = ""
-    if b.get("collections"):
-        primary_coll = b["collections"][0]
-        peers = [x for x in data["books"] if x["slug"] != slug and primary_coll in x.get("collections", [])]
-        # Prefer other works first if this book already has a series nav, then same-work volumes
-        if b.get("series"):
-            sid = b["series"]["id"]
-            diff_work = [x for x in peers if not (x.get("series") and x["series"]["id"] == sid)]
-            same_work = [x for x in peers if x.get("series") and x["series"]["id"] == sid]
-            peers = diff_work + same_work
-        # Rotate deterministically by slug hash so not every book shows the exact same 4
-        if len(peers) > 4:
-            offset = sum(ord(ch) for ch in slug) % len(peers)
-            chosen = [peers[(offset + i) % len(peers)] for i in range(4)]
-        else:
-            chosen = peers[:4]
-        if chosen:
-            rel_items = []
-            for r in chosen:
-                rel_items.append(
-                    f'          <li class="recent-item">\n'
-                    f'            <a href="{esc(r["slug"])}.html">\n'
-                    f'              <img src="../{esc(r["cover"]["path"])}" alt="" width="{r["cover"]["width"]}" height="{r["cover"]["height"]}" loading="lazy">\n'
-                    f'              <span class="recent-title">{esc(r["title"])}</span>\n'
-                    f'              <span class="recent-author">{esc(r["author"])}</span>\n'
-                    f'            </a>\n'
-                    f'          </li>'
-                )
-            related_html = (
-                f'\n      <section class="more-collection" aria-labelledby="more-collection-heading">\n'
-                f'        <h2 class="recent-heading" id="more-collection-heading">More from this collection</h2>\n'
-                f'        <ul class="recent-row more-row">\n'
-                f'{chr(10).join(rel_items)}\n'
-                f'        </ul>\n'
-                f'      </section>'
+    heading, chosen = related_books(b, data["books"])
+    if chosen:
+        rel_items = []
+        for r in chosen:
+            rel_items.append(
+                f'          <li class="recent-item">\n'
+                f'            <a href="{esc(r["slug"])}.html">\n'
+                f'              <img src="../{esc(r["cover"]["path"])}" alt="" width="{r["cover"]["width"]}" height="{r["cover"]["height"]}" loading="lazy">\n'
+                f'              <span class="recent-title">{esc(r["title"])}</span>\n'
+                f'              <span class="recent-author">{esc(r["author"])}</span>\n'
+                f'              <span class="recent-year">{esc(r["year"])}</span>\n'
+                f'            </a>\n'
+                f'          </li>'
             )
+        related_html = (
+            f'\n      <section class="more-collection" aria-labelledby="more-collection-heading">\n'
+            f'        <h2 class="recent-heading" id="more-collection-heading">{esc(heading)}</h2>\n'
+            f'        <ul class="recent-row more-row">\n'
+            f'{chr(10).join(rel_items)}\n'
+            f'        </ul>\n'
+            f'      </section>'
+        )
 
     cover_credit = esc(b["cover"].get("credit") or "New Recovered Pages cover design.")
-    prev1 = f'../{esc(b["previews"][0])}'
-    prev2 = f'../{esc(b["previews"][1])}'
+    previews = preview_pages(b)
+    n_prev = len(previews)
+    preview_labels = ["Title page", "Opening page"]
+    if n_prev > 2:
+        preview_labels.append(PREVIEW_THIRD_LABELS.get(slug, "Historical map / illustration"))
+    preview_alts = ["Sample title page", "Sample opening page", "Sample page with a historical map or illustration"]
+    slide_html = []
+    for i, pv in enumerate(previews):
+        slide_html.append(
+            f'        <img src="../{esc(pv)}" alt="{esc(preview_alts[i])} from {esc(title)}" width="720" height="1080" '
+            f'loading="lazy" data-preview-slide data-preview-label="{esc(preview_labels[i])}"' + ("" if i == 0 else " hidden") + ">"
+        )
+    look_label = f"Look inside ({n_prev} sample pages)"
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -958,7 +1078,7 @@ def build_book_page(b, data, series_groups):
     <div class="detail-cover">
       <img src="../{esc(b['cover']['path'])}" alt="Cover of {esc(title)}" width="{b['cover']['width']}" height="{b['cover']['height']}">
       <p class="cover-credit">{cover_credit}</p>
-      <button class="btn-preview" type="button" data-open-preview="0">Look inside (2 sample pages)</button>
+      <button class="btn-preview" type="button" data-open-preview="0">{look_label}</button>
     </div>
     <div class="detail-main">
       <h1 class="detail-title">{esc(title)}</h1>
@@ -984,11 +1104,10 @@ def build_book_page(b, data, series_groups):
         <button class="preview-close" type="button" data-preview-close aria-label="Close preview">&times;</button>
       </div>
       <div class="preview-stage">
-        <img src="{prev1}" alt="Sample title page from {esc(title)}" loading="lazy" data-preview-slide>
-        <img src="{prev2}" alt="Sample opening page from {esc(title)}" loading="lazy" data-preview-slide hidden>
+{chr(10).join(slide_html)}
       </div>
       <div class="preview-footer">
-        <p class="preview-caption" data-preview-caption aria-live="polite">Page 1 of 2 — Title page</p>
+        <p class="preview-caption" data-preview-caption aria-live="polite">Page 1 of {n_prev} — Title page</p>
         <div class="preview-controls">
           <button class="preview-nav-btn" type="button" data-preview-prev disabled>Previous</button>
           <button class="preview-nav-btn" type="button" data-preview-next>Next</button>
@@ -1091,12 +1210,11 @@ def build_about(data):
       <p>These books were written to be read, not left to fade in old scans. Recovered Pages gathers public-domain works, chiefly nineteenth-century Reformed and Protestant theology, church history, missionary narratives, the history of Spain, Islam and the Qurán, and American history. It sets them again as books you can sit down with: newly typeset, carefully proofed, and free to download as PDF and EPUB.</p>
 
       <h2 class="summary-heading">What the library holds</h2>
-      <p>The library now has {total} books. They are grouped into four categories: Church History ({cat_counts['church-history']}), Theology ({cat_counts['theology']}), History ({cat_counts['history']}) and Fiction ({cat_counts['fiction']}). Seven collections gather books by subject:</p>
+      <p>The library now has {total} books. They are grouped into four categories: Church History ({cat_counts['church-history']}), Theology ({cat_counts['theology']}), History ({cat_counts['history']}) and Fiction ({cat_counts['fiction']}). {num_words.get(len(collections), str(len(collections))).capitalize()} collections gather books by subject:</p>
       <ul class="about-collections">
 {chr(10).join(coll_lis)}
       </ul>
       <p>Among them are Bernal Díaz del Castillo’s <a href="books/bernal1.html">True History of the Conquest of New Spain</a>, Henry Charles Lea’s four-volume <a href="books/lea1.html">History of the Inquisition of Spain</a>, Rufus Anderson’s <a href="books/anderson.html">Missions to the Oriental Churches</a>, E. M. Wherry’s <a href="books/wherry1.html">Comprehensive Commentary on the Qurán</a>, and Archibald Alexander’s <a href="books/alexander.html">Evidences of the Christian Religion</a>.</p>
-{american_history_html(books)}
       <p>The library began with 38 books on 28 November 2026 and has grown since. The most recent additions are {recent_prose}.</p>
 
       <h2 class="summary-heading">How the books are prepared</h2>
