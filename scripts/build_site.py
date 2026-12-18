@@ -1,0 +1,1171 @@
+#!/usr/bin/env python3
+"""
+Deterministic static site generator for Recovered Pages.
+Reads data/books.json and generates:
+  - index.html
+  - books/<slug>.html (all books)
+  - about.html
+  - sitemap.xml
+  - feed.xml (Atom 1.0)
+  - opds.xml (OPDS 1.2 acquisition catalog)
+"""
+
+import html
+import json
+import os
+import re
+from collections import defaultdict
+from datetime import datetime, timezone
+from xml.sax.saxutils import escape as xml_escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_PATH = os.path.join(ROOT, "data", "books.json")
+
+FLEURON_SVG = (
+    '<svg class="fleuron" viewBox="0 0 40 18" width="32" height="14" aria-hidden="true">'
+    '<path fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" d="M1.5 9h9.2M29.3 9h9.2"/>'
+    '<path fill="currentColor" d="M20 1.1c-1.7 3.3-4.6 5.3-8.2 5.7 3.6.3 6.3 2.3 8.2 6 1.9-3.7 4.6-5.7 8.2-6C24.6 6.4 21.7 4.4 20 1.1z"/>'
+    '<circle cx="20" cy="7.15" r="1.05" fill="currentColor"/></svg>'
+)
+
+KOFI_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M4 5h13v8.5A3.5 3.5 0 0 1 13.5 17h-5A3.5 3.5 0 0 1 5 13.5V6H4a1 1 0 0 1 0-2h14.5'
+    'A3.5 3.5 0 0 1 22 7.5c0 1.7-1.2 3.1-2.8 3.4-.2 1.9-1.4 3.5-3.2 4.3V17a2 2 0 0 1-2 2H8'
+    'a2 2 0 0 1-2-2v-1.3C4.2 14.7 3 12.6 3 10.2V5zm15 2.5c0-.83-.67-1.5-1.5-1.5H17v3h.5c.83 0 1.5-.67 1.5-1.5z"/>'
+    '</svg>'
+)
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def strip_tags(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
+
+
+def feed_links_head(site_url):
+    return (
+        f'  <link rel="alternate" type="application/atom+xml" title="Recovered Pages — New Books (Atom)" href="{site_url}/feed.xml">\n'
+        f'  <link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Recovered Pages — OPDS Catalog" href="{site_url}/opds.xml">'
+    )
+
+
+def render_donate(kofi_url):
+    return f"""  <section class="donate" id="donate" aria-labelledby="donate-heading">
+    <div class="wrap">
+      <h2 id="donate-heading">Support this work</h2>
+      <p>Every book here is free to download. If the library is useful to you, a small gift helps keep the typesetting going.</p>
+      <a class="kofi-btn" href="{esc(kofi_url)}">
+        {KOFI_SVG}
+        Support this work
+      </a>
+    </div>
+  </section>"""
+
+
+def render_footer(prefix=""):
+    return f"""  <footer class="site-footer">
+    <div class="wrap">
+      <p>Recovered Pages</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="{prefix}index.html">Library</a>
+        <a href="{prefix}about.html">About</a>
+        <a href="{prefix}index.html#feedback">Feedback</a>
+        <a href="{prefix}feed.xml">RSS</a>
+        <a href="{prefix}opds.xml">OPDS</a>
+      </nav>
+      <p>The original texts on this site are in the public domain.</p>
+      <p class="small">Freshly typeset editions in book-style 6×9 PDF and EPUB.</p>
+      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerpolicy="unsafe-url" width="0" height="0" alt="" aria-hidden="true">
+    </div>
+  </footer>"""
+
+
+def newest_first(books):
+    # Preserve deterministic order matching dateAdded desc, then original order for ties
+    indexed = list(enumerate(books))
+    indexed.sort(key=lambda pair: (pair[1]["dateAdded"], -pair[0]), reverse=True)
+    return [b for _, b in indexed]
+
+
+def build_index(data):
+    site = data["site"]
+    books = data["books"]
+    collections = data["collections"]
+    coll_map = {c["slug"]: c["name"] for c in collections}
+    audio_count = sum(1 for b in books if b.get("audio"))
+
+    recent = newest_first(books)[:8]
+    recent_items = []
+    for b in recent:
+        recent_items.append(
+            f'        <li class="recent-item">\n'
+            f'          <a href="books/{esc(b["slug"])}.html">\n'
+            f'            <img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}" loading="lazy">\n'
+            f'            <span class="recent-title">{esc(b["title"])}</span>\n'
+            f'            <span class="recent-author">{esc(b["author"])}</span>\n'
+            f'          </a>\n'
+            f'        </li>'
+        )
+    recent_html = "\n".join(recent_items)
+
+    coll_chips = ['        <a class="collection-chip is-active" href="./" data-collection="">All collections</a>']
+    coll_opts = ['        <option value="">All collections</option>']
+    for c in collections:
+        coll_chips.append(
+            f'        <a class="collection-chip" href="?collection={esc(c["slug"])}" data-collection="{esc(c["slug"])}">{esc(c["name"])}</a>'
+        )
+        coll_opts.append(f'        <option value="{esc(c["slug"])}">{esc(c["name"])}</option>')
+
+    cards_html = []
+    for idx, b in enumerate(books):
+        lazy = ' loading="lazy"' if idx >= 2 else ""
+        has_audio = "true" if b.get("audio") else "false"
+        audio_badge = ' <span class="audio-badge">Audiobook</span>' if b.get("audio") else ""
+        colls_attr = " ".join(b.get("collections", []))
+        title_esc = esc(b["title"])
+
+        # Sources line
+        src_links = []
+        for s in b.get("sources", []):
+            src_links.append(
+                f'<a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["label"])}'
+                f'<span class="visually-hidden"> source for {title_esc}</span>'
+                f'<span class="visually-hidden"> (opens in a new tab)</span></a>'
+            )
+        sources_inner = f'<span>Source: {" · ".join(src_links)}</span>' if src_links else ""
+        if b.get("kindleUrl"):
+            sources_inner += (
+                f'\n            <a class="kindle-link" href="{esc(b["kindleUrl"])}" target="_blank" rel="noopener noreferrer">'
+                f'Buy on Kindle<span class="visually-hidden"> for {title_esc}</span>'
+                f'<span class="visually-hidden"> (opens in a new tab)</span></a>'
+            )
+
+        cards_html.append(
+            f'      <article class="card" data-added="{esc(b["dateAdded"])}" data-category="{esc(b["category"])}" '
+            f'data-author="{esc(b["authorSort"])}" data-work="{esc(b["workSort"])}" data-volume="{b["volume"]}" '
+            f'data-collections="{esc(colls_attr)}" data-year="{esc(b["year"])}" data-audiobook="{has_audio}">\n'
+            f'        <a class="cover-link" href="books/{esc(b["slug"])}.html" tabindex="-1" aria-hidden="true">'
+            f'<img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}"{lazy}></a>\n'
+            f'        <div class="card-body">\n'
+            f'          <h2 class="card-title"><a href="books/{esc(b["slug"])}.html">{title_esc}</a></h2>\n'
+            f'          <p class="card-author">{esc(b["author"])}</p>\n'
+            f'          <p class="card-meta">{esc(b["categoryLabel"])} · {esc(b["year"])}{audio_badge}</p>\n'
+            f'          <p class="card-sources">{sources_inner}</p>\n'
+            f'          <p class="card-desc">{b["cardDescriptionHtml"]}</p>\n'
+            f'          <div class="downloads">\n'
+            f'            <a class="btn btn-pdf" href="{esc(b["pdf"]["url"])}" aria-label="Download {title_esc} as PDF {esc(b["pdf"]["size"])}">PDF <span class="file-size">{esc(b["pdf"]["size"])}</span></a>\n'
+            f'            <a class="btn btn-epub" href="{esc(b["epub"]["url"])}" aria-label="Download {title_esc} as EPUB {esc(b["epub"]["size"])}">EPUB <span class="file-size">{esc(b["epub"]["size"])}</span></a>\n'
+            f'          </div>\n'
+            f'          <p class="card-summary"><a href="books/{esc(b["slug"])}.html">Read summary<span class="visually-hidden"> of {title_esc}</span></a></p>\n'
+            f'          <p class="card-feedback"><a href="?book={esc(b["slug"])}#feedback">Report a typo or send feedback<span class="visually-hidden"> on {title_esc}</span></a></p>\n'
+            f'        </div>\n'
+            f'      </article>'
+        )
+
+    fb_opts = ['          <option value="suggest">Suggest a new book</option>']
+    for b in sorted(books, key=lambda x: (x["authorSort"].lower(), x["workSort"].lower(), x["volume"])):
+        fb_opts.append(
+            f'            <option value="{esc(b["slug"])}">{esc(b["title"])} ({esc(b["author"])}, {esc(b["year"])})</option>'
+        )
+
+    coll_names_json = json.dumps(coll_map, ensure_ascii=False)
+    total_books = len(books)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(site['description'])}">
+  <link rel="canonical" href="{site['url']}/">
+{feed_links_head(site['url'])}
+  <meta property="og:title" content="{esc(site['name'])} — {esc(site['tagline'])}">
+  <meta property="og:description" content="{esc(site['description'])}">
+  <meta property="og:image" content="{site['url']}/images/og-image.jpg">
+  <meta property="og:url" content="{site['url']}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{esc(site['name'])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(site['name'])} — {esc(site['tagline'])}">
+  <meta name="twitter:description" content="{esc(site['description'])}">
+  <meta name="twitter:image" content="{site['url']}/images/og-image.jpg">
+  <title>{esc(site['name'])} — {esc(site['tagline'])}</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prototype.css">
+  <link rel="stylesheet" href="css/prototype-b.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">A free library</p>
+      <h1 class="site-title">Recovered Pages</h1>
+      <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
+      <p class="mission">{esc(site['tagline'])}</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html" class="is-current" aria-current="page">Library</a>
+        <a href="about.html">About</a>
+        <a href="#updates">Email updates</a>
+      </nav>
+    </div>
+  </header>
+
+  <form class="library-search hero-search wrap" role="search" id="library-search" action="./" method="get">
+    <label for="book-search">Search by title or author</label>
+    <input type="search" id="book-search" name="q" autocomplete="off" placeholder="Wherry, Spain, Inquisition">
+    <p class="hero-hint">Search {total_books} books by title or author. Press <kbd>/</kbd> to search from anywhere on the page.</p>
+  </form>
+
+  <section class="recent wrap" id="recently-added" aria-labelledby="recent-heading">
+    <h2 class="recent-heading" id="recent-heading">Recently added</h2>
+    <ul class="recent-row">
+{recent_html}
+    </ul>
+  </section>
+
+  <div class="library-tools wrap">
+    <nav class="filters" aria-label="Filter by category">
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-filter="theology" aria-pressed="false">Theology</button>
+      <button class="filter-btn" type="button" data-filter="church-history" aria-pressed="false">Church History</button>
+      <button class="filter-btn" type="button" data-filter="history" aria-pressed="false">History</button>
+      <button class="filter-btn" type="button" data-filter="fiction" aria-pressed="false">Fiction</button>
+      <button class="filter-btn" type="button" data-filter="audiobooks" aria-pressed="false">Audiobooks ({audio_count})</button>
+    </nav>
+    <div class="sort" role="region" aria-label="Sort books">
+      <label for="sort-books">Sort by</label>
+      <select id="sort-books">
+        <option value="author">Author (A–Z)</option>
+        <option value="title">Title (A–Z)</option>
+        <option value="added-desc" selected>Recently added (newest first)</option>
+        <option value="added-asc">Oldest added first</option>
+      </select>
+    </div>
+  </div>
+
+  <nav class="collections wrap" aria-labelledby="collections-label">
+    <p class="collections-label" id="collections-label">Browse by collection</p>
+    <div class="collection-chips">
+{chr(10).join(coll_chips)}
+    </div>
+    <div class="collection-select-row">
+      <label class="visually-hidden" for="collection-select">Browse by collection</label>
+      <select id="collection-select">
+{chr(10).join(coll_opts)}
+      </select>
+    </div>
+    <p class="collections-signup"><a href="#updates">Get an email when a new book is added</a></p>
+    <p class="collection-status" id="collection-status" role="status" aria-live="polite"></p>
+    <noscript><p class="collection-status">Choosing a collection needs JavaScript; every book is listed below.</p></noscript>
+  </nav>
+
+  <main id="main" tabindex="-1" class="library wrap">
+    <div class="book-grid">
+{chr(10).join(cards_html)}
+    </div>
+    <div class="empty-state" id="empty-state" hidden>
+      <p class="empty-state-title">No books found</p>
+      <p class="empty-state-text">No books match the current search and filters.</p>
+      <button class="filter-btn empty-clear" type="button" id="clear-filters">Clear filters</button>
+    </div>
+  </main>
+
+  <section class="updates" id="updates" aria-labelledby="updates-heading">
+    <div class="wrap">
+      <div class="updates-box">
+        <h2 id="updates-heading">Email updates</h2>
+        <p>One email when a new book is added. Unsubscribe anytime.</p>
+        <form class="updates-email" action="{esc(site['buttondownAction'])}" method="post" target="popupwindow">
+          <label for="updates-email">Email <span class="required-note">(required)</span></label>
+          <div class="updates-email-row">
+            <input id="updates-email" type="email" name="email" autocomplete="email" required>
+            <button class="btn btn-pdf" type="submit">Subscribe</button>
+          </div>
+        </form>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feedback" id="feedback" aria-labelledby="feedback-heading">
+    <div class="wrap feedback-inner">
+      <h2 id="feedback-heading">Feedback and suggestions</h2>
+      <p class="feedback-lede">Report a typo, comment on a book, or suggest a title to typeset.</p>
+      <form class="feedback-form" action="https://formspree.io/f/maeozjko" method="POST">
+        <input type="hidden" name="_subject" value="Recovered Pages feedback">
+        <label for="fb-name">Name <span class="optional">(optional)</span></label>
+        <input id="fb-name" type="text" name="name" autocomplete="name">
+
+        <label for="feedback-book">About <span class="required-note">(required)</span></label>
+        <select id="feedback-book" name="book" required>
+{chr(10).join(fb_opts)}
+        </select>
+
+        <label for="fb-message">Message <span class="required-note">(required)</span></label>
+        <textarea id="fb-message" name="message" rows="6" required placeholder="A typo, a comment, or a book to typeset"></textarea>
+
+        <button class="btn-submit" type="submit">Send feedback</button>
+      </form>
+      <p class="form-status" id="feedback-status" role="status" aria-live="polite" tabindex="-1"></p>
+    </div>
+  </section>
+
+{render_donate(site['kofiUrl'])}
+
+{render_footer("")}
+
+  <script src="js/site.js" defer></script>
+  <script>
+    (function () {{
+      var buttons = document.querySelectorAll(".filters .filter-btn");
+      var grid = document.querySelector(".book-grid");
+      var sortSel = document.getElementById("sort-books");
+      var activeFilter = "all";
+
+      function cards() {{
+        return Array.prototype.slice.call(grid.querySelectorAll(".card"));
+      }}
+
+      function cmpStr(a, b) {{
+        return a.localeCompare(b, "en", {{ sensitivity: "base", numeric: true }});
+      }}
+
+      function vol(card) {{
+        return parseInt(card.getAttribute("data-volume") || "0", 10) || 0;
+      }}
+
+      function added(card) {{
+        return card.getAttribute("data-added") || "";
+      }}
+
+      function author(card) {{
+        return card.getAttribute("data-author") || "";
+      }}
+
+      function work(card) {{
+        return card.getAttribute("data-work") || "";
+      }}
+
+      function sortCards() {{
+        var mode = sortSel ? sortSel.value : "author";
+        var list = cards();
+        list.sort(function (a, b) {{
+          var byVol = vol(a) - vol(b);
+          var byWork = cmpStr(work(a), work(b));
+          var byAuthor = cmpStr(author(a), author(b));
+          var byAdded = cmpStr(added(a), added(b));
+          if (mode === "title") return byWork || byVol || byAuthor;
+          if (mode === "added-asc") return byAdded || byAuthor || byWork || byVol;
+          if (mode === "added-desc") return -byAdded || byAuthor || byWork || byVol;
+          return byAuthor || byWork || byVol;
+        }});
+        list.forEach(function (card) {{ grid.appendChild(card); }});
+      }}
+
+      var chips = document.querySelectorAll(".collection-chip");
+      var status = document.getElementById("collection-status");
+      var collectionNames = {coll_names_json};
+      var activeCollection = "";
+      var collectionAliases = {{ "church-history": "church-history-and-the-papacy" }};
+      var announceCount = false;
+      var categoryNames = {{ all: "All", theology: "Theology", "church-history": "Church History", history: "History", fiction: "Fiction", audiobooks: "Audiobooks" }};
+
+      function readCategory() {{
+        var c = new URLSearchParams(window.location.search).get("category") || "";
+        return (c !== "all" && Object.prototype.hasOwnProperty.call(categoryNames, c)) ? c : "all";
+      }}
+
+      function setCategoryUI(cat) {{
+        activeFilter = cat;
+        buttons.forEach(function (b) {{
+          var on = b.getAttribute("data-filter") === cat;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        }});
+      }}
+
+      function writeCategoryToUrl() {{
+        if (!(window.history && history.pushState)) return;
+        var url = new URL(window.location.href);
+        if (activeFilter !== "all") url.searchParams.set("category", activeFilter); else url.searchParams.delete("category");
+        history.pushState({{ collection: activeCollection, category: activeFilter }}, "", url.pathname + url.search + url.hash);
+      }}
+
+      function readCollection() {{
+        var c = new URLSearchParams(window.location.search).get("collection") || "";
+        if (Object.prototype.hasOwnProperty.call(collectionAliases, c)) c = collectionAliases[c];
+        return Object.prototype.hasOwnProperty.call(collectionNames, c) ? c : "";
+      }}
+
+      function inCollection(card, slug) {{
+        if (!slug) return true;
+        var list = (card.getAttribute("data-collections") || "").split(/\\s+/);
+        return list.indexOf(slug) !== -1;
+      }}
+
+      function foldText(t) {{
+        t = String(t || "").toLowerCase();
+        if (t.normalize) t = t.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+        return t.replace(/[\\u2018\\u2019\\u02bc]/g, "'");
+      }}
+
+      function cardSearchText(card) {{
+        if (!card.__searchText) {{
+          var t = card.querySelector(".card-title");
+          var a = card.querySelector(".card-author");
+          card.__searchText = foldText((t ? t.textContent : "") + " " + (a ? a.textContent : "") + " " + author(card) + " " + work(card));
+        }}
+        return card.__searchText;
+      }}
+
+      var searchForm = document.getElementById("library-search");
+      var searchInput = document.getElementById("book-search");
+      var searchQuery = "";
+      var searchWords = [];
+
+      function readQuery() {{
+        return (new URLSearchParams(window.location.search).get("q") || "").trim();
+      }}
+
+      function setSearch(q, push) {{
+        searchQuery = String(q || "").trim();
+        var folded = foldText(searchQuery);
+        searchWords = folded ? folded.split(/\\s+/) : [];
+        if (searchInput && searchInput.value !== searchQuery) searchInput.value = searchQuery;
+        if (push && window.history && history.replaceState) {{
+          var url = new URL(window.location.href);
+          if (searchQuery) url.searchParams.set("q", searchQuery); else url.searchParams.delete("q");
+          history.replaceState({{ collection: activeCollection, category: activeFilter }}, "", url.pathname + url.search + url.hash);
+        }}
+      }}
+
+      function matchesSearch(card) {{
+        if (!searchWords.length) return true;
+        var text = cardSearchText(card);
+        for (var i = 0; i < searchWords.length; i++) {{
+          if (text.indexOf(searchWords[i]) === -1) return false;
+        }}
+        return true;
+      }}
+
+      function matchesCategory(card) {{
+        if (activeFilter === "all") return true;
+        if (activeFilter === "audiobooks") return card.getAttribute("data-audiobook") === "true";
+        return card.getAttribute("data-category") === activeFilter;
+      }}
+
+      function applyFilter() {{
+        var shown = 0;
+        cards().forEach(function (card) {{
+          var show = matchesCategory(card) && inCollection(card, activeCollection) && matchesSearch(card);
+          card.style.display = show ? "" : "none";
+          if (show) shown++;
+        }});
+        chips.forEach(function (chip) {{
+          var on = (chip.getAttribute("data-collection") || "") === activeCollection;
+          chip.classList.toggle("is-active", on);
+          if (on) chip.setAttribute("aria-current", "true"); else chip.removeAttribute("aria-current");
+        }});
+        if (collectionSelect) collectionSelect.value = activeCollection;
+        if (emptyState) emptyState.hidden = shown !== 0;
+        updateRecent();
+        if (status && searchWords.length) {{
+          var nounS = shown === 1 ? " book" : " books";
+          status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
+            (activeCollection ? " in " + collectionNames[activeCollection] : "") +
+            (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "");
+        }} else if (status) {{
+          var noun = shown === 1 ? " book" : " books";
+          if (activeCollection) {{
+            status.textContent = "Collection: " + collectionNames[activeCollection] + " \u2014 " + shown + noun +
+              (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "");
+          }} else if (announceCount) {{
+            status.textContent = (activeFilter !== "all" ? categoryNames[activeFilter] + " \u2014 " : "") +
+              shown + noun + " shown";
+          }} else {{
+            status.textContent = "";
+          }}
+        }}
+      }}
+
+      function setCollection(slug, push) {{
+        activeCollection = slug;
+        if (push && window.history && history.pushState) {{
+          var url = new URL(window.location.href);
+          if (slug) url.searchParams.set("collection", slug); else url.searchParams.delete("collection");
+          if (searchQuery) url.searchParams.set("q", searchQuery); else url.searchParams.delete("q");
+          history.pushState({{ collection: slug }}, "", url.pathname + url.search + url.hash);
+        }}
+        applyFilter();
+      }}
+
+      chips.forEach(function (chip) {{
+        chip.addEventListener("click", function (ev) {{
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+          ev.preventDefault();
+          announceCount = true;
+          setCollection(chip.getAttribute("data-collection") || "", true);
+        }});
+      }});
+
+      var collectionSelect = document.getElementById("collection-select");
+      if (collectionSelect) {{
+        collectionSelect.addEventListener("change", function () {{
+          announceCount = true;
+          setCollection(collectionSelect.value || "", true);
+        }});
+      }}
+
+      window.addEventListener("popstate", function () {{
+        activeCollection = readCollection();
+        setSearch(readQuery(), false);
+        setCategoryUI(readCategory());
+        if (activeFilter !== "all") announceCount = true;
+        applyFilter();
+      }});
+
+      var recentSection = document.getElementById("recently-added");
+      function updateRecent() {{
+        if (!recentSection) return;
+        recentSection.hidden = !!(searchWords.length || activeFilter !== "all" || activeCollection);
+      }}
+
+      var emptyState = document.getElementById("empty-state");
+      var clearBtn = document.getElementById("clear-filters");
+      if (clearBtn) {{
+        clearBtn.addEventListener("click", function () {{
+          activeFilter = "all";
+          buttons.forEach(function (b) {{
+            var on = b.getAttribute("data-filter") === "all";
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          }});
+          activeCollection = "";
+          setSearch("", false);
+          if (window.history && history.pushState) {{
+            var url = new URL(window.location.href);
+            url.searchParams.delete("collection");
+            url.searchParams.delete("category");
+            url.searchParams.delete("q");
+            history.pushState({{}}, "", url.pathname + url.search + url.hash);
+          }}
+          announceCount = true;
+          applyFilter();
+        }});
+      }}
+
+      if (searchForm) {{
+        searchForm.addEventListener("submit", function (ev) {{
+          ev.preventDefault();
+          setSearch(searchInput ? searchInput.value : "", true);
+          announceCount = true;
+          applyFilter();
+        }});
+      }}
+      if (searchInput) {{
+        searchInput.addEventListener("input", function () {{
+          setSearch(searchInput.value, true);
+          announceCount = true;
+          applyFilter();
+        }});
+      }}
+
+      activeCollection = readCollection();
+      setSearch(readQuery(), false);
+      setCategoryUI(readCategory());
+      if (activeFilter !== "all" || activeCollection || searchWords.length) announceCount = true;
+      applyFilter();
+
+      buttons.forEach(function (btn) {{
+        btn.addEventListener("click", function () {{
+          activeFilter = btn.getAttribute("data-filter");
+          buttons.forEach(function (b) {{
+            var on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          }});
+          announceCount = true;
+          writeCategoryToUrl();
+          applyFilter();
+        }});
+      }});
+
+      if (sortSel) {{
+        sortSel.addEventListener("change", sortCards);
+        sortCards();
+      }}
+
+      var LIB_KEY = "rp-library-state";
+      function saveLibraryState() {{
+        try {{
+          sessionStorage.setItem(LIB_KEY, JSON.stringify({{
+            search: window.location.search || "",
+            hash: window.location.hash || "",
+            y: Math.round(window.scrollY || window.pageYOffset || 0)
+          }}));
+        }} catch (e) {{}}
+      }}
+      document.addEventListener("click", function (ev) {{
+        var a = ev.target.closest && ev.target.closest("a[href]");
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (/^books\\/[^?#]+\\.html/.test(href)) saveLibraryState();
+      }}, true);
+
+      function restoreLibraryScroll() {{
+        var y = null;
+        try {{
+          var raw = sessionStorage.getItem("rp-library-restore");
+          if (raw !== null) {{
+            sessionStorage.removeItem("rp-library-restore");
+            y = parseInt(raw, 10);
+          }}
+        }} catch (e) {{}}
+        if (y === null || isNaN(y)) return;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        var go = function () {{ window.scrollTo(0, y); }};
+        go();
+        window.addEventListener("load", function () {{ go(); setTimeout(go, 60); }});
+        setTimeout(go, 250);
+      }}
+      restoreLibraryScroll();
+
+      var sel = document.getElementById("feedback-book");
+      var params = new URLSearchParams(window.location.search);
+      var book = params.get("book");
+      if (sel && book) {{
+        var opt = sel.querySelector('option[value="' + book + '"]');
+        if (opt) sel.value = book;
+      }}
+    }})();
+  </script>
+  <script src="js/prototype.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_book_page(b, data, series_groups):
+    site = data["site"]
+    coll_map = {c["slug"]: c["name"] for c in data["collections"]}
+    slug = b["slug"]
+    title = b["title"]
+    author = b["author"]
+    page_url = f"{site['url']}/books/{slug}.html"
+    og_image = f"{site['url']}/{b['cover']['ogPath']}"
+    cover_url = f"{site['url']}/{b['cover']['path']}"
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": title,
+        "author": {"@type": "Person", "name": author},
+        "publisher": {"@type": "Organization", "name": site["name"]},
+        "image": cover_url,
+        "inLanguage": "en",
+        "url": page_url,
+        "description": b["metaDescription"],
+        "datePublished": b["year"],
+    }
+    json_ld_str = json.dumps(json_ld, ensure_ascii=False, indent=2)
+
+    # Meta-table rows
+    meta_rows = [
+        f'        <dt>Category</dt><dd>{esc(b["categoryLabel"])}</dd>',
+        f'        <dt>Published</dt><dd>{esc(b["published"])}</dd>',
+    ]
+    if b.get("length"):
+        meta_rows.append(f'        <dt>Length</dt><dd>{esc(b["length"])}</dd>')
+    if b.get("collections"):
+        coll_links = [
+            f'<a href="../index.html?collection={esc(cs)}">{esc(coll_map[cs])}</a>'
+            for cs in b["collections"] if cs in coll_map
+        ]
+        if coll_links:
+            meta_rows.append(f'        <dt>Collection</dt><dd>{", ".join(coll_links)}</dd>')
+    if b.get("sourceDetailHtml"):
+        meta_rows.append(f'        <dt>Source</dt><dd>{b["sourceDetailHtml"]}</dd>')
+
+    # Downloads
+    dl_links = [
+        f'        <a class="btn btn-pdf" href="{esc(b["pdf"]["url"])}">Download PDF <span class="file-size">{esc(b["pdf"]["size"])}</span></a>',
+        f'        <a class="btn btn-epub" href="{esc(b["epub"]["url"])}">Download EPUB <span class="file-size">{esc(b["epub"]["size"])}</span></a>',
+    ]
+    audio_html = ""
+    if b.get("audio"):
+        aud = b["audio"]
+        dl_links.append(
+            f'        <a class="btn btn-audio" href="{esc(aud["zipUrl"])}">Download audiobook (MP3 ZIP) <span class="file-size">{esc(aud["zipSize"])}</span></a>'
+        )
+        audio_html = (
+            f'\n      <section class="detail-audio" aria-labelledby="audio-heading-{esc(slug)}">\n'
+            f'        <h2 id="audio-heading-{esc(slug)}">Listen in your podcast app</h2>\n'
+            f'        <p>{esc(aud["description"])}</p>\n'
+            f'        <p class="feed-url"><a href="{esc(aud["feedUrl"])}">{esc(aud["feedUrl"])}</a></p>\n'
+            f'      </section>'
+        )
+
+    # Multi-volume set navigation
+    series_html = ""
+    if b.get("series"):
+        sid = b["series"]["id"]
+        vols = series_groups[sid]
+        cur_i = next(i for i, v in enumerate(vols) if v["slug"] == slug)
+        pills = []
+        for v in vols:
+            lbl = esc(v["series"]["label"])
+            if v["slug"] == slug:
+                pills.append(f'          <li><span class="series-pill" aria-current="page">{lbl}</span></li>')
+            else:
+                pills.append(f'          <li><a class="series-pill" href="{esc(v["slug"])}.html">{lbl}</a></li>')
+        prev_link = ""
+        next_link = ""
+        if cur_i > 0:
+            pv = vols[cur_i - 1]
+            prev_link = f'<a href="{esc(pv["slug"])}.html">← Previous: {esc(pv["series"]["label"])}</a>'
+        if cur_i < len(vols) - 1:
+            nv = vols[cur_i + 1]
+            next_link = f'<a href="{esc(nv["slug"])}.html">Next: {esc(nv["series"]["label"])} →</a>'
+        prevnext_html = ""
+        if prev_link or next_link:
+            prevnext_html = (
+                f'\n        <div class="series-prevnext">'
+                f'<span>{prev_link}</span><span>{next_link}</span></div>'
+            )
+        series_html = (
+            f'\n      <nav class="series-nav" aria-labelledby="series-heading-{esc(slug)}">\n'
+            f'        <h2 class="series-nav-heading" id="series-heading-{esc(slug)}">Volumes in this set</h2>\n'
+            f'        <p class="series-nav-title">{esc(b["series"]["name"])}</p>\n'
+            f'        <ul class="series-pills">\n'
+            f'{chr(10).join(pills)}\n'
+            f'        </ul>{prevnext_html}\n'
+            f'      </nav>'
+        )
+
+    # More from this collection
+    related_html = ""
+    if b.get("collections"):
+        primary_coll = b["collections"][0]
+        peers = [x for x in data["books"] if x["slug"] != slug and primary_coll in x.get("collections", [])]
+        # Prefer other works first if this book already has a series nav, then same-work volumes
+        if b.get("series"):
+            sid = b["series"]["id"]
+            diff_work = [x for x in peers if not (x.get("series") and x["series"]["id"] == sid)]
+            same_work = [x for x in peers if x.get("series") and x["series"]["id"] == sid]
+            peers = diff_work + same_work
+        # Rotate deterministically by slug hash so not every book shows the exact same 4
+        if len(peers) > 4:
+            offset = sum(ord(ch) for ch in slug) % len(peers)
+            chosen = [peers[(offset + i) % len(peers)] for i in range(4)]
+        else:
+            chosen = peers[:4]
+        if chosen:
+            rel_items = []
+            for r in chosen:
+                rel_items.append(
+                    f'          <li class="recent-item">\n'
+                    f'            <a href="{esc(r["slug"])}.html">\n'
+                    f'              <img src="../{esc(r["cover"]["path"])}" alt="" width="{r["cover"]["width"]}" height="{r["cover"]["height"]}" loading="lazy">\n'
+                    f'              <span class="recent-title">{esc(r["title"])}</span>\n'
+                    f'              <span class="recent-author">{esc(r["author"])}</span>\n'
+                    f'            </a>\n'
+                    f'          </li>'
+                )
+            related_html = (
+                f'\n      <section class="more-collection" aria-labelledby="more-collection-heading">\n'
+                f'        <h2 class="recent-heading" id="more-collection-heading">More from this collection</h2>\n'
+                f'        <ul class="recent-row more-row">\n'
+                f'{chr(10).join(rel_items)}\n'
+                f'        </ul>\n'
+                f'      </section>'
+            )
+
+    cover_credit = esc(b["cover"].get("credit") or "New Recovered Pages cover design.")
+    prev1 = f'../{esc(b["previews"][0])}'
+    prev2 = f'../{esc(b["previews"][1])}'
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(b['metaDescription'])}">
+  <link rel="canonical" href="{page_url}">
+{feed_links_head(site['url'])}
+  <meta property="og:title" content="{esc(title)} — {esc(author)} — {esc(site['name'])}">
+  <meta property="og:description" content="{esc(b['metaDescription'])}">
+  <meta property="og:image" content="{og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="{page_url}">
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="{esc(site['name'])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)} — {esc(author)} — {esc(site['name'])}">
+  <meta name="twitter:description" content="{esc(b['metaDescription'])}">
+  <meta name="twitter:image" content="{og_image}">
+  <script type="application/ld+json">
+{json_ld_str}
+  </script>
+  <title>{esc(title)} — {esc(author)} — {esc(site['name'])}</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/prototype.css">
+  <link rel="stylesheet" href="../css/prototype-b.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header detail-header">
+    <div class="wrap">
+      <p class="eyebrow">A free library</p>
+      <p class="site-title" style="font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:0.14em;"><a href="../index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>
+      <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Library</a>
+        <a href="../about.html">About</a>
+        <a href="../index.html#updates">Email updates</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="wrap back-nav" aria-label="Back to the library">
+    <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true"></span> Back to the library</a>
+  </nav>
+
+  <main id="main" tabindex="-1" class="book-detail wrap">
+    <div class="detail-cover">
+      <img src="../{esc(b['cover']['path'])}" alt="Cover of {esc(title)}" width="{b['cover']['width']}" height="{b['cover']['height']}">
+      <p class="cover-credit">{cover_credit}</p>
+      <button class="btn-preview" type="button" data-open-preview="0">Look inside (2 sample pages)</button>
+    </div>
+    <div class="detail-main">
+      <h1 class="detail-title">{esc(title)}</h1>
+      <p class="detail-author">{esc(author)}</p>
+      <dl class="meta-table">
+{chr(10).join(meta_rows)}
+      </dl>
+      <div class="detail-downloads">
+{chr(10).join(dl_links)}
+      </div>{audio_html}{series_html}
+      <p class="detail-feedback"><a href="../index.html?book={esc(slug)}#feedback">Report a typo or send feedback</a></p>
+      <div class="prose">
+        {b['proseHtml']}
+      </div>{related_html}
+      <a class="back-link back-link-bottom" href="../index.html"><span class="back-arrow" aria-hidden="true"></span> Back to the library</a>
+    </div>
+  </main>
+
+  <div class="preview-modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" hidden>
+    <div class="preview-dialog">
+      <div class="preview-header">
+        <h2 class="preview-title" id="preview-modal-title">Look inside — {esc(title)}</h2>
+        <button class="preview-close" type="button" data-preview-close aria-label="Close preview">&times;</button>
+      </div>
+      <div class="preview-stage">
+        <img src="{prev1}" alt="Sample title page from {esc(title)}" loading="lazy" data-preview-slide>
+        <img src="{prev2}" alt="Sample opening page from {esc(title)}" loading="lazy" data-preview-slide hidden>
+      </div>
+      <div class="preview-footer">
+        <p class="preview-caption" data-preview-caption aria-live="polite">Page 1 of 2 — Title page</p>
+        <div class="preview-controls">
+          <button class="preview-nav-btn" type="button" data-preview-prev disabled>Previous</button>
+          <button class="preview-nav-btn" type="button" data-preview-next>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{render_donate(site['kofiUrl'])}
+
+{render_footer("../")}
+  <script src="../js/site.js" defer></script>
+  <script src="../js/prototype.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_about(data):
+    site = data["site"]
+    books = data["books"]
+    collections = data["collections"]
+    total = len(books)
+
+    cat_counts = defaultdict(int)
+    for b in books:
+        cat_counts[b["category"]] += 1
+
+    coll_counts = defaultdict(int)
+    for b in books:
+        for c in b.get("collections", []):
+            coll_counts[c] += 1
+
+    coll_sorted = sorted(collections, key=lambda c: (-coll_counts[c["slug"]], c["name"]))
+    coll_lis = []
+    for c in coll_sorted:
+        cnt = coll_counts[c["slug"]]
+        noun = "book" if cnt == 1 else "books"
+        coll_lis.append(
+            f'        <li><a href="index.html?collection={esc(c["slug"])}">{esc(c["name"])}</a> ({cnt} {noun})</li>'
+        )
+
+    recent4 = newest_first(books)[:4]
+    recent_parts = []
+    for b in recent4:
+        recent_parts.append(f'{esc(b["author"])}’s <a href="books/{esc(b["slug"])}.html">{esc(b["title"])}</a>')
+    recent_prose = ", ".join(recent_parts[:-1]) + " and " + recent_parts[-1]
+
+    kindle_count = sum(1 for b in books if b.get("kindleUrl"))
+    audio_count = sum(1 for b in books if b.get("audio"))
+    num_words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+    kindle_word = num_words.get(kindle_count, str(kindle_count))
+    audio_word = num_words.get(audio_count, str(audio_count))
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why Recovered Pages exists: public-domain books, newly typeset and given away free as PDF and EPUB.">
+  <link rel="canonical" href="{site['url']}/about.html">
+{feed_links_head(site['url'])}
+  <meta property="og:title" content="About — Recovered Pages">
+  <meta property="og:description" content="Why Recovered Pages exists: public-domain books, newly typeset and given away free as PDF and EPUB.">
+  <meta property="og:image" content="{site['url']}/images/og-image.jpg">
+  <meta property="og:url" content="{site['url']}/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Recovered Pages">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — Recovered Pages">
+  <meta name="twitter:description" content="Why Recovered Pages exists: public-domain books, newly typeset and given away free as PDF and EPUB.">
+  <meta name="twitter:image" content="{site['url']}/images/og-image.jpg">
+  <title>About — Recovered Pages</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prototype.css">
+  <link rel="stylesheet" href="css/prototype-b.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">A free library</p>
+      <p class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>
+      <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
+      <p class="mission">{esc(site['tagline'])}</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html">Library</a>
+        <a href="about.html" class="is-current" aria-current="page">About</a>
+        <a href="#updates">Email updates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="about-page wrap">
+    <h1>About the library</h1>
+    <div class="prose">
+      <p>These books were written to be read, not left to fade in old scans. Recovered Pages gathers public-domain works, chiefly nineteenth-century Reformed and Protestant theology, church history, missionary narratives, the history of Spain, Islam and the Qurán, and American history. It sets them again as books you can sit down with: newly typeset, carefully proofed, and free to download as PDF and EPUB.</p>
+
+      <h2 class="summary-heading">What the library holds</h2>
+      <p>The library now has {total} books. They are grouped into four categories: Church History ({cat_counts['church-history']}), Theology ({cat_counts['theology']}), History ({cat_counts['history']}) and Fiction ({cat_counts['fiction']}). Seven collections gather books by subject:</p>
+      <ul class="about-collections">
+{chr(10).join(coll_lis)}
+      </ul>
+      <p>Among them are Bernal Díaz del Castillo’s <a href="books/bernal1.html">True History of the Conquest of New Spain</a>, Henry Charles Lea’s four-volume <a href="books/lea1.html">History of the Inquisition of Spain</a>, Rufus Anderson’s <a href="books/anderson.html">Missions to the Oriental Churches</a>, E. M. Wherry’s <a href="books/wherry1.html">Comprehensive Commentary on the Qurán</a>, and Archibald Alexander’s <a href="books/alexander.html">Evidences of the Christian Religion</a>.</p>
+      <p>Books on American history include Woodbury Lowery’s <a href="books/lowery.html">Spanish Settlements within the Present Limits of the United States</a>, Bourne’s <a href="books/bourne.html">Narratives of the Career of Hernando de Soto in the Conquest of Florida</a>, Robert Baird’s <a href="books/baird.html">Religion in America</a>, John Wingate Thornton’s <a href="books/thornton.html">Pulpit of the American Revolution</a> and Daniel Dorchester’s <a href="books/dorchester.html">Christianity in the United States</a>.</p>
+      <p>The library began with 38 books on 28 November 2026 and has grown since. The most recent additions are {recent_prose}.</p>
+
+      <h2 class="summary-heading">How the books are prepared</h2>
+      <p>The texts are taken from scans on the Internet Archive, and each book’s page links to the scan it was set from. The authors’ wording is kept as they printed it; what is new is the setting, the correction of typographic errors, and, in some editions, notes or translations that help a present-day reader. Each book’s page also has an overview, sample pages via “Look inside,” and many include chapter summaries, so you can see what a book covers before you download it.</p>
+
+      <h2 class="summary-heading">Formats</h2>
+      <p>Every book is offered as a book-style 6×9 PDF and as an EPUB for e-readers. {kindle_word} books, including Hume’s <a href="books/hume.html">The Spanish People</a> and Janus’s <a href="books/janus.html">The Pope and the Council</a>, also link to a Kindle edition on Amazon. {audio_word} books also include a free MP3 audiobook, available as a ZIP download and as a podcast feed.</p>
+
+      <h2 class="summary-heading">Feeds and e-reader catalog</h2>
+      <p>You can follow new additions or browse the whole library directly from an RSS reader or e-reader app:</p>
+      <ul class="about-collections">
+        <li><a href="feed.xml">Atom / RSS feed (<code>feed.xml</code>)</a> — subscribe in any feed reader to follow new releases.</li>
+        <li><a href="opds.xml">OPDS 1.2 catalog (<code>opds.xml</code>)</a> — add <code>{site['url']}/opds.xml</code> in KOReader, Moon+ Reader, Calibre, Thorium, or another OPDS-compatible e-reader to browse and download all {total} EPUBs and PDFs directly on your device.</li>
+      </ul>
+
+      <h2 class="summary-heading">Finding a book</h2>
+      <p>On the <a href="index.html">library page</a>, search by title or author, or filter by category, collection, or audiobooks, and sort by author, title or date added. A “Recently added” row at the top shows the newest books. Once you scroll down, a bar at the top of the page gives you the search box and a Top button. Press <kbd>/</kbd> to jump to the search box from anywhere on the page.</p>
+
+      <h2 class="summary-heading">Staying in touch</h2>
+      <p>To hear about new books, use the email updates form below or subscribe via <a href="feed.xml">RSS</a>. It sends one email when a new book is added, and you can unsubscribe anytime. To report a typo or suggest a public-domain title for the library, use the <a href="index.html#feedback">feedback form</a> on the library page.</p>
+      <p>The books will always be free. If the library is useful to you and you would like to help keep the typesetting going, a small gift through <a href="{esc(site['kofiUrl'])}">Ko-fi</a> is welcome. Giving is optional.</p>
+      <p class="summary-note">Page views are counted with <a href="https://librecounter.org/">LibreCounter</a>, which uses no cookies and stores no personal information.</p>
+    </div>
+  </main>
+
+  <section class="updates" id="updates" aria-labelledby="updates-heading">
+    <div class="wrap">
+      <div class="updates-box">
+        <h2 id="updates-heading">Email updates</h2>
+        <p>One email when a new book is added. Unsubscribe anytime.</p>
+        <form class="updates-email" action="{esc(site['buttondownAction'])}" method="post" target="popupwindow">
+          <label for="updates-email-about">Email <span class="required-note">(required)</span></label>
+          <div class="updates-email-row">
+            <input id="updates-email-about" type="email" name="email" autocomplete="email" required>
+            <button class="btn btn-pdf" type="submit">Subscribe</button>
+          </div>
+        </form>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+{render_donate(site['kofiUrl'])}
+
+{render_footer("")}
+  <script src="js/site.js" defer></script>
+  <script src="js/prototype.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_sitemap(data):
+    site_url = data["site"]["url"]
+    urls = [f"{site_url}/", f"{site_url}/about.html"]
+    for b in sorted(data["books"], key=lambda x: x["slug"]):
+        urls.append(f"{site_url}/books/{b['slug']}.html")
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        lines.append(f"  <url><loc>{xml_escape(u)}</loc></url>")
+    lines.append("</urlset>\n")
+    return "\n".join(lines)
+
+
+def build_feed(data):
+    site = data["site"]
+    site_url = site["url"]
+    ordered = newest_first(data["books"])
+    latest_date = ordered[0]["dateAdded"] + "T00:00:00Z"
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        f'  <id>{xml_escape(site_url)}/feed.xml</id>',
+        f'  <title>{xml_escape(site["name"])}</title>',
+        f'  <subtitle>{xml_escape(site["tagline"])}</subtitle>',
+        f'  <updated>{latest_date}</updated>',
+        f'  <link rel="self" type="application/atom+xml" href="{xml_escape(site_url)}/feed.xml"/>',
+        f'  <link rel="alternate" type="text/html" href="{xml_escape(site_url)}/"/>',
+        '  <author><name>Recovered Pages</name></author>',
+    ]
+    for b in ordered:
+        burl = f"{site_url}/books/{b['slug']}.html"
+        updated = b["dateAdded"] + "T00:00:00Z"
+        summary = strip_tags(b["cardDescriptionHtml"]) or b["metaDescription"]
+        lines.extend([
+            "  <entry>",
+            f"    <id>{xml_escape(burl)}</id>",
+            f"    <title>{xml_escape(b['title'])} — {xml_escape(b['author'])}</title>",
+            f"    <author><name>{xml_escape(b['author'])}</name></author>",
+            f"    <updated>{updated}</updated>",
+            f'    <link rel="alternate" type="text/html" href="{xml_escape(burl)}"/>',
+            f'    <category term="{xml_escape(b["category"])}" label="{xml_escape(b["categoryLabel"])}"/>',
+            f"    <summary>{xml_escape(summary)}</summary>",
+            "  </entry>",
+        ])
+    lines.append("</feed>\n")
+    return "\n".join(lines)
+
+
+def build_opds(data):
+    site = data["site"]
+    site_url = site["url"]
+    coll_map = {c["slug"]: c["name"] for c in data["collections"]}
+    ordered = newest_first(data["books"])
+    latest_date = ordered[0]["dateAdded"] + "T00:00:00Z"
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">',
+        f'  <id>{xml_escape(site_url)}/opds.xml</id>',
+        f'  <title>{xml_escape(site["name"])} — Complete Library</title>',
+        f'  <subtitle>{xml_escape(site["tagline"])}</subtitle>',
+        f'  <updated>{latest_date}</updated>',
+        f'  <link rel="self" href="{xml_escape(site_url)}/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>',
+        f'  <link rel="start" href="{xml_escape(site_url)}/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>',
+        f'  <link rel="alternate" href="{xml_escape(site_url)}/" type="text/html"/>',
+        '  <author><name>Recovered Pages</name></author>',
+    ]
+    for b in ordered:
+        burl = f"{site_url}/books/{b['slug']}.html"
+        cov_url = f"{site_url}/{b['cover']['path']}"
+        updated = b["dateAdded"] + "T00:00:00Z"
+        summary = strip_tags(b["cardDescriptionHtml"]) or b["metaDescription"]
+        lines.extend([
+            "  <entry>",
+            f"    <id>{xml_escape(burl)}</id>",
+            f"    <title>{xml_escape(b['title'])}</title>",
+            f"    <author><name>{xml_escape(b['author'])}</name></author>",
+            f"    <updated>{updated}</updated>",
+            f"    <dc:issued>{xml_escape(b['year'])}</dc:issued>",
+            "    <dc:language>en</dc:language>",
+            f"    <dc:publisher>{xml_escape(site['name'])}</dc:publisher>",
+            f'    <category term="{xml_escape(b["category"])}" label="{xml_escape(b["categoryLabel"])}"/>',
+        ])
+        for cs in b.get("collections", []):
+            if cs in coll_map:
+                lines.append(f'    <category term="{xml_escape(cs)}" label="{xml_escape(coll_map[cs])}"/>')
+        lines.extend([
+            f"    <summary>{xml_escape(summary)}</summary>",
+            f'    <link rel="alternate" href="{xml_escape(burl)}" type="text/html"/>',
+            f'    <link rel="http://opds-spec.org/image" href="{xml_escape(cov_url)}" type="image/jpeg"/>',
+            f'    <link rel="http://opds-spec.org/image/thumbnail" href="{xml_escape(cov_url)}" type="image/jpeg"/>',
+            f'    <link rel="http://opds-spec.org/acquisition/open-access" href="{xml_escape(b["epub"]["url"])}" type="application/epub+zip" title="EPUB ({xml_escape(b["epub"]["size"])})"/>',
+            f'    <link rel="http://opds-spec.org/acquisition/open-access" href="{xml_escape(b["pdf"]["url"])}" type="application/pdf" title="PDF ({xml_escape(b["pdf"]["size"])})"/>',
+            "  </entry>",
+        ])
+    lines.append("</feed>\n")
+    return "\n".join(lines)
+
+
+def main():
+    with open(DATA_PATH, encoding="utf-8") as f:
+        data = json.load(f)
+
+    # Group multi-volume sets
+    series_groups = defaultdict(list)
+    for b in data["books"]:
+        if b.get("series"):
+            series_groups[b["series"]["id"]].append(b)
+    for sid in series_groups:
+        series_groups[sid].sort(key=lambda x: x["series"]["volume"])
+
+    # Write index.html
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_index(data))
+
+    # Write all book pages
+    books_dir = os.path.join(ROOT, "books")
+    os.makedirs(books_dir, exist_ok=True)
+    for b in data["books"]:
+        with open(os.path.join(books_dir, f"{b['slug']}.html"), "w", encoding="utf-8") as f:
+            f.write(build_book_page(b, data, series_groups))
+
+    # Write about.html
+    with open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8") as f:
+        f.write(build_about(data))
+
+    # Write sitemap.xml, feed.xml, opds.xml
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(build_sitemap(data))
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(build_feed(data))
+    with open(os.path.join(ROOT, "opds.xml"), "w", encoding="utf-8") as f:
+        f.write(build_opds(data))
+
+    print(
+        f"Built site from data/books.json: {len(data['books'])} books, "
+        f"{len(series_groups)} multi-volume sets ({sum(len(v) for v in series_groups.values())} vols), "
+        f"index.html, about.html, sitemap.xml, feed.xml, opds.xml."
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>https://recoveredpages.github.io/opds.xml</id>
+  <title>Recovered Pages — Complete Library</title>
+  <subtitle>Classic public-domain books, recovered and freshly typeset, free forever</subtitle>
+  <updated>2026-12-18T00:00:00Z</updated>
+  <link rel="self" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="alternate" href="https://recoveredpages.github.io/" type="text/html"/>
+  <author><name>Recovered Pages</name></author>
+  <entry>
+    <id>https://recoveredpages.github.io/books/gayer.html</id>
+    <title>Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason</title>
+    <author><name>Arthur Edward Gayer, Esq., Q.C., LL.D.</name></author>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <dc:issued>1877</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Arthur Edward Gayer, an Irish ecclesiastical lawyer who served as one of the Ecclesiastical Commissioners for Ireland, tests the Roman claims of papal supremacy and infallibility by the evidence of church history, Scripture and reason. Taking up a challenge associated with Archbishop Manning, he argues in twenty-one chapters from the independence of the early churches of Italy and Africa, the canons of the general councils, popes who erred, and the Scripture texts cited for the papal claims, and adds an epitome of the argument, appendices and an index. This newly typeset edition keeps the original chapter synopses at the head of each chapter and supplies a contents list.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/gayer.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/gayer.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/gayer.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gayer-Papal-Infallibility-and-Supremacy.epub" type="application/epub+zip" title="EPUB (1.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gayer-Papal-Infallibility-and-Supremacy.pdf" type="application/pdf" title="PDF (1.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/schulte.html</id>
+    <title>Roman Catholicism, Old and New, from the Standpoint of the Infallibility Doctrine</title>
+    <author><name>John Schulte, D.D., Ph.D.</name></author>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <dc:issued>1877</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>John Schulte, a former Roman Catholic priest and student of the Propaganda College in Rome who later became a clergyman of the Church of England in Ontario, examines Roman Catholicism from the standpoint of the doctrine of infallibility. He treats Church infallibility as the root of the papal infallibility defined at the Vatican Council of 1870. In twenty-five lectures across three parts he considers the theory of infallibility in regard to the Church of Christ, its practical working in the Church of Rome, and the papacy and infallibility, arguing from Scripture, the Fathers and church history. This newly typeset edition keeps the author’s preface and detailed summary contents.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/schulte.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/schulte.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/schulte.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Schulte-Roman-Catholicism-Old-and-New.epub" type="application/epub+zip" title="EPUB (1.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Schulte-Roman-Catholicism-Old-and-New.pdf" type="application/pdf" title="PDF (2.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/dorchester.html</id>
+    <title>Christianity in the United States from the First Settlement Down to the Present Time</title>
+    <author><name>Daniel Dorchester, D.D.</name></author>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <dc:issued>1888</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Daniel Dorchester’s Christianity in the United States (1888) is a full religious history of America from the first Spanish, French and English settlements to 1887. It traces Protestantism, Roman Catholicism and the “divergent” movements era by era, with a close eye on revivals, missions, education, morals and church statistics. This edition reproduces the author’s notes, more than 100 statistical tables and his maps, and includes the full original Index (linked in the EPUB).</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/dorchester.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/dorchester.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/dorchester.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dorchester-Christianity-in-the-United-States.epub" type="application/epub+zip" title="EPUB (38.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dorchester-Christianity-in-the-United-States.pdf" type="application/pdf" title="PDF (39.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/vandyke.html</id>
+    <title>Popery: The Foe of the Church and of the Republic</title>
+    <author><name>Joseph S. Van Dyke</name></author>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <dc:issued>1871</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Joseph S. Van Dyke’s 1871 polemic against the Roman Catholic Church as the enemy both of the true church and of American republican liberty, written right after the Vatican Council of 1870 declared papal infallibility. Across three parts, it examines papal supremacy, infallibility, the confessional, the Inquisition, and Catholic political influence in the United States. This newly typeset edition preserves the original summary contents, all sixteen engraved plates, and the author’s footnotes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/vandyke.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/vandyke.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/vandyke.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.epub" type="application/epub+zip" title="EPUB (7.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.pdf" type="application/pdf" title="PDF (7.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/lowery.html</id>
+    <title>The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</title>
+    <author><name>Woodbury Lowery</name></author>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <dc:issued>1901</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Lowery’s first volume traces Spain’s attempts to explore and settle what is now the United States from 1513 to 1561. It follows Ponce de León, Ayllón, Narváez and Cabeça de Vaca, De Soto, Fray Marcos and Coronado, the California voyages and Tristán de Luna, and closes with documentary appendices.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/lowery.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lowery.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/lowery.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-I.epub" type="application/epub+zip" title="EPUB (2.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-I.pdf" type="application/pdf" title="PDF (7.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/lowery2.html</id>
+    <title>The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</title>
+    <author><name>Woodbury Lowery</name></author>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <dc:issued>1905</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Lowery’s second volume covers the struggle for Florida from 1562 to 1574: the Huguenot colonies of Ribaut and Laudonnière, the founding of St. Augustine and the destruction of Fort Caroline by Menéndez de Avilés. It then follows the Spanish colony through Pardo’s expeditions, the Jesuit missions in Guale and Virginia, and Gourgues’s revenge, with documentary appendices.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/lowery2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lowery2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/lowery2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-II.epub" type="application/epub+zip" title="EPUB (4.6 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-II.pdf" type="application/pdf" title="PDF (9.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/baird.html</id>
+    <title>Religion in America</title>
+    <author><name>Robert Baird</name></author>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <dc:issued>1844</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Robert Baird, an evangelical Presbyterian, wrote this to explain the American churches to European readers. It traces the colonial religious settlements, the separation of church and state after the Revolution, and how the “voluntary principle” paid for churches, missions, schools, Bible societies and charities. It then surveys each denomination and the revivals, and ends with American foreign missions.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/baird.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/baird.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/baird.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Baird-Religion-in-America-1844.epub" type="application/epub+zip" title="EPUB (6.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Baird-Religion-in-America-1844.pdf" type="application/pdf" title="PDF (9.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/thornton.html</id>
+    <title>The Pulpit of the American Revolution</title>
+    <author><name>John Wingate Thornton</name></author>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <dc:issued>1860</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Thornton’s 1860 anthology gathers nine landmark sermons of the Revolutionary era, from Jonathan Mayhew’s 1750 Discourse Concerning Unlimited Submission to Ezra Stiles’s 1783 election sermon. A historical introduction, a prefatory note to each discourse and extensive notes show how the colonial pulpit shaped the political ideas behind American independence.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/thornton.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/thornton.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/thornton.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.epub" type="application/epub+zip" title="EPUB (4.9 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.pdf" type="application/pdf" title="PDF (8.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/james1.html</id>
+    <title>The Chronicle of James I, King of Aragon, Vol. I</title>
+    <author><name>James I, King of Aragon</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1883</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>The autobiography of James I of Aragon (1208–1276) is the earliest royal memoir of medieval Christian Europe. In it the king tells, in his own voice, how he conquered Majorca, Valencia and Murcia from the Moors. This first volume has Forster’s English translation of chapters I–CCLXXXVII, with Gayangos’s introduction and notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/james1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/james1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/james1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chronicle-of-James-I-King-of-Aragon-Vol-1.epub" type="application/epub+zip" title="EPUB (1.8 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chronicle-of-James-I-King-of-Aragon-Vol-1.pdf" type="application/pdf" title="PDF (2.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/james2.html</id>
+    <title>The Chronicle of James I, King of Aragon, Vol. II</title>
+    <author><name>James I, King of Aragon</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1883</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>The second volume finishes the king’s own account of his reign, from the later Valencian campaigns and the conquest of Murcia to his death in 1276. It has Gayangos’s appendices of Arabic sources, a glossary of Catalan and Arabic terms, and a full index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/james2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/james2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/james2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chronicle-of-James-I-King-of-Aragon-Vol-2.epub" type="application/epub+zip" title="EPUB (1.7 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chronicle-of-James-I-King-of-Aragon-Vol-2.pdf" type="application/pdf" title="PDF (2.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/janus.html</id>
+    <title>The Pope and the Council</title>
+    <author><name>Janus</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1869</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Written under the name Janus on the eve of the First Vatican Council, this is the liberal Catholic case against making papal infallibility a dogma. It traces how the ancient primacy grew into the medieval papacy, through the Pseudo-Isidorian decretals, papal encroachments and the Inquisition. The annotated edition includes the translator’s notice, preface, introduction and all three chapters.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/janus.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/janus.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/janus.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.epub" type="application/epub+zip" title="EPUB (723 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.pdf" type="application/pdf" title="PDF (3.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/lea2.html</id>
+    <title>A History of the Inquisition of Spain, Vol. II</title>
+    <author><name>Henry Charles Lea</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1906</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-inquisition" label="The Inquisition"/>
+    <summary>The second volume of Lea’s standard history of the Spanish Inquisition, covering its relations with the state, its jurisdiction and its practice. It draws throughout on the tribunal’s own archives. This edition is newly typeset with Lea’s full notes and appendix documents.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/lea2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lea2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/lea2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-2.epub" type="application/epub+zip" title="EPUB (1.7 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-2.pdf" type="application/pdf" title="PDF (5.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/martinicono.html</id>
+    <title>A History of the Iconoclastic Controversy</title>
+    <author><name>Edward James Martin</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1930</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Martin’s scholarly history of the Byzantine controversy over images, from its outbreak under Leo III through the two iconoclastic periods, the theology of both sides, the restoration of icons in 843, and the Frankish reactions under Charlemagne and Claudius of Turin. The annotated edition adds editor’s notes, a glossary and the index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/martinicono.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/martinicono.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/martinicono.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.epub" type="application/epub+zip" title="EPUB (3.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.pdf" type="application/pdf" title="PDF (7.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/peck.html</id>
+    <title>Notes on Ecclesiology</title>
+    <author><name>T. E. Peck</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1892</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Lecture notes on the doctrine of the church by T. E. Peck, professor at Union Theological Seminary in Virginia, first printed for his students in 1880 and published in 1892. In 19 chapters he treats the visible and invisible church, the marks of a true church and Rome’s pretended notes, apostolic succession, church power, church and state, church officers and courts, and the deacon’s office.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/peck.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/peck.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/peck.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Peck-Notes-on-Ecclesiology.epub" type="application/epub+zip" title="EPUB (1.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Peck-Notes-on-Ecclesiology.pdf" type="application/pdf" title="PDF (990 KB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/thompson.html</id>
+    <title>The Papacy and the Civil Power</title>
+    <author><name>Richard Wigginton Thompson</name></author>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <dc:issued>1876</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Thompson, later U.S. Secretary of the Navy, argues that the papacy claims political as well as spiritual power, and that papal infallibility and the Syllabus of Pius IX threaten civil government, including in the United States. In 23 chapters he covers the temporal power, the False Decretals, persecution, and Church and State, and adds appendices with the bishop’s oath, the Encyclical and the Syllabus.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/thompson.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/thompson.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/thompson.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.epub" type="application/epub+zip" title="EPUB (857 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.pdf" type="application/pdf" title="PDF (5.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bourne.html</id>
+    <title>Narratives of the Career of Hernando de Soto in the Conquest of Florida</title>
+    <author><name>Edward Gaylord Bourne, editor</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1904</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Edward Gaylord Bourne’s 1904 collection of the eyewitness accounts of Hernando de Soto’s expedition through the American Southeast (1539–1543). It brings together the Gentleman of Elvas’s True Relation and Biedma’s report (translated by Buckingham Smith), Ranjel’s diary as preserved by Oviedo, De Soto’s letter from Tampa Bay, and Smith’s life of De Soto. This edition is newly typeset as one volume, with Bourne’s introduction and notes and the original portrait and map.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bourne.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bourne.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bourne.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bourne-Narratives-of-the-Career-of-Hernando-de-Soto.epub" type="application/epub+zip" title="EPUB (4.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bourne-Narratives-of-the-Career-of-Hernando-de-Soto.pdf" type="application/pdf" title="PDF (5.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/chapman.html</id>
+    <title>A History of Spain</title>
+    <author><name>Charles E. Chapman</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1918</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Charles E. Chapman’s one-volume history of Spain from the standpoint of America, founded on Rafael Altamira’s Historia de España y de la civilización española and introduced by Altamira. Forty chapters run from the influence of geography and the early peoples through Roman, Visigothic and Moslem Spain, the Catholic Kings, the Golden Age and the Bourbons to the years 1898–1917. This edition keeps the author’s side-notes, the two maps, the bibliographical notes and the index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/chapman.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/chapman.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/chapman.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chapman-A-History-of-Spain.epub" type="application/epub+zip" title="EPUB (2.9 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chapman-A-History-of-Spain.pdf" type="application/pdf" title="PDF (6.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/chiniquypriest.html</id>
+    <title>The Priest, the Woman and the Confessional</title>
+    <author><name>Charles Chiniquy</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1887</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Charles Chiniquy’s book on auricular confession, a companion to his Fifty Years in the Church of Rome. In twelve chapters the former priest argues that confession is a pit of perdition for the priest and ruin for the woman, that it destroys the ties of marriage and society, and that it is a sacrilegious imposture, and he closes with a chapter for legislators, husbands and fathers. This edition keeps the biographical sketch and the original documents on his standing.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/chiniquypriest.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/chiniquypriest.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/chiniquypriest.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chiniquy-The-Priest-the-Woman-and-the-Confessional.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chiniquy-The-Priest-the-Woman-and-the-Confessional.pdf" type="application/pdf" title="PDF (1.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bernal1.html</id>
+    <title>The True History of the Conquest of New Spain, Vol. I</title>
+    <author><name>Bernal Díaz del Castillo</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1908</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>An eyewitness account of the conquest of Mexico by one of Cortés’s own soldiers, written in old age to set the record straight. This first volume runs from the expeditions of Córdova and Grijalva in 1517–18 through Cortés’s landing and the march inland, and it keeps Maudslay’s introduction, itinerary, notes, plates, glossary, bibliography and index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bernal1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bernal1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bernal1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-1.epub" type="application/epub+zip" title="EPUB (13.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-1.pdf" type="application/pdf" title="PDF (14.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bernal2.html</id>
+    <title>The True History of the Conquest of New Spain, Vol. II</title>
+    <author><name>Bernal Díaz del Castillo</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1910</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Volume II of Bernal Díaz’s eyewitness chronicle follows Cortés from Cholula into Tenochtitlan, through the seizure of Montezuma, Narváez’s defeat at Cempoala and the Noche Triste, to the halt at Tepeaca. Maudslay adds notes on the Valley and City of Mexico, appendices on the causeways, an itinerary and a table of the Aztec kings, and this edition also includes the 1910 volume of maps and plans.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bernal2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bernal2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bernal2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-2.epub" type="application/epub+zip" title="EPUB (27.7 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-2.pdf" type="application/pdf" title="PDF (27.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/gavazzi.html</id>
+    <title>The Lectures Complete of Father Gavazzi, as Delivered in New York</title>
+    <author><name>Alessandro Gavazzi</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1854</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-inquisition" label="The Inquisition"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="the-jesuits" label="The Jesuits"/>
+    <summary>The two courses of lectures that the former Barnabite friar and Italian patriot Alessandro Gavazzi gave in New York in 1853, attacking the papacy, the confessional, the Inquisition and the Jesuits. His fiery preaching tour of America and Canada set off riots in Quebec and Montreal. This edition includes Nicolini’s life of Gavazzi.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/gavazzi.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/gavazzi.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/gavazzi.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gavazzi-Lectures-Complete.epub" type="application/epub+zip" title="EPUB (1.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Gavazzi-Lectures-Complete.pdf" type="application/pdf" title="PDF (2.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/hoensbroech1.html</id>
+    <title>Fourteen Years a Jesuit, Vol. I</title>
+    <author><name>Count Paul von Hoensbroech</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1911</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-jesuits" label="The Jesuits"/>
+    <summary>Count Paul von Hoensbroech, a German nobleman who left the Jesuit Order and the Catholic Church in 1892, recalls his strict Ultramontane upbringing at Haag Castle and his eight years at the Jesuit college at Feldkirch. The volume follows him through Stonyhurst, Bonn, Lourdes and the Kulturkampf into the novitiate, and examines the Order’s piety, ascetic discipline, spying system and inner constitution.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/hoensbroech1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/hoensbroech1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/hoensbroech1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hoensbroech-Fourteen-Years-a-Jesuit-Vol-1.epub" type="application/epub+zip" title="EPUB (1.3 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hoensbroech-Fourteen-Years-a-Jesuit-Vol-1.pdf" type="application/pdf" title="PDF (2.3 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/hoensbroech2.html</id>
+    <title>Fourteen Years a Jesuit, Vol. II</title>
+    <author><name>Count Paul von Hoensbroech</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1911</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-jesuits" label="The Jesuits"/>
+    <summary>In this second volume of his memoir, Count Paul von Hoensbroech turns from his own years in the Society of Jesus to the Order itself: its Constitutions, vows, wealth, morals, politics and court confessors, documented largely from Jesuit sources. It ends with a full index to both volumes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/hoensbroech2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/hoensbroech2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/hoensbroech2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hoensbroech-Fourteen-Years-a-Jesuit-Vol-2.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hoensbroech-Fourteen-Years-a-Jesuit-Vol-2.pdf" type="application/pdf" title="PDF (4.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/headley.html</id>
+    <title>Letters from Italy</title>
+    <author><name>J. T. Headley</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1853</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <summary>Letters Headley wrote while travelling in Italy in 1842 and 1843, from Genoa, Naples, Rome, Florence and the north. They describe scenery, ruins and works of art, the Carnival and Holy Week in Rome, the Pope, and Italian society and politics. This edition follows the 1853 New York text and includes the author’s Introduction to the New Edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/headley.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/headley.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/headley.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Headley-Letters-from-Italy.epub" type="application/epub+zip" title="EPUB (798 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Headley-Letters-from-Italy.pdf" type="application/pdf" title="PDF (1.8 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/irving.html</id>
+    <title>A Chronicle of the Conquest of Granada</title>
+    <author><name>Washington Irving</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1850</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Washington Irving’s romantic chronicle of the war that ended the Moorish kingdom of Granada, presented as drawn from the manuscripts of Fray Antonio Agapida, an imaginary monk. In a hundred chapters it runs from the tribute Granada owed the Castilian crown to the capitulation and surrender of the city. This edition keeps the Introduction, the Note to the Revised Edition and the Appendix.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/irving.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/irving.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/irving.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Irving-Conquest-of-Granada.epub" type="application/epub+zip" title="EPUB (1.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Irving-Conquest-of-Granada.pdf" type="application/pdf" title="PDF (2.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/lea1.html</id>
+    <title>A History of the Inquisition of Spain, Vol. I</title>
+    <author><name>Henry Charles Lea</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1906</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-inquisition" label="The Inquisition"/>
+    <summary>The first volume of Henry Charles Lea’s A History of the Inquisition of Spain (1906) traces the institution from its origins. Book I covers the Castilian monarchy, the Jews and the Moors, the Jews and the Conversos, the establishment of the Inquisition and the kingdoms of Aragon. Book II covers its relations with the crown, its supereminence, privileges and exemptions, conflicting jurisdictions and popular hostility, and an appendix of documents follows. Lea worked from the original sources in the Spanish archives.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/lea1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lea1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/lea1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.epub" type="application/epub+zip" title="EPUB (2.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.pdf" type="application/pdf" title="PDF (5.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/lea3.html</id>
+    <title>A History of the Inquisition of Spain, Vol. III</title>
+    <author><name>Henry Charles Lea</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1907</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-inquisition" label="The Inquisition"/>
+    <summary>The third volume of Henry Charles Lea’s A History of the Inquisition of Spain (1907) follows the Holy Office from the torture chamber and the trial through its sentences: penances, the sanbenito, the galleys, the stake and the auto de fe. It then turns to the Inquisition’s great fields of action: the Jews and Portuguese New Christians, the Moriscos, Spanish Protestantism and the censorship of books. Drawn from the archives of Simancas, Madrid and Valencia, it closes with tables of offences and penalties and a dozen original documents.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/lea3.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lea3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/lea3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-3.epub" type="application/epub+zip" title="EPUB (1.9 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-3.pdf" type="application/pdf" title="PDF (5.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/lea4.html</id>
+    <title>A History of the Inquisition of Spain, Vol. IV</title>
+    <author><name>Henry Charles Lea</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1907</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-inquisition" label="The Inquisition"/>
+    <summary>The fourth and final volume of Lea’s classic history follows the Spanish Inquisition through its later spheres of action: mysticism and the Alumbrados, solicitation in the confessional, sorcery and witchcraft, Jansenism, Free-Masonry, and its political use. It closes with the Inquisition’s decline and final abolition in 1834 and Lea’s retrospect on its effect on Spain, followed by an appendix of documents and the index to all four volumes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/lea4.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/lea4.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/lea4.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-4.epub" type="application/epub+zip" title="EPUB (2.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lea-A-History-of-the-Inquisition-of-Spain-Vol-4.pdf" type="application/pdf" title="PDF (5.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/muir.html</id>
+    <title>The Life of Mahomet from Original Sources</title>
+    <author><name>Sir William Muir</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1894</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="islam-and-the-quran" label="Islam and the Qurán"/>
+    <summary>Sir William Muir’s life of Muhammad, drawn from the early sources. It opens with an essay on the Coran and Tradition as sources, then surveys Arabia and Mecca before Mahomet and follows his life from his birth in A.D. 570 to his death in 632, ending with a chapter on his person and character. This one-volume edition keeps the author’s marginal notes as side-notes, the map of Arabia, the plans of Mecca and Medina, the supplements on the Coran and the index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/muir.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/muir.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/muir.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.epub" type="application/epub+zip" title="EPUB (11.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.pdf" type="application/pdf" title="PDF (17.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/murrayhome.html</id>
+    <title>Romanism at Home: Letters to the Hon. Roger B. Taney</title>
+    <author><name>Nicholas Murray</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1852</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Twenty-six letters on Roman Catholicism by the Presbyterian minister Nicholas Murray, writing as “Kirwan,” addressed to Roger B. Taney, Chief Justice of the United States. A sequel to his Letters to the Right Rev. John Hughes, they follow a visit to Europe made to see Romanism “at home.” This edition keeps the dedication and the preface.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/murrayhome.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/murrayhome.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/murrayhome.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Murray-Romanism-at-Home.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Murray-Romanism-at-Home.pdf" type="application/pdf" title="PDF (1.1 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/seymourevenings.html</id>
+    <title>Evenings with the Romanists</title>
+    <author><name>M. Hobart Seymour</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1856</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>An Anglican clergyman’s record of his conversations with Roman Catholics in England. It takes up Scripture, the Church’s unity, holiness and apostolicity, confession, the saints and the Virgin, the Mass and transubstantiation, purgatory, and papal supremacy and infallibility, and it opens with a statistical chapter on the moral results of the Roman system and a notice by Stephen H. Tyng. A companion to his Mornings among the Jesuits at Rome.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/seymourevenings.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/seymourevenings.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/seymourevenings.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Seymour-Evenings-with-the-Romanists.epub" type="application/epub+zip" title="EPUB (1.8 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Seymour-Evenings-with-the-Romanists.pdf" type="application/pdf" title="PDF (1.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/watsonphilip2.html</id>
+    <title>The History of the Reign of Philip the Second, King of Spain</title>
+    <author><name>Robert Watson</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1818</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <category term="the-inquisition" label="The Inquisition"/>
+    <summary>The Scottish historian Robert Watson’s classic narrative of Philip II’s reign, written as a sequel to Robertson’s Charles V. It covers the Revolt of the Netherlands, William of Orange, Lepanto, the Inquisition and the Armada, from a Protestant point of view, and ends with an abstract of William of Orange’s Apology.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/watsonphilip2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/watsonphilip2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/watsonphilip2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Second.epub" type="application/epub+zip" title="EPUB (2.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Second.pdf" type="application/pdf" title="PDF (3.8 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/watsonphilip3.html</id>
+    <title>The History of the Reign of Philip the Third, King of Spain</title>
+    <author><name>Robert Watson, completed by William Thomson</name></author>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <dc:issued>1792</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Robert Watson’s History of the Reign of Philip the Third, King of Spain, finished after his death by William Thomson, follows Spain from 1598 to 1621. It covers the long war and the Twelve Years’ Truce with the Dutch, the expulsion of the Moriscos, and the duke of Lerma’s rule. This edition keeps the original margin dates and notes, the Appendix of documents on the 1604 Anglo-Spanish peace conference, and the Index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/watsonphilip3.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/watsonphilip3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/watsonphilip3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Third.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Third.pdf" type="application/pdf" title="PDF (2.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/chiniquy.html</id>
+    <title>Fifty Years in the Church of Rome</title>
+    <author><name>Charles Chiniquy</name></author>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <dc:issued>1886</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Charles Chiniquy’s autobiography of his life as a French-Canadian priest who left the Roman Catholic Church and became a Presbyterian minister. He recounts his priesthood in Quebec, his temperance work, the St. Anne colony in Illinois, his conflict with Bishop O’Regan, and his later charges about Rome and the Civil War, including Lincoln’s assassination. Newly typeset from the 1886 Revell edition with printer’s errors corrected and the original illustrations restored.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/chiniquy.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/chiniquy.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/chiniquy.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chiniquy-Fifty-Years-in-the-Church-of-Rome.epub" type="application/epub+zip" title="EPUB (14.9 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Chiniquy-Fifty-Years-in-the-Church-of-Rome.pdf" type="application/pdf" title="PDF (18.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/alexander.html</id>
+    <title>The Evidences of the Christian Religion</title>
+    <author><name>Archibald Alexander</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1832</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <summary>Sixth Edition, Enlarged. Newly typeset from the 1832 Leavitt edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/alexander.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/alexander.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/alexander.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Alexander-Evidences-of-the-Christian-Religion.epub" type="application/epub+zip" title="EPUB (248 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Alexander-Evidences-of-the-Christian-Religion.pdf" type="application/pdf" title="PDF (963 KB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/anderson.html</id>
+    <title>Missions to the Oriental Churches, Vol. I</title>
+    <author><name>Rufus Anderson</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1872</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="protestant-missions-to-the-eastern-churches" label="Protestant Missions to the Eastern and Oriental Churches"/>
+    <summary>History of the Missions of the American Board to the Oriental Churches. Volume I complete: Preface, Introduction, and Chapters I–XXIII, 1819–1856.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/anderson.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/anderson.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/anderson.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Anderson-Missions-to-the-Oriental-Churches-Vol-1.epub" type="application/epub+zip" title="EPUB (2.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Anderson-Missions-to-the-Oriental-Churches-Vol-1.pdf" type="application/pdf" title="PDF (2.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/anderson2.html</id>
+    <title>Missions to the Oriental Churches, Vol. II</title>
+    <author><name>Rufus Anderson</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1872</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="protestant-missions-to-the-eastern-churches" label="Protestant Missions to the Eastern and Oriental Churches"/>
+    <summary>Volume II complete: Chapters XXIV–XLVI, the Tabular View of the Missionaries, the Catalogue of Publications, and the 1872 index to both volumes. The author’s marginal notes are kept, and the edition is annotated with editorial notes and translations.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/anderson2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/anderson2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/anderson2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Anderson-Missions-to-the-Oriental-Churches-Vol-2.epub" type="application/epub+zip" title="EPUB (2.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Anderson-Missions-to-the-Oriental-Churches-Vol-2.pdf" type="application/pdf" title="PDF (3.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bancroft1.html</id>
+    <title>History of Central America, Vol. I</title>
+    <author><name>Hubert Howe Bancroft</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1882</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Annotated edition of the complete first volume, covering 1501–1530: Preface and Chapters I–XXVII, including Columbus on the coasts of Honduras, Nicaragua, and Costa Rica. From The Works of Hubert Howe Bancroft (San Francisco, 1882), with translations and editorial notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bancroft1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bancroft1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bancroft1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-1.epub" type="application/epub+zip" title="EPUB (12.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-1.pdf" type="application/pdf" title="PDF (15.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bancroft2.html</id>
+    <title>History of Central America, Vol. II</title>
+    <author><name>Hubert Howe Bancroft</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1883</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Annotated edition of the complete second volume, covering the colonial era from 1530 to 1800. From The Works of Hubert Howe Bancroft (San Francisco, 1883), with translations and editorial notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bancroft2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bancroft2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bancroft2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-2.epub" type="application/epub+zip" title="EPUB (14.3 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-2.pdf" type="application/pdf" title="PDF (19.3 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bancroft3.html</id>
+    <title>History of Central America, Vol. III</title>
+    <author><name>Hubert Howe Bancroft</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1887</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Annotated edition of the complete third volume, covering 1801 to 1887, from the last years of Spanish rule through independence and the republics. From The Works of Hubert Howe Bancroft (San Francisco, 1887), with translations and editorial notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bancroft3.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bancroft3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bancroft3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-3.epub" type="application/epub+zip" title="EPUB (17.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bancroft-History-of-Central-America-Vol-3.pdf" type="application/pdf" title="PDF (25.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/blanco.html</id>
+    <title>Practical and Internal Evidence against Catholicism</title>
+    <author><name>Joseph Blanco White</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1826</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Letters by the former Spanish priest Joseph Blanco White setting out his case against the Roman Catholic system, with his notes and appendices. Annotated edition of the 1826 second edition (John Murray), with translations of foreign passages.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/blanco.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/blanco.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/blanco.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Blanco-White-Practical-and-Internal-Evidence-against-Catholicism.epub" type="application/epub+zip" title="EPUB (1.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Blanco-White-Practical-and-Internal-Evidence-against-Catholicism.pdf" type="application/pdf" title="PDF (1.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/burke1.html</id>
+    <title>A History of Spain, Vol. I</title>
+    <author><name>Ulick Ralph Burke</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1900</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Volume I of Burke’s history of Spain, newly typeset from the 1900 edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/burke1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/burke1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/burke1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burke-A-History-of-Spain-Vol-1.epub" type="application/epub+zip" title="EPUB (1.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burke-A-History-of-Spain-Vol-1.pdf" type="application/pdf" title="PDF (3.8 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/burke2.html</id>
+    <title>A History of Spain, Vol. II</title>
+    <author><name>Ulick Ralph Burke</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1900</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Volume II of Burke’s history, Chapters XXXV–LVI, carrying the story to the death of Ferdinand the Catholic in 1516. Newly typeset from the 1900 second edition, edited by Martin A. S. Hume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/burke2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/burke2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/burke2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burke-A-History-of-Spain-Vol-2.epub" type="application/epub+zip" title="EPUB (1.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burke-A-History-of-Spain-Vol-2.pdf" type="application/pdf" title="PDF (3.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/dwightturkey.html</id>
+    <title>Christianity in Turkey</title>
+    <author><name>H. G. O. Dwight</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1854</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="protestant-missions-to-the-eastern-churches" label="Protestant Missions to the Eastern and Oriental Churches"/>
+    <summary>A Narrative of the Protestant Reformation in the Armenian Church, written at Constantinople by H. G. O. Dwight. Annotated edition of the 1854 London edition (James Nisbet).</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/dwightturkey.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/dwightturkey.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/dwightturkey.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dwight-Christianity-in-Turkey.epub" type="application/epub+zip" title="EPUB (2.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dwight-Christianity-in-Turkey.pdf" type="application/pdf" title="PDF (2.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/dwightrevived.html</id>
+    <title>Christianity Revived in the East</title>
+    <author><name>H. G. O. Dwight</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1850</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="protestant-missions-to-the-eastern-churches" label="Protestant Missions to the Eastern and Oriental Churches"/>
+    <summary>A Narrative of the Work of God among the Armenians of Turkey, by the American missionary H. G. O. Dwight. Newly typeset from the 1850 Baker and Scribner edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/dwightrevived.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/dwightrevived.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/dwightrevived.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dwight-Christianity-Revived-in-the-East.epub" type="application/epub+zip" title="EPUB (1.9 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Dwight-Christianity-Revived-in-the-East.pdf" type="application/pdf" title="PDF (6.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/edgar.html</id>
+    <title>The Variations of Popery</title>
+    <author><name>Samuel Edgar</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1831</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Samuel Edgar’s survey of how Roman Catholic doctrine and practice have changed over the centuries, with quotations from Catholic authorities. Annotated edition with translations of the Latin and other foreign passages.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/edgar.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/edgar.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/edgar.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.epub" type="application/epub+zip" title="EPUB (1.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.pdf" type="application/pdf" title="PDF (4.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/elliott.html</id>
+    <title>Delineation of Roman Catholicism</title>
+    <author><name>Charles Elliott</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1842</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Drawn from the authentic and acknowledged standards of the Church of Rome. Both volumes of the 1842 New York edition are given here as one complete book, with the original footnotes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/elliott.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/elliott.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/elliott.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Elliott-Delineation-of-Roman-Catholicism.epub" type="application/epub+zip" title="EPUB (3.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Elliott-Delineation-of-Roman-Catholicism.pdf" type="application/pdf" title="PDF (9.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/faber.html</id>
+    <title>The Difficulties of Romanism in Respect to Evidence</title>
+    <author><name>George Stanley Faber</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1853</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Faber’s examination of the evidence behind the claims of the Church of Rome. Annotated edition of the third edition, revised and remoulded (Thomas Bosworth, London, 1853), complete in one volume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/faber.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/faber.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/faber.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Faber-The-Difficulties-of-Romanism.epub" type="application/epub+zip" title="EPUB (1.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Faber-The-Difficulties-of-Romanism.pdf" type="application/pdf" title="PDF (3.4 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/giustiniani.html</id>
+    <title>Papal Rome As It Is, by a Roman</title>
+    <author><name>L. Giustiniani</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1843</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>A former Roman priest’s account of the Church of Rome and religious life in Rome as he knew them, with an introduction by the Rev. W. C. Brownlee. Annotated edition of the 1843 Baltimore printing.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/giustiniani.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/giustiniani.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/giustiniani.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Giustiniani-Papal-Rome-As-It-Is.epub" type="application/epub+zip" title="EPUB (883 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Giustiniani-Papal-Rome-As-It-Is.pdf" type="application/pdf" title="PDF (2.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/guericke.html</id>
+    <title>A Manual of Church History</title>
+    <author><name>Henry E. F. Guericke</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1870</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Volumes I and II complete: ancient church history and mediaeval (Romano-Germanic) church history, translated from the German by William G. T. Shedd. Annotated edition of the 1870 Andover printing.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/guericke.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/guericke.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/guericke.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Guericke-Manual-of-Church-History.epub" type="application/epub+zip" title="EPUB (1.7 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Guericke-Manual-of-Church-History.pdf" type="application/pdf" title="PDF (5.3 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/hopkins.html</id>
+    <title>The Church of Rome in Her Primitive Purity</title>
+    <author><name>John Henry Hopkins</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1837</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>The Church of Rome in her primitive purity compared with the Church of Rome at the present day: a candid examination of her claims to universal dominion, by the Episcopal Bishop of Vermont. Annotated edition of the 1837 Burlington printing.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/hopkins.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/hopkins.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/hopkins.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hopkins-The-Church-of-Rome-in-Her-Primitive-Purity.epub" type="application/epub+zip" title="EPUB (1.6 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hopkins-The-Church-of-Rome-in-Her-Primitive-Purity.pdf" type="application/pdf" title="PDF (2.1 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/hume.html</id>
+    <title>The Spanish People</title>
+    <author><name>Martin A. S. Hume</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1901</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Their Origin, Growth and Influence. Newly typeset from the 1901 Heinemann edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/hume.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/hume.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/hume.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hume-The-Spanish-People.epub" type="application/epub+zip" title="EPUB (1.6 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hume-The-Spanish-People.pdf" type="application/pdf" title="PDF (3.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bacon.html</id>
+    <title>An Inside View of the Vatican Council</title>
+    <author><name>Peter Richard Kenrick</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1871</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>The speech of Archbishop Kenrick of St. Louis on papal infallibility, prepared for the Vatican Council of 1870, with notes and additional documents. Edited by Leonard Woolsey Bacon (American Tract Society, 1871), with the editor’s chapter synopses kept.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/bacon.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/bacon.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/bacon.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bacon-An-Inside-View-of-the-Vatican-Council.epub" type="application/epub+zip" title="EPUB (386 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bacon-An-Inside-View-of-the-Vatican-Council.pdf" type="application/pdf" title="PDF (729 KB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/king.html</id>
+    <title>The Oriental Church and the Latin</title>
+    <author><name>Jonas King</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1865</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="protestant-missions-to-the-eastern-churches" label="Protestant Missions to the Eastern and Oriental Churches"/>
+    <summary>Jonas King’s farewell letter to his friends in Palestine and Syria, his answer to the Bishop of Karystia’s pamphlet “The Two Clergymen,” documents on his prosecution at Athens, and the Patriarch of Jerusalem’s pardon. A complete short book, newly typeset.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/king.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/king.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/king.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/King-The-Oriental-Church-and-the-Latin.epub" type="application/epub+zip" title="EPUB (1.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/King-The-Oriental-Church-and-the-Latin.pdf" type="application/pdf" title="PDF (240 KB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/littledale.html</id>
+    <title>Plain Reasons against Joining the Church of Rome</title>
+    <author><name>Richard Frederick Littledale</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1890</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>The last edition published in the author’s lifetime, carefully revised and much enlarged (SPCK, 1890).</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/littledale.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/littledale.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/littledale.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Littledale-Plain-Reasons-against-Joining-the-Church-of-Rome.epub" type="application/epub+zip" title="EPUB (1.3 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Littledale-Plain-Reasons-against-Joining-the-Church-of-Rome.pdf" type="application/pdf" title="PDF (1.8 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/majlisi.html</id>
+    <title>The Life and Religion of Mohammed</title>
+    <author><name>Muhammad Baqir Majlisi</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1850</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="islam-and-the-quran" label="Islam and the Qurán"/>
+    <summary>The life of Muhammad as told in Shi’ah tradition, in James L. Merrick’s English translation from the Persian (Boston, 1850). Annotated edition with all four parts merged into one complete book.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/majlisi.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/majlisi.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/majlisi.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Majlisi-Life-and-Religion-of-Mohammed.epub" type="application/epub+zip" title="EPUB (3.9 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Majlisi-Life-and-Religion-of-Mohammed.pdf" type="application/pdf" title="PDF (8.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/mcrie.html</id>
+    <title>The Reformation in Italy in the Sixteenth Century</title>
+    <author><name>Thomas M’Crie</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1827</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>History of the Progress and Suppression of the Reformation in Italy, including a sketch of the Reformation in the Grisons.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/mcrie.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/mcrie.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/mcrie.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/McCrie-Reformation-in-Italy.epub" type="application/epub+zip" title="EPUB (1.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/McCrie-Reformation-in-Italy.pdf" type="application/pdf" title="PDF (4.3 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/monk.html</id>
+    <title>Awful Disclosures and Six Months in a Convent</title>
+    <author><name>Maria Monk, with Rebecca Theresa Reed</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1836</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Maria Monk’s controversial 1836 narrative of her time in a Montreal convent, published together with Rebecca Theresa Reed’s Six Months in a Convent. Annotated edition of the complete London (W. Nicholson &amp;amp; Sons) volume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/monk.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/monk.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/monk.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Monk-Awful-Disclosures-and-Six-Months-in-a-Convent.epub" type="application/epub+zip" title="EPUB (813 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Monk-Awful-Disclosures-and-Six-Months-in-a-Convent.pdf" type="application/pdf" title="PDF (1.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/murray.html</id>
+    <title>Letters to the Right Rev. John Hughes</title>
+    <author><name>Nicholas Murray (“Kirwan”)</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1855</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Letters to the Roman Catholic Bishop of New York, newly typeset from the 1855 Harper &amp;amp; Brothers edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/murray.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/murray.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/murray.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Murray-Letters-to-Bishop-Hughes.epub" type="application/epub+zip" title="EPUB (1.3 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Murray-Letters-to-Bishop-Hughes.pdf" type="application/pdf" title="PDF (1.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/platina1.html</id>
+    <title>The Lives of the Popes, Vol. I</title>
+    <author><name>Bartolomeo Platina</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1888</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Platina’s history of the popes in the 1685 English translation edited by the Rev. W. Benham. Volume I runs from St Peter to Alexander II, in an annotated edition with introduction, chronological table and glossary.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/platina1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/platina1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/platina1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Platina-Lives-of-the-Popes-Vol-1.epub" type="application/epub+zip" title="EPUB (1.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Platina-Lives-of-the-Popes-Vol-1.pdf" type="application/pdf" title="PDF (2.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/platina2.html</id>
+    <title>The Lives of the Popes, Vol. II</title>
+    <author><name>Bartolomeo Platina</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1888</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Volume II of Platina’s history of the popes, from Gregory VII to Paul II (1073–1471), in the 1685 English translation edited by the Rev. W. Benham. Annotated edition with chronological table, glossary and index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/platina2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/platina2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/platina2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Platina-Lives-of-the-Popes-Vol-2.epub" type="application/epub+zip" title="EPUB (897 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Platina-Lives-of-the-Popes-Vol-2.pdf" type="application/pdf" title="PDF (2.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/goodell.html</id>
+    <title>Forty Years in the Turkish Empire</title>
+    <author><name>E. D. G. Prime</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1876</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="protestant-missions-to-the-eastern-churches" label="Protestant Missions to the Eastern and Oriental Churches"/>
+    <summary>Or, Memoirs of Rev. William Goodell, D.D., late Missionary of the A.B.C.F.M. at Constantinople, compiled by his son-in-law.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/goodell.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/goodell.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/goodell.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Goodell-Forty-Years-in-the-Turkish-Empire.epub" type="application/epub+zip" title="EPUB (1.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Goodell-Forty-Years-in-the-Turkish-Empire.pdf" type="application/pdf" title="PDF (2.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/rycaut.html</id>
+    <title>A Continuation of the Lives of the Popes</title>
+    <author><name>Paul Rycaut</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1685</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Rycaut’s continuation of Platina’s Lives of the Popes, from Sixtus IV to Innocent XI (1471–1689), first printed in London in 1685. The whole continuation, including the Gallican Declaration of 1682, in an annotated edition with glossary and index.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/rycaut.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/rycaut.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/rycaut.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Rycaut-A-Continuation-of-the-Lives-of-the-Popes.epub" type="application/epub+zip" title="EPUB (1.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Rycaut-A-Continuation-of-the-Lives-of-the-Popes.pdf" type="application/pdf" title="PDF (3.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/schaff.html</id>
+    <title>Our Fathers’ Faith and Ours</title>
+    <author><name>David S. Schaff</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1928</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>A Comparison between Protestantism and Romanism. Newly typeset from the 1928 first edition.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/schaff.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/schaff.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/schaff.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Schaff-Our-Fathers-Faith-and-Ours.epub" type="application/epub+zip" title="EPUB (1.7 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Schaff-Our-Fathers-Faith-and-Ours.pdf" type="application/pdf" title="PDF (3.1 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/seymour.html</id>
+    <title>Mornings among the Jesuits at Rome</title>
+    <author><name>M. Hobart Seymour</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1850</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-jesuits" label="The Jesuits"/>
+    <summary>Being Notes of Conversations held with certain Jesuits on the Subject of Religion in the City of Rome.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/seymour.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/seymour.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/seymour.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Seymour-Mornings-among-the-Jesuits-at-Rome.epub" type="application/epub+zip" title="EPUB (462 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Seymour-Mornings-among-the-Jesuits-at-Rome.pdf" type="application/pdf" title="PDF (619 KB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/smyth.html</id>
+    <title>The Prelatical Doctrine of Apostolical Succession Examined</title>
+    <author><name>Thomas Smyth</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1841</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>The Presbyterian pastor Thomas Smyth’s lectures examining the doctrine of apostolical succession and the case for the Protestant ministry. Annotated edition with all parts merged into one complete book.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/smyth.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/smyth.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/smyth.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Smyth-Apostolical-Succession.epub" type="application/epub+zip" title="EPUB (2.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Smyth-Apostolical-Succession.pdf" type="application/pdf" title="PDF (6.0 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/popery.html</id>
+    <title>A History of Popery</title>
+    <author><name>A Watchman</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1834</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Including Its Origin, Progress, Doctrines, Practice, Institutions, and Fruits, to the Commencement of the Nineteenth Century. With an Introductory Essay by Samuel Miller, D.D.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/popery.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/popery.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/popery.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/A-Watchman-History-of-Popery.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/A-Watchman-History-of-Popery.pdf" type="application/pdf" title="PDF (2.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/wherry1.html</id>
+    <title>A Comprehensive Commentary on the Qurán, Vol. I</title>
+    <author><name>E. M. Wherry</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1882</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="islam-and-the-quran" label="Islam and the Qurán"/>
+    <summary>Comprising Sale’s Translation and Preliminary Discourse, with Additional Notes and Emendations. Annotated edition, newly typeset from the 1882 Trübner volume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/wherry1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/wherry1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/wherry1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-1.epub" type="application/epub+zip" title="EPUB (1.8 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-1.pdf" type="application/pdf" title="PDF (4.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/wherry2.html</id>
+    <title>A Comprehensive Commentary on the Qurán, Vol. II</title>
+    <author><name>E. M. Wherry</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1884</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="islam-and-the-quran" label="Islam and the Qurán"/>
+    <summary>Chapters III–XIII of Sale’s translation of the Qurán, each passage followed by Wherry’s commentary. Annotated edition, newly typeset from the 1884 Trübner volume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/wherry2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/wherry2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/wherry2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-2.epub" type="application/epub+zip" title="EPUB (1.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-2.pdf" type="application/pdf" title="PDF (3.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/wherry3.html</id>
+    <title>A Comprehensive Commentary on the Qurán, Vol. III</title>
+    <author><name>E. M. Wherry</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1885</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="islam-and-the-quran" label="Islam and the Qurán"/>
+    <summary>Chapters XIV–XL of Sale’s translation of the Qurán, each passage followed by Wherry’s commentary. Annotated edition, newly typeset from the 1885 Trübner volume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/wherry3.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/wherry3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/wherry3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-3.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-3.pdf" type="application/pdf" title="PDF (3.7 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/wherry4.html</id>
+    <title>A Comprehensive Commentary on the Qurán, Vol. IV</title>
+    <author><name>E. M. Wherry</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1886</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="islam-and-the-quran" label="Islam and the Qurán"/>
+    <summary>Chapters XLI–CXIV of Sale’s translation of the Qurán with Wherry’s commentary, and the Index to the whole work. Annotated edition, newly typeset from the 1886 Trübner volume.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/wherry4.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/wherry4.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/wherry4.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-4.epub" type="application/epub+zip" title="EPUB (2.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wherry-Comprehensive-Commentary-on-the-Quran-Vol-4.pdf" type="application/pdf" title="PDF (3.3 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/wright.html</id>
+    <title>Priest and Nun</title>
+    <author><name>Julia McNair Wright</name></author>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <dc:issued>1870</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="fiction" label="Fiction"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>A novel of convent and parish life in nineteenth-century America, published by the Western Tract Society of Cincinnati in 1870. Complete annotated edition with both volumes in one.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/wright.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/wright.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/wright.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wright-Priest-and-Nun.epub" type="application/epub+zip" title="EPUB (4.3 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Wright-Priest-and-Nun.pdf" type="application/pdf" title="PDF (11.3 MB)"/>
+  </entry>
+</feed>

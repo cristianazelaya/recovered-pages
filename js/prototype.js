@@ -128,3 +128,95 @@
     mainSearch.focus();
   }
 })();
+
+/* === LOOK INSIDE MODAL 2026-12-18 === */
+(function () {
+  var modal = document.getElementById("preview-modal");
+  if (!modal) return;
+  var openers = document.querySelectorAll("[data-open-preview]");
+  var closeBtn = modal.querySelector("[data-preview-close]");
+  var prevBtn = modal.querySelector("[data-preview-prev]");
+  var nextBtn = modal.querySelector("[data-preview-next]");
+  var caption = modal.querySelector("[data-preview-caption]");
+  var slides = Array.prototype.slice.call(modal.querySelectorAll("[data-preview-slide]"));
+  var labels = ["Page 1 of 2 — Title page", "Page 2 of 2 — Opening page"];
+  var idx = 0;
+  var lastTrigger = null;
+
+  function showSlide(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (img, i) {
+      img.hidden = i !== idx;
+    });
+    if (caption) caption.textContent = labels[idx] || ("Page " + (idx + 1) + " of " + slides.length);
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === slides.length - 1;
+  }
+
+  function focusables() {
+    return Array.prototype.slice.call(
+      modal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function openModal(trigger, startIdx) {
+    lastTrigger = trigger || document.activeElement;
+    showSlide(startIdx || 0);
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== modal && el.tagName !== "SCRIPT") el.setAttribute("inert", "");
+    });
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      el.removeAttribute("inert");
+    });
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  }
+
+  openers.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var start = parseInt(btn.getAttribute("data-open-preview") || "0", 10) || 0;
+      openModal(btn, start);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (prevBtn) prevBtn.addEventListener("click", function () { showSlide(idx - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { showSlide(idx + 1); });
+
+  modal.addEventListener("click", function (ev) {
+    if (ev.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (modal.hidden) return;
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeModal();
+    } else if (ev.key === "ArrowLeft") {
+      ev.preventDefault();
+      showSlide(idx - 1);
+    } else if (ev.key === "ArrowRight") {
+      ev.preventDefault();
+      showSlide(idx + 1);
+    } else if (ev.key === "Tab") {
+      var items = focusables();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (ev.shiftKey && document.activeElement === first) {
+        ev.preventDefault();
+        last.focus();
+      } else if (!ev.shiftKey && document.activeElement === last) {
+        ev.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();

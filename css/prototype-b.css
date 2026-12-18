@@ -151,3 +151,266 @@ body { background: var(--paper-bg); }
 @media (max-width: 640px) {
   .detail-audio { order: 5; margin: -0.6rem 0 1.5rem; }
 }
+
+/* === SITE UPGRADE 2026-12-18 === */
+
+/* Ensure desktop Kindle / secondary links meet WCAG 2.2 Target Size (>= 24px) */
+.card-sources .kindle-link,
+.detail-downloads .kindle-link,
+.meta-table .kindle-link,
+a.kindle-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
+/* Audiobook badge on library cards */
+.audio-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.08rem 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  border: 1px solid rgba(114, 38, 46, 0.42);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+/* Cover credit disclosure & Look Inside trigger on book detail pages */
+.cover-credit {
+  margin: 0.55rem 0 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--muted);
+}
+.btn-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.55rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--burgundy);
+  background: transparent;
+  border: 1px solid var(--burgundy);
+  border-radius: var(--radius, 3px);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-preview:hover,
+.btn-preview:focus-visible {
+  background: var(--burgundy);
+  color: #f8f1e4;
+}
+
+/* Multi-volume set navigation on book detail pages */
+.series-nav {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius, 3px);
+  background: var(--paper);
+}
+.series-nav-heading {
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft, var(--muted));
+  margin: 0 0 0.35rem;
+}
+.series-nav-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-style: italic;
+}
+.series-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.series-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--burgundy);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+}
+.series-pill:hover,
+.series-pill:focus-visible {
+  border-color: var(--burgundy);
+  background: rgba(114, 38, 46, 0.07);
+}
+.series-pill[aria-current="page"] {
+  background: var(--burgundy);
+  color: #f8f1e4;
+  border-color: var(--burgundy);
+  font-weight: 600;
+  cursor: default;
+}
+.series-prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem;
+}
+.series-prevnext a {
+  color: var(--burgundy);
+  text-decoration: none;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.series-prevnext a:hover,
+.series-prevnext a:focus-visible {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .series-nav { order: 5; }
+}
+
+/* Look Inside Lightbox Modal */
+.preview-modal[hidden] { display: none; }
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(20, 18, 16, 0.82);
+}
+.preview-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 44rem;
+  max-height: 92vh;
+  background: #f9f6ef;
+  color: #1f1d1a;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--rule, #d8cfc0);
+  background: #f3ede1;
+}
+.preview-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #1f1d1a;
+}
+.preview-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 0.5rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #1f1d1a;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.preview-close:hover,
+.preview-close:focus-visible {
+  border-color: var(--burgundy, #72262e);
+  color: var(--burgundy, #72262e);
+}
+.preview-stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  background: #e9e3d7;
+}
+.preview-stage img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 72vh;
+  width: auto;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  background: #fff;
+}
+.preview-stage img[hidden] { display: none; }
+.preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--rule, #d8cfc0);
+  background: #f3ede1;
+}
+.preview-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #3f3a33;
+}
+.preview-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+.preview-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #1f1d1a;
+  background: #fffdf8;
+  border: 1px solid #b8ae9e;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.preview-nav-btn:hover:not(:disabled),
+.preview-nav-btn:focus-visible:not(:disabled) {
+  border-color: var(--burgundy, #72262e);
+  color: var(--burgundy, #72262e);
+}
+.preview-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+body.modal-open { overflow: hidden; }
+
+.about-collections code, .prose code { overflow-wrap: anywhere; word-break: break-word; }

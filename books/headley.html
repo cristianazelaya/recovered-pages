@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Letters from Italy by J. T. Headley (1853): description and free PDF and EPUB download from Recovered Pages.">
   <link rel="canonical" href="https://recoveredpages.github.io/books/headley.html">
+  <link rel="alternate" type="application/atom+xml" title="Recovered Pages — New Books (Atom)" href="https://recoveredpages.github.io/feed.xml">
+  <link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Recovered Pages — OPDS Catalog" href="https://recoveredpages.github.io/opds.xml">
   <meta property="og:title" content="Letters from Italy — J. T. Headley — Recovered Pages">
   <meta property="og:description" content="Letters from Italy by J. T. Headley (1853): description and free PDF and EPUB download from Recovered Pages.">
   <meta property="og:image" content="https://recoveredpages.github.io/images/og/headley.jpg">
@@ -64,6 +66,8 @@
   <main id="main" tabindex="-1" class="book-detail wrap">
     <div class="detail-cover">
       <img src="../images/covers/headley.jpg" alt="Cover of Letters from Italy" width="480" height="720">
+      <p class="cover-credit">New Recovered Pages cover design.</p>
+      <button class="btn-preview" type="button" data-open-preview="0">Look inside (2 sample pages)</button>
     </div>
     <div class="detail-main">
       <h1 class="detail-title">Letters from Italy</h1>
@@ -72,7 +76,7 @@
         <dt>Category</dt><dd>History</dd>
         <dt>Published</dt><dd>1853</dd>
         <dt>Length</dt><dd>205 pages</dd>
-        <dt>Source</dt><dd><a href="https://archive.org/details/lettersfromitaly01head" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+        <dt>Source</dt><dd><a href="https://archive.org/details/lettersfromitaly01head" rel="noopener noreferrer" target="_blank">Internet Archive<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
       </dl>
       <div class="detail-downloads">
         <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Headley-Letters-from-Italy.pdf">Download PDF <span class="file-size">1.8 MB</span></a>
@@ -81,16 +85,36 @@
       <p class="detail-feedback"><a href="../index.html?book=headley#feedback">Report a typo or send feedback</a></p>
       <div class="prose">
         <p class="edition-note">New and Revised Edition. New York: Charles Scribner, 1853. Includes the author’s Introduction to the New Edition.</p>
-        <blockquote class="book-excerpt">
-          <p class="book-excerpt-label">Excerpt</p>
-          <p>The accompanying Letters were not originally written with the intention of being published in a book, and, very probably, would have been worse written if they had been. In passing through Italy, one is constantly subjected to sudden and great transitions of feeling. The “classic land” and the “home of the Cæsars,” have so long been a portion of the scholar’s dreams, and so brightly colored with his own feelings, that the very matter-of-fact objects that stare him in the face, when he is expecting some hallowed monument of the past, will often quite upset his gravity, and compel him to laugh, where he thought to have been serious and reflective. It has been my effort, in these Letters, to give a faithful transcript of my feelings, in all these sudden transitions.</p>
-        </blockquote>
-        <h2 class="summary-heading">Overview</h2>
-        <p class="lede">Letters Headley wrote while travelling in Italy in 1842 and 1843, from Genoa, Naples, Rome, Florence and the north. They describe scenery, ruins and works of art, the Carnival and Holy Week in Rome, the Pope, and Italian society and politics. This edition follows the 1853 New York text and includes the author’s Introduction to the New Edition.</p>
+<blockquote class="book-excerpt">
+<p class="book-excerpt-label">Excerpt</p>
+<p>The accompanying Letters were not originally written with the intention of being published in a book, and, very probably, would have been worse written if they had been. In passing through Italy, one is constantly subjected to sudden and great transitions of feeling. The “classic land” and the “home of the Cæsars,” have so long been a portion of the scholar’s dreams, and so brightly colored with his own feelings, that the very matter-of-fact objects that stare him in the face, when he is expecting some hallowed monument of the past, will often quite upset his gravity, and compel him to laugh, where he thought to have been serious and reflective. It has been my effort, in these Letters, to give a faithful transcript of my feelings, in all these sudden transitions.</p>
+</blockquote>
+<h2 class="summary-heading">Overview</h2>
+<p class="lede">Letters Headley wrote while travelling in Italy in 1842 and 1843, from Genoa, Naples, Rome, Florence and the north. They describe scenery, ruins and works of art, the Carnival and Holy Week in Rome, the Pope, and Italian society and politics. This edition follows the 1853 New York text and includes the author’s Introduction to the New Edition.</p>
       </div>
       <a class="back-link back-link-bottom" href="../index.html"><span class="back-arrow" aria-hidden="true"></span> Back to the library</a>
     </div>
   </main>
+
+  <div class="preview-modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" hidden>
+    <div class="preview-dialog">
+      <div class="preview-header">
+        <h2 class="preview-title" id="preview-modal-title">Look inside — Letters from Italy</h2>
+        <button class="preview-close" type="button" data-preview-close aria-label="Close preview">&times;</button>
+      </div>
+      <div class="preview-stage">
+        <img src="../images/previews/headley-1.jpg" alt="Sample title page from Letters from Italy" loading="lazy" data-preview-slide>
+        <img src="../images/previews/headley-2.jpg" alt="Sample opening page from Letters from Italy" loading="lazy" data-preview-slide hidden>
+      </div>
+      <div class="preview-footer">
+        <p class="preview-caption" data-preview-caption aria-live="polite">Page 1 of 2 — Title page</p>
+        <div class="preview-controls">
+          <button class="preview-nav-btn" type="button" data-preview-prev disabled>Previous</button>
+          <button class="preview-nav-btn" type="button" data-preview-next>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <section class="donate" id="donate" aria-labelledby="donate-heading">
     <div class="wrap">
@@ -110,11 +134,12 @@
         <a href="../index.html">Library</a>
         <a href="../about.html">About</a>
         <a href="../index.html#feedback">Feedback</a>
-        <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="../feed.xml">RSS</a>
+        <a href="../opds.xml">OPDS</a>
       </nav>
       <p>The original texts on this site are in the public domain.</p>
       <p class="small">Freshly typeset editions in book-style 6×9 PDF and EPUB.</p>
-      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerPolicy="unsafe-url" width="0" height="0" alt="">
+      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerpolicy="unsafe-url" width="0" height="0" alt="" aria-hidden="true">
     </div>
   </footer>
   <script src="../js/site.js" defer></script>

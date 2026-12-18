@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
   <link rel="canonical" href="https://recoveredpages.github.io/">
+  <link rel="alternate" type="application/atom+xml" title="Recovered Pages — New Books (Atom)" href="https://recoveredpages.github.io/feed.xml">
+  <link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Recovered Pages — OPDS Catalog" href="https://recoveredpages.github.io/opds.xml">
   <meta property="og:title" content="Recovered Pages — Classic public-domain books, recovered and freshly typeset, free forever">
   <meta property="og:description" content="Classic public-domain books, recovered and freshly typeset, free forever. Download every book as PDF and EPUB.">
   <meta property="og:image" content="https://recoveredpages.github.io/images/og-image.jpg">
@@ -46,24 +48,17 @@
     <h2 class="recent-heading" id="recent-heading">Recently added</h2>
     <ul class="recent-row">
         <li class="recent-item">
+          <a href="books/gayer.html">
+            <img src="images/covers/gayer.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason</span>
+            <span class="recent-author">Arthur Edward Gayer, Esq., Q.C., LL.D.</span>
+          </a>
+        </li>
+        <li class="recent-item">
           <a href="books/schulte.html">
             <img src="images/covers/schulte.jpg" alt="" width="480" height="768" loading="lazy">
             <span class="recent-title">Roman Catholicism, Old and New, from the Standpoint of the Infallibility Doctrine</span>
             <span class="recent-author">John Schulte, D.D., Ph.D.</span>
-          </a>
-        </li>
-        <li class="recent-item">
-          <a href="books/gayer.html">
-            <img src="images/covers/gayer.jpg" alt="" width="480" height="768" loading="lazy">
-            <span class="recent-title">Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason</span>
-            <span class="recent-author">Arthur Edward Gayer</span>
-          </a>
-        </li>
-        <li class="recent-item">
-          <a href="books/vandyke.html">
-            <img src="images/covers/vandyke.jpg" alt="" width="480" height="768" loading="lazy">
-            <span class="recent-title">Popery: The Foe of the Church and of the Republic</span>
-            <span class="recent-author">Joseph S. Van Dyke</span>
           </a>
         </li>
         <li class="recent-item">
@@ -74,16 +69,23 @@
           </a>
         </li>
         <li class="recent-item">
-          <a href="books/lowery2.html">
-            <img src="images/covers/lowery2.jpg" alt="" width="480" height="768" loading="lazy">
-            <span class="recent-title">The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</span>
-            <span class="recent-author">Woodbury Lowery</span>
+          <a href="books/vandyke.html">
+            <img src="images/covers/vandyke.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">Popery: The Foe of the Church and of the Republic</span>
+            <span class="recent-author">Joseph S. Van Dyke</span>
           </a>
         </li>
         <li class="recent-item">
           <a href="books/lowery.html">
             <img src="images/covers/lowery.jpg" alt="" width="480" height="768" loading="lazy">
             <span class="recent-title">The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span>
+            <span class="recent-author">Woodbury Lowery</span>
+          </a>
+        </li>
+        <li class="recent-item">
+          <a href="books/lowery2.html">
+            <img src="images/covers/lowery2.jpg" alt="" width="480" height="768" loading="lazy">
+            <span class="recent-title">The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</span>
             <span class="recent-author">Woodbury Lowery</span>
           </a>
         </li>
@@ -111,6 +113,7 @@
       <button class="filter-btn" type="button" data-filter="church-history" aria-pressed="false">Church History</button>
       <button class="filter-btn" type="button" data-filter="history" aria-pressed="false">History</button>
       <button class="filter-btn" type="button" data-filter="fiction" aria-pressed="false">Fiction</button>
+      <button class="filter-btn" type="button" data-filter="audiobooks" aria-pressed="false">Audiobooks (3)</button>
     </nav>
     <div class="sort" role="region" aria-label="Sort books">
       <label for="sort-books">Sort by</label>
@@ -122,7 +125,6 @@
       </select>
     </div>
   </div>
-
 
   <nav class="collections wrap" aria-labelledby="collections-label">
     <p class="collections-label" id="collections-label">Browse by collection</p>
@@ -156,13 +158,12 @@
 
   <main id="main" tabindex="-1" class="library wrap">
     <div class="book-grid">
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Alexander, Archibald" data-work="Evidences of the Christian Religion" data-volume="0" data-collections="" data-year="1832">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Alexander, Archibald" data-work="Evidences of the Christian Religion" data-volume="0" data-collections="" data-year="1832" data-audiobook="true">
         <a class="cover-link" href="books/alexander.html" tabindex="-1" aria-hidden="true"><img src="images/covers/alexander.jpg" alt="" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/alexander.html">The Evidences of the Christian Religion</a></h2>
           <p class="card-author">Archibald Alexander</p>
-          <p class="card-meta">Theology · 1832</p>
+          <p class="card-meta">Theology · 1832 <span class="audio-badge">Audiobook</span></p>
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/evidencesofchris00alex" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for The Evidences of the Christian Religion</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Sixth Edition, Enlarged. Newly typeset from the 1832 Leavitt edition.</p>
           <div class="downloads">
@@ -173,8 +174,7 @@
           <p class="card-feedback"><a href="?book=alexander#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Evidences of the Christian Religion</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="1" data-collections="protestant-missions-to-the-eastern-churches" data-year="1872">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="1" data-collections="protestant-missions-to-the-eastern-churches" data-year="1872" data-audiobook="false">
         <a class="cover-link" href="books/anderson.html" tabindex="-1" aria-hidden="true"><img src="images/covers/anderson.jpg" alt="" width="480" height="768"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/anderson.html">Missions to the Oriental Churches, Vol. I</a></h2>
@@ -190,8 +190,7 @@
           <p class="card-feedback"><a href="?book=anderson#feedback">Report a typo or send feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="2" data-collections="protestant-missions-to-the-eastern-churches" data-year="1872">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Anderson, Rufus" data-work="Missions to the Oriental Churches" data-volume="2" data-collections="protestant-missions-to-the-eastern-churches" data-year="1872" data-audiobook="false">
         <a class="cover-link" href="books/anderson2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/anderson2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/anderson2.html">Missions to the Oriental Churches, Vol. II</a></h2>
@@ -207,8 +206,7 @@
           <p class="card-feedback"><a href="?book=anderson2#feedback">Report a typo or send feedback<span class="visually-hidden"> on Missions to the Oriental Churches, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Baird, Robert" data-work="Religion in America" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1844">
+      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Baird, Robert" data-work="Religion in America" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1844" data-audiobook="false">
         <a class="cover-link" href="books/baird.html" tabindex="-1" aria-hidden="true"><img src="images/covers/baird.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/baird.html">Religion in America</a></h2>
@@ -224,9 +222,8 @@
           <p class="card-feedback"><a href="?book=baird#feedback">Report a typo or send feedback<span class="visually-hidden"> on Religion in America</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1882">
-        <a class="cover-link" href="books/bancroft1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bancroft1.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1882" data-audiobook="false">
+        <a class="cover-link" href="books/bancroft1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bancroft1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft1.html">History of Central America, Vol. I</a></h2>
           <p class="card-author">Hubert Howe Bancroft</p>
@@ -241,8 +238,7 @@
           <p class="card-feedback"><a href="?book=bancroft1#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of Central America, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1883">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1883" data-audiobook="false">
         <a class="cover-link" href="books/bancroft2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bancroft2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft2.html">History of Central America, Vol. II</a></h2>
@@ -258,8 +254,7 @@
           <p class="card-feedback"><a href="?book=bancroft2#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of Central America, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="3" data-collections="spain-and-the-spanish-conquest" data-year="1887">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Bancroft, Hubert Howe" data-work="History of Central America" data-volume="3" data-collections="spain-and-the-spanish-conquest" data-year="1887" data-audiobook="false">
         <a class="cover-link" href="books/bancroft3.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bancroft3.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bancroft3.html">History of Central America, Vol. III</a></h2>
@@ -275,8 +270,7 @@
           <p class="card-feedback"><a href="?book=bancroft3#feedback">Report a typo or send feedback<span class="visually-hidden"> on History of Central America, Vol. III</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Blanco White, Joseph" data-work="Practical and Internal Evidence against Catholicism" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1826">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Blanco White, Joseph" data-work="Practical and Internal Evidence against Catholicism" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1826" data-audiobook="false">
         <a class="cover-link" href="books/blanco.html" tabindex="-1" aria-hidden="true"><img src="images/covers/blanco.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/blanco.html">Practical and Internal Evidence against Catholicism</a></h2>
@@ -292,14 +286,13 @@
           <p class="card-feedback"><a href="?book=blanco#feedback">Report a typo or send feedback<span class="visually-hidden"> on Practical and Internal Evidence against Catholicism</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Bourne, Edward Gaylord" data-work="Narratives of the Career of Hernando de Soto" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1904">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Bourne, Edward Gaylord" data-work="Narratives of the Career of Hernando de Soto" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1904" data-audiobook="false">
         <a class="cover-link" href="books/bourne.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bourne.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bourne.html">Narratives of the Career of Hernando de Soto in the Conquest of Florida</a></h2>
           <p class="card-author">Edward Gaylord Bourne, editor</p>
           <p class="card-meta">History · 1904</p>
-          <p class="card-sources"><span>Source: <a href="https://archive.org/details/narrativesofcare01bouruoft" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for Narratives of the Career of Hernando de Soto in the Conquest of Florida, Volume I</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/narrativesofcare02bouruoft" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for Narratives of the Career of Hernando de Soto in the Conquest of Florida, Volume II</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
+          <p class="card-sources"><span>Source: <a href="https://archive.org/details/narrativesofcare01bouruoft" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for Narratives of the Career of Hernando de Soto in the Conquest of Florida</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/narrativesofcare02bouruoft" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for Narratives of the Career of Hernando de Soto in the Conquest of Florida</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Edward Gaylord Bourne’s 1904 collection of the eyewitness accounts of Hernando de Soto’s expedition through the American Southeast (1539–1543). It brings together the Gentleman of Elvas’s True Relation and Biedma’s report (translated by Buckingham Smith), Ranjel’s diary as preserved by Oviedo, De Soto’s letter from Tampa Bay, and Smith’s life of De Soto. This edition is newly typeset as one volume, with Bourne’s introduction and notes and the original portrait and map.</p>
           <div class="downloads">
             <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Bourne-Narratives-of-the-Career-of-Hernando-de-Soto.pdf" aria-label="Download Narratives of the Career of Hernando de Soto in the Conquest of Florida as PDF 5.9 MB">PDF <span class="file-size">5.9 MB</span></a>
@@ -309,9 +302,8 @@
           <p class="card-feedback"><a href="?book=bourne#feedback">Report a typo or send feedback<span class="visually-hidden"> on Narratives of the Career of Hernando de Soto in the Conquest of Florida</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1900">
-        <a class="cover-link" href="books/burke1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/burke1.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1900" data-audiobook="false">
+        <a class="cover-link" href="books/burke1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/burke1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/burke1.html">A History of Spain, Vol. I</a></h2>
           <p class="card-author">Ulick Ralph Burke</p>
@@ -326,8 +318,7 @@
           <p class="card-feedback"><a href="?book=burke1#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Spain, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1900">
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Burke, Ulick Ralph" data-work="History of Spain" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1900" data-audiobook="false">
         <a class="cover-link" href="books/burke2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/burke2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/burke2.html">A History of Spain, Vol. II</a></h2>
@@ -343,8 +334,7 @@
           <p class="card-feedback"><a href="?book=burke2#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Spain, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Chapman, Charles E." data-work="History of Spain" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1918">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Chapman, Charles E." data-work="History of Spain" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1918" data-audiobook="false">
         <a class="cover-link" href="books/chapman.html" tabindex="-1" aria-hidden="true"><img src="images/covers/chapman.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/chapman.html">A History of Spain</a></h2>
@@ -360,8 +350,7 @@
           <p class="card-feedback"><a href="?book=chapman#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Spain</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-30" data-category="church-history" data-author="Chiniquy, Charles" data-work="Fifty Years in the Church of Rome" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1886">
+      <article class="card" data-added="2026-11-30" data-category="church-history" data-author="Chiniquy, Charles" data-work="Fifty Years in the Church of Rome" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1886" data-audiobook="false">
         <a class="cover-link" href="books/chiniquy.html" tabindex="-1" aria-hidden="true"><img src="images/covers/chiniquy.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/chiniquy.html">Fifty Years in the Church of Rome</a></h2>
@@ -377,9 +366,7 @@
           <p class="card-feedback"><a href="?book=chiniquy#feedback">Report a typo or send feedback<span class="visually-hidden"> on Fifty Years in the Church of Rome</span></a></p>
         </div>
       </article>
-
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Chiniquy, Charles" data-work="Priest, the Woman and the Confessional" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1887">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Chiniquy, Charles" data-work="Priest, the Woman and the Confessional" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1887" data-audiobook="false">
         <a class="cover-link" href="books/chiniquypriest.html" tabindex="-1" aria-hidden="true"><img src="images/covers/chiniquypriest.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/chiniquypriest.html">The Priest, the Woman and the Confessional</a></h2>
@@ -395,8 +382,7 @@
           <p class="card-feedback"><a href="?book=chiniquypriest#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Priest, the Woman and the Confessional</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1908">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1908" data-audiobook="false">
         <a class="cover-link" href="books/bernal1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bernal1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bernal1.html">The True History of the Conquest of New Spain, Vol. I</a></h2>
@@ -412,8 +398,7 @@
           <p class="card-feedback"><a href="?book=bernal1#feedback">Report a typo or send feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1910">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Díaz del Castillo, Bernal" data-work="True History of the Conquest of New Spain" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1910" data-audiobook="false">
         <a class="cover-link" href="books/bernal2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bernal2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bernal2.html">The True History of the Conquest of New Spain, Vol. II</a></h2>
@@ -429,8 +414,7 @@
           <p class="card-feedback"><a href="?book=bernal2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The True History of the Conquest of New Spain, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-17" data-category="church-history" data-author="Dorchester, Daniel" data-work="Christianity in the United States" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1888">
+      <article class="card" data-added="2026-12-17" data-category="church-history" data-author="Dorchester, Daniel" data-work="Christianity in the United States" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1888" data-audiobook="false">
         <a class="cover-link" href="books/dorchester.html" tabindex="-1" aria-hidden="true"><img src="images/covers/dorchester.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dorchester.html">Christianity in the United States from the First Settlement Down to the Present Time</a></h2>
@@ -446,8 +430,7 @@
           <p class="card-feedback"><a href="?book=dorchester#feedback">Report a typo or send feedback<span class="visually-hidden"> on Christianity in the United States from the First Settlement Down to the Present Time</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity in Turkey" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1854">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity in Turkey" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1854" data-audiobook="false">
         <a class="cover-link" href="books/dwightturkey.html" tabindex="-1" aria-hidden="true"><img src="images/covers/dwightturkey.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dwightturkey.html">Christianity in Turkey</a></h2>
@@ -463,8 +446,7 @@
           <p class="card-feedback"><a href="?book=dwightturkey#feedback">Report a typo or send feedback<span class="visually-hidden"> on Christianity in Turkey</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity Revived in the East" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1850">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Dwight, H. G. O." data-work="Christianity Revived in the East" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1850" data-audiobook="false">
         <a class="cover-link" href="books/dwightrevived.html" tabindex="-1" aria-hidden="true"><img src="images/covers/dwightrevived.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/dwightrevived.html">Christianity Revived in the East</a></h2>
@@ -480,8 +462,7 @@
           <p class="card-feedback"><a href="?book=dwightrevived#feedback">Report a typo or send feedback<span class="visually-hidden"> on Christianity Revived in the East</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Edgar, Samuel" data-work="Variations of Popery" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1831">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Edgar, Samuel" data-work="Variations of Popery" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1831" data-audiobook="false">
         <a class="cover-link" href="books/edgar.html" tabindex="-1" aria-hidden="true"><img src="images/covers/edgar.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/edgar.html">The Variations of Popery</a></h2>
@@ -497,14 +478,13 @@
           <p class="card-feedback"><a href="?book=edgar#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Variations of Popery</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Elliott, Charles" data-work="Delineation of Roman Catholicism" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1842">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Elliott, Charles" data-work="Delineation of Roman Catholicism" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1842" data-audiobook="false">
         <a class="cover-link" href="books/elliott.html" tabindex="-1" aria-hidden="true"><img src="images/covers/elliott.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/elliott.html">Delineation of Roman Catholicism</a></h2>
           <p class="card-author">Charles Elliott</p>
           <p class="card-meta">Theology · 1842</p>
-          <p class="card-sources"><span>Source: <a href="https://archive.org/details/delineationofrom01elli" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for Delineation of Roman Catholicism, Volume I</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/delineationofrom02elli" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for Delineation of Roman Catholicism, Volume II</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
+          <p class="card-sources"><span>Source: <a href="https://archive.org/details/delineationofrom01elli" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for Delineation of Roman Catholicism</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/delineationofrom02elli" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for Delineation of Roman Catholicism</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Drawn from the authentic and acknowledged standards of the Church of Rome. Both volumes of the 1842 New York edition are given here as one complete book, with the original footnotes.</p>
           <div class="downloads">
             <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Elliott-Delineation-of-Roman-Catholicism.pdf" aria-label="Download Delineation of Roman Catholicism as PDF 9.5 MB">PDF <span class="file-size">9.5 MB</span></a>
@@ -514,8 +494,7 @@
           <p class="card-feedback"><a href="?book=elliott#feedback">Report a typo or send feedback<span class="visually-hidden"> on Delineation of Roman Catholicism</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Faber, George Stanley" data-work="Difficulties of Romanism in Respect to Evidence" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1853">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Faber, George Stanley" data-work="Difficulties of Romanism in Respect to Evidence" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1853" data-audiobook="false">
         <a class="cover-link" href="books/faber.html" tabindex="-1" aria-hidden="true"><img src="images/covers/faber.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/faber.html">The Difficulties of Romanism in Respect to Evidence</a></h2>
@@ -531,8 +510,7 @@
           <p class="card-feedback"><a href="?book=faber#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Difficulties of Romanism in Respect to Evidence</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Gavazzi, Alessandro" data-work="Lectures Complete of Father Gavazzi" data-volume="0" data-collections="the-inquisition roman-catholicism-and-reformation-controversy the-jesuits" data-year="1854">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Gavazzi, Alessandro" data-work="Lectures Complete of Father Gavazzi" data-volume="0" data-collections="the-inquisition roman-catholicism-and-reformation-controversy the-jesuits" data-year="1854" data-audiobook="false">
         <a class="cover-link" href="books/gavazzi.html" tabindex="-1" aria-hidden="true"><img src="images/covers/gavazzi.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/gavazzi.html">The Lectures Complete of Father Gavazzi, as Delivered in New York</a></h2>
@@ -548,8 +526,7 @@
           <p class="card-feedback"><a href="?book=gavazzi#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Lectures Complete of Father Gavazzi, as Delivered in New York</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-18" data-category="church-history" data-author="Gayer, Arthur Edward" data-work="Papal Infallibility and Supremacy" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1877">
+      <article class="card" data-added="2026-12-18" data-category="church-history" data-author="Gayer, Arthur Edward" data-work="Papal Infallibility and Supremacy" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1877" data-audiobook="false">
         <a class="cover-link" href="books/gayer.html" tabindex="-1" aria-hidden="true"><img src="images/covers/gayer.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/gayer.html">Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason</a></h2>
@@ -565,8 +542,7 @@
           <p class="card-feedback"><a href="?book=gayer#feedback">Report a typo or send feedback<span class="visually-hidden"> on Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Giustiniani, L." data-work="Papal Rome As It Is, by a Roman" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1843">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Giustiniani, L." data-work="Papal Rome As It Is, by a Roman" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1843" data-audiobook="false">
         <a class="cover-link" href="books/giustiniani.html" tabindex="-1" aria-hidden="true"><img src="images/covers/giustiniani.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/giustiniani.html">Papal Rome As It Is, by a Roman</a></h2>
@@ -582,14 +558,13 @@
           <p class="card-feedback"><a href="?book=giustiniani#feedback">Report a typo or send feedback<span class="visually-hidden"> on Papal Rome As It Is, by a Roman</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Guericke, Henry E. F." data-work="Manual of Church History" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1870">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Guericke, Henry E. F." data-work="Manual of Church History" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1870" data-audiobook="false">
         <a class="cover-link" href="books/guericke.html" tabindex="-1" aria-hidden="true"><img src="images/covers/guericke.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/guericke.html">A Manual of Church History</a></h2>
           <p class="card-author">Henry E. F. Guericke</p>
           <p class="card-meta">Church History · 1870</p>
-          <p class="card-sources"><span>Source: <a href="https://archive.org/details/manualofchurchhi01guer" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for A Manual of Church History, Volume I</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/manualofchurchhi02guer" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for A Manual of Church History, Volume II</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
+          <p class="card-sources"><span>Source: <a href="https://archive.org/details/manualofchurchhi01guer" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for A Manual of Church History</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/manualofchurchhi02guer" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for A Manual of Church History</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Volumes I and II complete: ancient church history and mediaeval (Romano-Germanic) church history, translated from the German by William G. T. Shedd. Annotated edition of the 1870 Andover printing.</p>
           <div class="downloads">
             <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Guericke-Manual-of-Church-History.pdf" aria-label="Download A Manual of Church History as PDF 5.3 MB">PDF <span class="file-size">5.3 MB</span></a>
@@ -599,8 +574,7 @@
           <p class="card-feedback"><a href="?book=guericke#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Manual of Church History</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="1" data-collections="the-jesuits" data-year="1911">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="1" data-collections="the-jesuits" data-year="1911" data-audiobook="false">
         <a class="cover-link" href="books/hoensbroech1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/hoensbroech1.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hoensbroech1.html">Fourteen Years a Jesuit, Vol. I</a></h2>
@@ -616,8 +590,7 @@
           <p class="card-feedback"><a href="?book=hoensbroech1#feedback">Report a typo or send feedback<span class="visually-hidden"> on Fourteen Years a Jesuit, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="2" data-collections="the-jesuits" data-year="1911">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Hoensbroech, Paul von" data-work="Fourteen Years a Jesuit" data-volume="2" data-collections="the-jesuits" data-year="1911" data-audiobook="false">
         <a class="cover-link" href="books/hoensbroech2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/hoensbroech2.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hoensbroech2.html">Fourteen Years a Jesuit, Vol. II</a></h2>
@@ -633,8 +606,7 @@
           <p class="card-feedback"><a href="?book=hoensbroech2#feedback">Report a typo or send feedback<span class="visually-hidden"> on Fourteen Years a Jesuit, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Headley, J. T." data-work="Letters from Italy" data-volume="0" data-collections="" data-year="1853">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Headley, J. T." data-work="Letters from Italy" data-volume="0" data-collections="" data-year="1853" data-audiobook="false">
         <a class="cover-link" href="books/headley.html" tabindex="-1" aria-hidden="true"><img src="images/covers/headley.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/headley.html">Letters from Italy</a></h2>
@@ -650,8 +622,7 @@
           <p class="card-feedback"><a href="?book=headley#feedback">Report a typo or send feedback<span class="visually-hidden"> on Letters from Italy</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Hopkins, John Henry" data-work="Church of Rome in Her Primitive Purity" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1837">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Hopkins, John Henry" data-work="Church of Rome in Her Primitive Purity" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1837" data-audiobook="false">
         <a class="cover-link" href="books/hopkins.html" tabindex="-1" aria-hidden="true"><img src="images/covers/hopkins.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hopkins.html">The Church of Rome in Her Primitive Purity</a></h2>
@@ -667,9 +638,8 @@
           <p class="card-feedback"><a href="?book=hopkins#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Church of Rome in Her Primitive Purity</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="history" data-author="Hume, Martin A. S." data-work="Spanish People" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1901">
-        <a class="cover-link" href="books/hume.html" tabindex="-1" aria-hidden="true"><img src="images/covers/hume.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="history" data-author="Hume, Martin A. S." data-work="Spanish People" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1901" data-audiobook="false">
+        <a class="cover-link" href="books/hume.html" tabindex="-1" aria-hidden="true"><img src="images/covers/hume.jpg" alt="" width="800" height="1280" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/hume.html">The Spanish People</a></h2>
           <p class="card-author">Martin A. S. Hume</p>
@@ -685,8 +655,7 @@
           <p class="card-feedback"><a href="?book=hume#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Spanish People</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Irving, Washington" data-work="Chronicle of the Conquest of Granada" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1850">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Irving, Washington" data-work="Chronicle of the Conquest of Granada" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1850" data-audiobook="false">
         <a class="cover-link" href="books/irving.html" tabindex="-1" aria-hidden="true"><img src="images/covers/irving.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/irving.html">A Chronicle of the Conquest of Granada</a></h2>
@@ -702,8 +671,7 @@
           <p class="card-feedback"><a href="?book=irving#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Chronicle of the Conquest of Granada</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1883">
+      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1883" data-audiobook="false">
         <a class="cover-link" href="books/james1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/james1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/james1.html">The Chronicle of James I, King of Aragon, Vol. I</a></h2>
@@ -719,8 +687,7 @@
           <p class="card-feedback"><a href="?book=james1#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Chronicle of James I, King of Aragon, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1883">
+      <article class="card" data-added="2026-12-13" data-category="history" data-author="James I, King of Aragon" data-work="Chronicle of James I, King of Aragon" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1883" data-audiobook="false">
         <a class="cover-link" href="books/james2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/james2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/james2.html">The Chronicle of James I, King of Aragon, Vol. II</a></h2>
@@ -736,8 +703,7 @@
           <p class="card-feedback"><a href="?book=james2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Chronicle of James I, King of Aragon, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Janus" data-work="Pope and the Council" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1869">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Janus" data-work="Pope and the Council" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1869" data-audiobook="false">
         <a class="cover-link" href="books/janus.html" tabindex="-1" aria-hidden="true"><img src="images/covers/janus.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/janus.html">The Pope and the Council</a></h2>
@@ -747,15 +713,14 @@
             <a class="kindle-link" href="https://www.amazon.com/dp/B0HJGRZT5W" target="_blank" rel="noopener noreferrer">Buy on Kindle<span class="visually-hidden"> for The Pope and the Council</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
           <p class="card-desc">Written under the name Janus on the eve of the First Vatican Council, this is the liberal Catholic case against making papal infallibility a dogma. It traces how the ancient primacy grew into the medieval papacy, through the Pseudo-Isidorian decretals, papal encroachments and the Inquisition. The annotated edition includes the translator’s notice, preface, introduction and all three chapters.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.pdf" aria-label="Download The Pope and the Council as PDF 2.8 MB">PDF <span class="file-size">2.8 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.epub" aria-label="Download The Pope and the Council as EPUB 706 KB">EPUB <span class="file-size">706 KB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.pdf" aria-label="Download The Pope and the Council as PDF 3.2 MB">PDF <span class="file-size">3.2 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Janus-The-Pope-and-the-Council.epub" aria-label="Download The Pope and the Council as EPUB 723 KB">EPUB <span class="file-size">723 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/janus.html">Read summary<span class="visually-hidden"> of The Pope and the Council</span></a></p>
           <p class="card-feedback"><a href="?book=janus#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Pope and the Council</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Kenrick, Peter Richard" data-work="Inside View of the Vatican Council" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1871">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Kenrick, Peter Richard" data-work="Inside View of the Vatican Council" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1871" data-audiobook="false">
         <a class="cover-link" href="books/bacon.html" tabindex="-1" aria-hidden="true"><img src="images/covers/bacon.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/bacon.html">An Inside View of the Vatican Council</a></h2>
@@ -771,8 +736,7 @@
           <p class="card-feedback"><a href="?book=bacon#feedback">Report a typo or send feedback<span class="visually-hidden"> on An Inside View of the Vatican Council</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="King, Jonas" data-work="Oriental Church and the Latin" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1865">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="King, Jonas" data-work="Oriental Church and the Latin" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1865" data-audiobook="false">
         <a class="cover-link" href="books/king.html" tabindex="-1" aria-hidden="true"><img src="images/covers/king.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/king.html">The Oriental Church and the Latin</a></h2>
@@ -788,8 +752,7 @@
           <p class="card-feedback"><a href="?book=king#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Oriental Church and the Latin</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="1" data-collections="the-inquisition" data-year="1906">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="1" data-collections="the-inquisition" data-year="1906" data-audiobook="false">
         <a class="cover-link" href="books/lea1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lea1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea1.html">A History of the Inquisition of Spain, Vol. I</a></h2>
@@ -805,8 +768,7 @@
           <p class="card-feedback"><a href="?book=lea1#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="2" data-collections="the-inquisition" data-year="1906">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="2" data-collections="the-inquisition" data-year="1906" data-audiobook="false">
         <a class="cover-link" href="books/lea2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lea2.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea2.html">A History of the Inquisition of Spain, Vol. II</a></h2>
@@ -822,8 +784,7 @@
           <p class="card-feedback"><a href="?book=lea2#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="3" data-collections="the-inquisition" data-year="1907">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="3" data-collections="the-inquisition" data-year="1907" data-audiobook="false">
         <a class="cover-link" href="books/lea3.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lea3.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea3.html">A History of the Inquisition of Spain, Vol. III</a></h2>
@@ -839,8 +800,7 @@
           <p class="card-feedback"><a href="?book=lea3#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. III</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="4" data-collections="the-inquisition" data-year="1907">
+      <article class="card" data-added="2026-12-11" data-category="church-history" data-author="Lea, Henry Charles" data-work="History of the Inquisition of Spain" data-volume="4" data-collections="the-inquisition" data-year="1907" data-audiobook="false">
         <a class="cover-link" href="books/lea4.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lea4.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lea4.html">A History of the Inquisition of Spain, Vol. IV</a></h2>
@@ -856,9 +816,8 @@
           <p class="card-feedback"><a href="?book=lea4#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Inquisition of Spain, Vol. IV</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Littledale, Richard Frederick" data-work="Plain Reasons against Joining the Church of Rome" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1890">
-        <a class="cover-link" href="books/littledale.html" tabindex="-1" aria-hidden="true"><img src="images/covers/littledale.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Littledale, Richard Frederick" data-work="Plain Reasons against Joining the Church of Rome" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1890" data-audiobook="false">
+        <a class="cover-link" href="books/littledale.html" tabindex="-1" aria-hidden="true"><img src="images/covers/littledale.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/littledale.html">Plain Reasons against Joining the Church of Rome</a></h2>
           <p class="card-author">Richard Frederick Littledale</p>
@@ -873,8 +832,7 @@
           <p class="card-feedback"><a href="?book=littledale#feedback">Report a typo or send feedback<span class="visually-hidden"> on Plain Reasons against Joining the Church of Rome</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1901">
+      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="1" data-collections="spain-and-the-spanish-conquest" data-year="1901" data-audiobook="false">
         <a class="cover-link" href="books/lowery.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lowery.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lowery.html">The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</a></h2>
@@ -890,8 +848,7 @@
           <p class="card-feedback"><a href="?book=lowery#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Spanish Settlements within the Present Limits of the United States, Vol. I: 1513–1561</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1905">
+      <article class="card" data-added="2026-12-16" data-category="history" data-author="Lowery, Woodbury" data-work="Spanish Settlements within the Present Limits of the United States" data-volume="2" data-collections="spain-and-the-spanish-conquest" data-year="1905" data-audiobook="false">
         <a class="cover-link" href="books/lowery2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/lowery2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/lowery2.html">The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</a></h2>
@@ -900,15 +857,14 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/spanishsettlemen00lowe" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Lowery’s second volume covers the struggle for Florida from 1562 to 1574: the Huguenot colonies of Ribaut and Laudonnière, the founding of St. Augustine and the destruction of Fort Caroline by Menéndez de Avilés. It then follows the Spanish colony through Pardo’s expeditions, the Jesuit missions in Guale and Virginia, and Gourgues’s revenge, with documentary appendices.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-II.pdf" aria-label="Download The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574 as PDF 9.1 MB">PDF <span class="file-size">9.1 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-II.epub" aria-label="Download The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574 as EPUB 4.3 MB">EPUB <span class="file-size">4.3 MB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-II.pdf" aria-label="Download The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574 as PDF 9.4 MB">PDF <span class="file-size">9.4 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Lowery-The-Spanish-Settlements-Vol-II.epub" aria-label="Download The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574 as EPUB 4.6 MB">EPUB <span class="file-size">4.6 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/lowery2.html">Read summary<span class="visually-hidden"> of The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</span></a></p>
           <p class="card-feedback"><a href="?book=lowery2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Spanish Settlements within the Present Limits of the United States, Vol. II: Florida, 1562–1574</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Majlisi, Muhammad Baqir" data-work="Life and Religion of Mohammed" data-volume="0" data-collections="islam-and-the-quran" data-year="1850">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Majlisi, Muhammad Baqir" data-work="Life and Religion of Mohammed" data-volume="0" data-collections="islam-and-the-quran" data-year="1850" data-audiobook="false">
         <a class="cover-link" href="books/majlisi.html" tabindex="-1" aria-hidden="true"><img src="images/covers/majlisi.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/majlisi.html">The Life and Religion of Mohammed</a></h2>
@@ -924,8 +880,7 @@
           <p class="card-feedback"><a href="?book=majlisi#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Life and Religion of Mohammed</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Martin, Edward James" data-work="History of the Iconoclastic Controversy" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1930">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Martin, Edward James" data-work="History of the Iconoclastic Controversy" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1930" data-audiobook="false">
         <a class="cover-link" href="books/martinicono.html" tabindex="-1" aria-hidden="true"><img src="images/covers/martinicono.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/martinicono.html">A History of the Iconoclastic Controversy</a></h2>
@@ -934,16 +889,15 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/historyoficonocl0000mart" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for A History of the Iconoclastic Controversy</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Martin’s scholarly history of the Byzantine controversy over images, from its outbreak under Leo III through the two iconoclastic periods, the theology of both sides, the restoration of icons in 843, and the Frankish reactions under Charlemagne and Claudius of Turin. The annotated edition adds editor’s notes, a glossary and the index.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.pdf" aria-label="Download A History of the Iconoclastic Controversy as PDF 6.7 MB">PDF <span class="file-size">6.7 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.epub" aria-label="Download A History of the Iconoclastic Controversy as EPUB 2.9 MB">EPUB <span class="file-size">2.9 MB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.pdf" aria-label="Download A History of the Iconoclastic Controversy as PDF 7.4 MB">PDF <span class="file-size">7.4 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Martin-A-History-of-the-Iconoclastic-Controversy.epub" aria-label="Download A History of the Iconoclastic Controversy as EPUB 3.0 MB">EPUB <span class="file-size">3.0 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/martinicono.html">Read summary<span class="visually-hidden"> of A History of the Iconoclastic Controversy</span></a></p>
           <p class="card-feedback"><a href="?book=martinicono#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of the Iconoclastic Controversy</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Mcrie, Thomas" data-work="Reformation in Italy in the Sixteenth Century" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1827">
-        <a class="cover-link" href="books/mcrie.html" tabindex="-1" aria-hidden="true"><img src="images/covers/mcrie.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Mcrie, Thomas" data-work="Reformation in Italy in the Sixteenth Century" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1827" data-audiobook="false">
+        <a class="cover-link" href="books/mcrie.html" tabindex="-1" aria-hidden="true"><img src="images/covers/mcrie.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/mcrie.html">The Reformation in Italy in the Sixteenth Century</a></h2>
           <p class="card-author">Thomas M’Crie</p>
@@ -958,8 +912,7 @@
           <p class="card-feedback"><a href="?book=mcrie#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Reformation in Italy in the Sixteenth Century</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Monk, Maria" data-work="Awful Disclosures and Six Months in a Convent" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1836">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Monk, Maria" data-work="Awful Disclosures and Six Months in a Convent" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1836" data-audiobook="false">
         <a class="cover-link" href="books/monk.html" tabindex="-1" aria-hidden="true"><img src="images/covers/monk.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/monk.html">Awful Disclosures and Six Months in a Convent</a></h2>
@@ -975,8 +928,7 @@
           <p class="card-feedback"><a href="?book=monk#feedback">Report a typo or send feedback<span class="visually-hidden"> on Awful Disclosures and Six Months in a Convent</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Muir, William" data-work="Life of Mahomet from Original Sources" data-volume="0" data-collections="islam-and-the-quran" data-year="1894">
+      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Muir, William" data-work="Life of Mahomet from Original Sources" data-volume="0" data-collections="islam-and-the-quran" data-year="1894" data-audiobook="false">
         <a class="cover-link" href="books/muir.html" tabindex="-1" aria-hidden="true"><img src="images/covers/muir.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/muir.html">The Life of Mahomet from Original Sources</a></h2>
@@ -985,16 +937,15 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/lifeofmahometfro00muir" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for The Life of Mahomet from Original Sources</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Sir William Muir’s life of Muhammad, drawn from the early sources. It opens with an essay on the Coran and Tradition as sources, then surveys Arabia and Mecca before Mahomet and follows his life from his birth in A.D. 570 to his death in 632, ending with a chapter on his person and character. This one-volume edition keeps the author’s marginal notes as side-notes, the map of Arabia, the plans of Mecca and Medina, the supplements on the Coran and the index.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.pdf" aria-label="Download The Life of Mahomet from Original Sources as PDF 11.2 MB">PDF <span class="file-size">11.2 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.epub" aria-label="Download The Life of Mahomet from Original Sources as EPUB 5.4 MB">EPUB <span class="file-size">5.4 MB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.pdf" aria-label="Download The Life of Mahomet from Original Sources as PDF 17.5 MB">PDF <span class="file-size">17.5 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Muir-The-Life-of-Mahomet.epub" aria-label="Download The Life of Mahomet from Original Sources as EPUB 11.5 MB">EPUB <span class="file-size">11.5 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/muir.html">Read summary<span class="visually-hidden"> of The Life of Mahomet from Original Sources</span></a></p>
           <p class="card-feedback"><a href="?book=muir#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Life of Mahomet from Original Sources</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Murray, Nicholas" data-work="Letters to the Right Rev. John Hughes" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1855">
-        <a class="cover-link" href="books/murray.html" tabindex="-1" aria-hidden="true"><img src="images/covers/murray.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Murray, Nicholas" data-work="Letters to the Right Rev. John Hughes" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1855" data-audiobook="false">
+        <a class="cover-link" href="books/murray.html" tabindex="-1" aria-hidden="true"><img src="images/covers/murray.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/murray.html">Letters to the Right Rev. John Hughes</a></h2>
           <p class="card-author">Nicholas Murray (“Kirwan”)</p>
@@ -1009,8 +960,7 @@
           <p class="card-feedback"><a href="?book=murray#feedback">Report a typo or send feedback<span class="visually-hidden"> on Letters to the Right Rev. John Hughes</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Murray, Nicholas" data-work="Romanism at Home" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1852">
+      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Murray, Nicholas" data-work="Romanism at Home" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1852" data-audiobook="false">
         <a class="cover-link" href="books/murrayhome.html" tabindex="-1" aria-hidden="true"><img src="images/covers/murrayhome.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/murrayhome.html">Romanism at Home: Letters to the Hon. Roger B. Taney</a></h2>
@@ -1026,8 +976,7 @@
           <p class="card-feedback"><a href="?book=murrayhome#feedback">Report a typo or send feedback<span class="visually-hidden"> on Romanism at Home: Letters to the Hon. Roger B. Taney</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="theology" data-author="Peck, T. E." data-work="Notes on Ecclesiology" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1892">
+      <article class="card" data-added="2026-12-13" data-category="theology" data-author="Peck, T. E." data-work="Notes on Ecclesiology" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1892" data-audiobook="false">
         <a class="cover-link" href="books/peck.html" tabindex="-1" aria-hidden="true"><img src="images/covers/peck.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/peck.html">Notes on Ecclesiology</a></h2>
@@ -1043,8 +992,7 @@
           <p class="card-feedback"><a href="?book=peck#feedback">Report a typo or send feedback<span class="visually-hidden"> on Notes on Ecclesiology</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="1" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1888">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="1" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1888" data-audiobook="false">
         <a class="cover-link" href="books/platina1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/platina1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/platina1.html">The Lives of the Popes, Vol. I</a></h2>
@@ -1060,8 +1008,7 @@
           <p class="card-feedback"><a href="?book=platina1#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Lives of the Popes, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="2" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1888">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Platina, Bartolomeo" data-work="Lives of the Popes" data-volume="2" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1888" data-audiobook="false">
         <a class="cover-link" href="books/platina2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/platina2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/platina2.html">The Lives of the Popes, Vol. II</a></h2>
@@ -1077,9 +1024,8 @@
           <p class="card-feedback"><a href="?book=platina2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Lives of the Popes, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Prime, E. D. G." data-work="Forty Years in the Turkish Empire" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1876">
-        <a class="cover-link" href="books/goodell.html" tabindex="-1" aria-hidden="true"><img src="images/covers/goodell.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Prime, E. D. G." data-work="Forty Years in the Turkish Empire" data-volume="0" data-collections="protestant-missions-to-the-eastern-churches" data-year="1876" data-audiobook="false">
+        <a class="cover-link" href="books/goodell.html" tabindex="-1" aria-hidden="true"><img src="images/covers/goodell.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/goodell.html">Forty Years in the Turkish Empire</a></h2>
           <p class="card-author">E. D. G. Prime</p>
@@ -1094,8 +1040,7 @@
           <p class="card-feedback"><a href="?book=goodell#feedback">Report a typo or send feedback<span class="visually-hidden"> on Forty Years in the Turkish Empire</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Rycaut, Paul" data-work="Continuation of the Lives of the Popes" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1685">
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Rycaut, Paul" data-work="Continuation of the Lives of the Popes" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1685" data-audiobook="false">
         <a class="cover-link" href="books/rycaut.html" tabindex="-1" aria-hidden="true"><img src="images/covers/rycaut.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/rycaut.html">A Continuation of the Lives of the Popes</a></h2>
@@ -1112,9 +1057,8 @@
           <p class="card-feedback"><a href="?book=rycaut#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Continuation of the Lives of the Popes</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Schaff, David S." data-work="Our Fathers’ Faith and Ours" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1928">
-        <a class="cover-link" href="books/schaff.html" tabindex="-1" aria-hidden="true"><img src="images/covers/schaff.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Schaff, David S." data-work="Our Fathers’ Faith and Ours" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1928" data-audiobook="false">
+        <a class="cover-link" href="books/schaff.html" tabindex="-1" aria-hidden="true"><img src="images/covers/schaff.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/schaff.html">Our Fathers’ Faith and Ours</a></h2>
           <p class="card-author">David S. Schaff</p>
@@ -1129,8 +1073,7 @@
           <p class="card-feedback"><a href="?book=schaff#feedback">Report a typo or send feedback<span class="visually-hidden"> on Our Fathers’ Faith and Ours</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-18" data-category="church-history" data-author="Schulte, John" data-work="Roman Catholicism, Old and New" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1877">
+      <article class="card" data-added="2026-12-18" data-category="church-history" data-author="Schulte, John" data-work="Roman Catholicism, Old and New" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1877" data-audiobook="false">
         <a class="cover-link" href="books/schulte.html" tabindex="-1" aria-hidden="true"><img src="images/covers/schulte.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/schulte.html">Roman Catholicism, Old and New, from the Standpoint of the Infallibility Doctrine</a></h2>
@@ -1146,8 +1089,7 @@
           <p class="card-feedback"><a href="?book=schulte#feedback">Report a typo or send feedback<span class="visually-hidden"> on Roman Catholicism, Old and New, from the Standpoint of the Infallibility Doctrine</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Seymour, M. Hobart" data-work="Evenings with the Romanists" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1856">
+      <article class="card" data-added="2026-12-11" data-category="theology" data-author="Seymour, M. Hobart" data-work="Evenings with the Romanists" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1856" data-audiobook="false">
         <a class="cover-link" href="books/seymourevenings.html" tabindex="-1" aria-hidden="true"><img src="images/covers/seymourevenings.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/seymourevenings.html">Evenings with the Romanists</a></h2>
@@ -1163,13 +1105,12 @@
           <p class="card-feedback"><a href="?book=seymourevenings#feedback">Report a typo or send feedback<span class="visually-hidden"> on Evenings with the Romanists</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Seymour, M. Hobart" data-work="Mornings among the Jesuits at Rome" data-volume="0" data-collections="the-jesuits" data-year="1850">
-        <a class="cover-link" href="books/seymour.html" tabindex="-1" aria-hidden="true"><img src="images/covers/seymour.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Seymour, M. Hobart" data-work="Mornings among the Jesuits at Rome" data-volume="0" data-collections="the-jesuits" data-year="1850" data-audiobook="true">
+        <a class="cover-link" href="books/seymour.html" tabindex="-1" aria-hidden="true"><img src="images/covers/seymour.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/seymour.html">Mornings among the Jesuits at Rome</a></h2>
           <p class="card-author">M. Hobart Seymour</p>
-          <p class="card-meta">Church History · 1850</p>
+          <p class="card-meta">Church History · 1850 <span class="audio-badge">Audiobook</span></p>
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/morningsamongjes00seym_1" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for Mornings among the Jesuits at Rome</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Being Notes of Conversations held with certain Jesuits on the Subject of Religion in the City of Rome.</p>
           <div class="downloads">
@@ -1180,8 +1121,7 @@
           <p class="card-feedback"><a href="?book=seymour#feedback">Report a typo or send feedback<span class="visually-hidden"> on Mornings among the Jesuits at Rome</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Smyth, Thomas" data-work="Prelatical Doctrine of Apostolical Succession Examined" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1841">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Smyth, Thomas" data-work="Prelatical Doctrine of Apostolical Succession Examined" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1841" data-audiobook="false">
         <a class="cover-link" href="books/smyth.html" tabindex="-1" aria-hidden="true"><img src="images/covers/smyth.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/smyth.html">The Prelatical Doctrine of Apostolical Succession Examined</a></h2>
@@ -1197,8 +1137,7 @@
           <p class="card-feedback"><a href="?book=smyth#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Prelatical Doctrine of Apostolical Succession Examined</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Thompson, Richard Wigginton" data-work="Papacy and the Civil Power" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1876">
+      <article class="card" data-added="2026-12-13" data-category="church-history" data-author="Thompson, Richard Wigginton" data-work="Papacy and the Civil Power" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1876" data-audiobook="false">
         <a class="cover-link" href="books/thompson.html" tabindex="-1" aria-hidden="true"><img src="images/covers/thompson.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/thompson.html">The Papacy and the Civil Power</a></h2>
@@ -1207,15 +1146,14 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/papacycivilpower00thomuoft" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for The Papacy and the Civil Power</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Thompson, later U.S. Secretary of the Navy, argues that the papacy claims political as well as spiritual power, and that papal infallibility and the Syllabus of Pius IX threaten civil government, including in the United States. In 23 chapters he covers the temporal power, the False Decretals, persecution, and Church and State, and adds appendices with the bishop’s oath, the Encyclical and the Syllabus.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.pdf" aria-label="Download The Papacy and the Civil Power as PDF 5.7 MB">PDF <span class="file-size">5.7 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.epub" aria-label="Download The Papacy and the Civil Power as EPUB 837 KB">EPUB <span class="file-size">837 KB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.pdf" aria-label="Download The Papacy and the Civil Power as PDF 5.6 MB">PDF <span class="file-size">5.6 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thompson-The-Papacy-and-the-Civil-Power.epub" aria-label="Download The Papacy and the Civil Power as EPUB 857 KB">EPUB <span class="file-size">857 KB</span></a>
           </div>
           <p class="card-summary"><a href="books/thompson.html">Read summary<span class="visually-hidden"> of The Papacy and the Civil Power</span></a></p>
           <p class="card-feedback"><a href="?book=thompson#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Papacy and the Civil Power</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Thornton, John Wingate" data-work="Pulpit of the American Revolution" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1860">
+      <article class="card" data-added="2026-12-15" data-category="church-history" data-author="Thornton, John Wingate" data-work="Pulpit of the American Revolution" data-volume="0" data-collections="church-history-and-the-papacy" data-year="1860" data-audiobook="false">
         <a class="cover-link" href="books/thornton.html" tabindex="-1" aria-hidden="true"><img src="images/covers/thornton.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/thornton.html">The Pulpit of the American Revolution</a></h2>
@@ -1224,15 +1162,14 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/pulpitofamerican00thor" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for The Pulpit of the American Revolution</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Thornton’s 1860 anthology gathers nine landmark sermons of the Revolutionary era, from Jonathan Mayhew’s 1750 Discourse Concerning Unlimited Submission to Ezra Stiles’s 1783 election sermon. A historical introduction, a prefatory note to each discourse and extensive notes show how the colonial pulpit shaped the political ideas behind American independence.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.pdf" aria-label="Download The Pulpit of the American Revolution as PDF 7.8 MB">PDF <span class="file-size">7.8 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.epub" aria-label="Download The Pulpit of the American Revolution as EPUB 4.6 MB">EPUB <span class="file-size">4.6 MB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.pdf" aria-label="Download The Pulpit of the American Revolution as PDF 8.2 MB">PDF <span class="file-size">8.2 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Thornton-The-Pulpit-of-the-American-Revolution.epub" aria-label="Download The Pulpit of the American Revolution as EPUB 4.9 MB">EPUB <span class="file-size">4.9 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/thornton.html">Read summary<span class="visually-hidden"> of The Pulpit of the American Revolution</span></a></p>
           <p class="card-feedback"><a href="?book=thornton#feedback">Report a typo or send feedback<span class="visually-hidden"> on The Pulpit of the American Revolution</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-17" data-category="church-history" data-author="Van Dyke, Joseph S." data-work="Popery: The Foe of the Church and of the Republic" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1871">
+      <article class="card" data-added="2026-12-17" data-category="church-history" data-author="Van Dyke, Joseph S." data-work="Popery: The Foe of the Church and of the Republic" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1871" data-audiobook="false">
         <a class="cover-link" href="books/vandyke.html" tabindex="-1" aria-hidden="true"><img src="images/covers/vandyke.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/vandyke.html">Popery: The Foe of the Church and of the Republic</a></h2>
@@ -1241,16 +1178,15 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/poperyfoeofchurc00vand" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for Popery: The Foe of the Church and of the Republic</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Joseph S. Van Dyke’s 1871 polemic against the Roman Catholic Church as the enemy both of the true church and of American republican liberty, written right after the Vatican Council of 1870 declared papal infallibility. Across three parts, it examines papal supremacy, infallibility, the confessional, the Inquisition, and Catholic political influence in the United States. This newly typeset edition preserves the original summary contents, all sixteen engraved plates, and the author’s footnotes.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.pdf" aria-label="Download Popery: The Foe of the Church and of the Republic as PDF 28.1 MB">PDF <span class="file-size">28.1 MB</span></a>
-            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.epub" aria-label="Download Popery: The Foe of the Church and of the Republic as EPUB 27.2 MB">EPUB <span class="file-size">27.2 MB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.pdf" aria-label="Download Popery: The Foe of the Church and of the Republic as PDF 7.9 MB">PDF <span class="file-size">7.9 MB</span></a>
+            <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.epub" aria-label="Download Popery: The Foe of the Church and of the Republic as EPUB 7.1 MB">EPUB <span class="file-size">7.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/vandyke.html">Read summary<span class="visually-hidden"> of Popery: The Foe of the Church and of the Republic</span></a></p>
           <p class="card-feedback"><a href="?book=vandyke#feedback">Report a typo or send feedback<span class="visually-hidden"> on Popery: The Foe of the Church and of the Republic</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Watchman" data-work="History of Popery" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1834">
-        <a class="cover-link" href="books/popery.html" tabindex="-1" aria-hidden="true"><img src="images/covers/popery.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="church-history" data-author="Watchman" data-work="History of Popery" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy church-history-and-the-papacy" data-year="1834" data-audiobook="false">
+        <a class="cover-link" href="books/popery.html" tabindex="-1" aria-hidden="true"><img src="images/covers/popery.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/popery.html">A History of Popery</a></h2>
           <p class="card-author">A Watchman</p>
@@ -1265,8 +1201,7 @@
           <p class="card-feedback"><a href="?book=popery#feedback">Report a typo or send feedback<span class="visually-hidden"> on A History of Popery</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Second" data-volume="0" data-collections="spain-and-the-spanish-conquest the-inquisition" data-year="1818">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Second" data-volume="0" data-collections="spain-and-the-spanish-conquest the-inquisition" data-year="1818" data-audiobook="false">
         <a class="cover-link" href="books/watsonphilip2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/watsonphilip2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/watsonphilip2.html">The History of the Reign of Philip the Second, King of Spain</a></h2>
@@ -1275,21 +1210,20 @@
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/historyofreignof00watsuoft" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for The History of the Reign of Philip the Second, King of Spain</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">The Scottish historian Robert Watson’s classic narrative of Philip II’s reign, written as a sequel to Robertson’s Charles V. It covers the Revolt of the Netherlands, William of Orange, Lepanto, the Inquisition and the Armada, from a Protestant point of view, and ends with an abstract of William of Orange’s Apology.</p>
           <div class="downloads">
-            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Second.pdf" aria-label="Download The History of the Reign of Philip the Second, King of Spain as PDF 3.3 MB">PDF <span class="file-size">3.3 MB</span></a>
+            <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Second.pdf" aria-label="Download The History of the Reign of Philip the Second, King of Spain as PDF 3.8 MB">PDF <span class="file-size">3.8 MB</span></a>
             <a class="btn btn-epub" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Second.epub" aria-label="Download The History of the Reign of Philip the Second, King of Spain as EPUB 2.1 MB">EPUB <span class="file-size">2.1 MB</span></a>
           </div>
           <p class="card-summary"><a href="books/watsonphilip2.html">Read summary<span class="visually-hidden"> of The History of the Reign of Philip the Second, King of Spain</span></a></p>
           <p class="card-feedback"><a href="?book=watsonphilip2#feedback">Report a typo or send feedback<span class="visually-hidden"> on The History of the Reign of Philip the Second, King of Spain</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Third" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1792">
+      <article class="card" data-added="2026-12-11" data-category="history" data-author="Watson, Robert" data-work="History of the Reign of Philip the Third" data-volume="0" data-collections="spain-and-the-spanish-conquest" data-year="1792" data-audiobook="false">
         <a class="cover-link" href="books/watsonphilip3.html" tabindex="-1" aria-hidden="true"><img src="images/covers/watsonphilip3.jpg" alt="" width="480" height="720" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/watsonphilip3.html">The History of the Reign of Philip the Third, King of Spain</a></h2>
           <p class="card-author">Robert Watson, completed by William Thomson</p>
           <p class="card-meta">History · 1792</p>
-          <p class="card-sources"><span>Source: <a href="https://archive.org/details/historyofreignof01watsiala" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for The History of the Reign of Philip the Third, King of Spain, Volume I</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/historyofreignof02watsiala" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for The History of the Reign of Philip the Third, King of Spain, Volume II</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
+          <p class="card-sources"><span>Source: <a href="https://archive.org/details/historyofreignof01watsiala" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. I<span class="visually-hidden"> source for The History of the Reign of Philip the Third, King of Spain</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://archive.org/details/historyofreignof02watsiala" target="_blank" rel="noopener noreferrer">Internet Archive, Vol. II<span class="visually-hidden"> source for The History of the Reign of Philip the Third, King of Spain</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">Robert Watson’s History of the Reign of Philip the Third, King of Spain, finished after his death by William Thomson, follows Spain from 1598 to 1621. It covers the long war and the Twelve Years’ Truce with the Dutch, the expulsion of the Moriscos, and the duke of Lerma’s rule. This edition keeps the original margin dates and notes, the Appendix of documents on the 1604 Anglo-Spanish peace conference, and the Index.</p>
           <div class="downloads">
             <a class="btn btn-pdf" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Watson-History-of-the-Reign-of-Philip-the-Third.pdf" aria-label="Download The History of the Reign of Philip the Third, King of Spain as PDF 2.6 MB">PDF <span class="file-size">2.6 MB</span></a>
@@ -1299,9 +1233,8 @@
           <p class="card-feedback"><a href="?book=watsonphilip3#feedback">Report a typo or send feedback<span class="visually-hidden"> on The History of the Reign of Philip the Third, King of Spain</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="1" data-collections="islam-and-the-quran" data-year="1882">
-        <a class="cover-link" href="books/wherry1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/wherry1.jpg" alt="" width="480" height="768"></a>
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="1" data-collections="islam-and-the-quran" data-year="1882" data-audiobook="false">
+        <a class="cover-link" href="books/wherry1.html" tabindex="-1" aria-hidden="true"><img src="images/covers/wherry1.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry1.html">A Comprehensive Commentary on the Qurán, Vol. I</a></h2>
           <p class="card-author">E. M. Wherry</p>
@@ -1317,8 +1250,7 @@
           <p class="card-feedback"><a href="?book=wherry1#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. I</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="2" data-collections="islam-and-the-quran" data-year="1884">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="2" data-collections="islam-and-the-quran" data-year="1884" data-audiobook="false">
         <a class="cover-link" href="books/wherry2.html" tabindex="-1" aria-hidden="true"><img src="images/covers/wherry2.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry2.html">A Comprehensive Commentary on the Qurán, Vol. II</a></h2>
@@ -1334,8 +1266,7 @@
           <p class="card-feedback"><a href="?book=wherry2#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. II</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="3" data-collections="islam-and-the-quran" data-year="1885">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="3" data-collections="islam-and-the-quran" data-year="1885" data-audiobook="false">
         <a class="cover-link" href="books/wherry3.html" tabindex="-1" aria-hidden="true"><img src="images/covers/wherry3.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry3.html">A Comprehensive Commentary on the Qurán, Vol. III</a></h2>
@@ -1352,8 +1283,7 @@
           <p class="card-feedback"><a href="?book=wherry3#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. III</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="4" data-collections="islam-and-the-quran" data-year="1886">
+      <article class="card" data-added="2026-11-28" data-category="theology" data-author="Wherry, E. M." data-work="Comprehensive Commentary on the Qurán" data-volume="4" data-collections="islam-and-the-quran" data-year="1886" data-audiobook="false">
         <a class="cover-link" href="books/wherry4.html" tabindex="-1" aria-hidden="true"><img src="images/covers/wherry4.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wherry4.html">A Comprehensive Commentary on the Qurán, Vol. IV</a></h2>
@@ -1369,13 +1299,12 @@
           <p class="card-feedback"><a href="?book=wherry4#feedback">Report a typo or send feedback<span class="visually-hidden"> on A Comprehensive Commentary on the Qurán, Vol. IV</span></a></p>
         </div>
       </article>
-
-      <article class="card" data-added="2026-11-28" data-category="fiction" data-author="Wright, Julia McNair" data-work="Priest and Nun" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1870">
+      <article class="card" data-added="2026-11-28" data-category="fiction" data-author="Wright, Julia McNair" data-work="Priest and Nun" data-volume="0" data-collections="roman-catholicism-and-reformation-controversy" data-year="1870" data-audiobook="true">
         <a class="cover-link" href="books/wright.html" tabindex="-1" aria-hidden="true"><img src="images/covers/wright.jpg" alt="" width="480" height="768" loading="lazy"></a>
         <div class="card-body">
           <h2 class="card-title"><a href="books/wright.html">Priest and Nun</a></h2>
           <p class="card-author">Julia McNair Wright</p>
-          <p class="card-meta">Fiction · 1870</p>
+          <p class="card-meta">Fiction · 1870 <span class="audio-badge">Audiobook</span></p>
           <p class="card-sources"><span>Source: <a href="https://archive.org/details/priestnun00wrig" target="_blank" rel="noopener noreferrer">Internet Archive<span class="visually-hidden"> source for Priest and Nun</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></p>
           <p class="card-desc">A novel of convent and parish life in nineteenth-century America, published by the Western Tract Society of Cincinnati in 1870. Complete annotated edition with both volumes in one.</p>
           <div class="downloads">
@@ -1386,7 +1315,6 @@
           <p class="card-feedback"><a href="?book=wright#feedback">Report a typo or send feedback<span class="visually-hidden"> on Priest and Nun</span></a></p>
         </div>
       </article>
-
     </div>
     <div class="empty-state" id="empty-state" hidden>
       <p class="empty-state-title">No books found</p>
@@ -1394,7 +1322,6 @@
       <button class="filter-btn empty-clear" type="button" id="clear-filters">Clear filters</button>
     </div>
   </main>
-
 
   <section class="updates" id="updates" aria-labelledby="updates-heading">
     <div class="wrap">
@@ -1439,21 +1366,21 @@
             <option value="chapman">A History of Spain (Charles E. Chapman, 1918)</option>
             <option value="chiniquy">Fifty Years in the Church of Rome (Charles Chiniquy, 1886)</option>
             <option value="chiniquypriest">The Priest, the Woman and the Confessional (Charles Chiniquy, 1887)</option>
-            <option value="bernal1">The True History of the Conquest of New Spain, Vol. I (Bernal Díaz del Castillo, 1908)</option>
-            <option value="bernal2">The True History of the Conquest of New Spain, Vol. II (Bernal Díaz del Castillo, 1910)</option>
             <option value="dorchester">Christianity in the United States from the First Settlement Down to the Present Time (Daniel Dorchester, D.D., 1888)</option>
             <option value="dwightturkey">Christianity in Turkey (H. G. O. Dwight, 1854)</option>
             <option value="dwightrevived">Christianity Revived in the East (H. G. O. Dwight, 1850)</option>
+            <option value="bernal1">The True History of the Conquest of New Spain, Vol. I (Bernal Díaz del Castillo, 1908)</option>
+            <option value="bernal2">The True History of the Conquest of New Spain, Vol. II (Bernal Díaz del Castillo, 1910)</option>
             <option value="edgar">The Variations of Popery (Samuel Edgar, 1831)</option>
             <option value="elliott">Delineation of Roman Catholicism (Charles Elliott, 1842)</option>
             <option value="faber">The Difficulties of Romanism in Respect to Evidence (George Stanley Faber, 1853)</option>
             <option value="gavazzi">The Lectures Complete of Father Gavazzi, as Delivered in New York (Alessandro Gavazzi, 1854)</option>
-            <option value="gayer">Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason (Arthur Edward Gayer, 1877)</option>
+            <option value="gayer">Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason (Arthur Edward Gayer, Esq., Q.C., LL.D., 1877)</option>
             <option value="giustiniani">Papal Rome As It Is, by a Roman (L. Giustiniani, 1843)</option>
             <option value="guericke">A Manual of Church History (Henry E. F. Guericke, 1870)</option>
+            <option value="headley">Letters from Italy (J. T. Headley, 1853)</option>
             <option value="hoensbroech1">Fourteen Years a Jesuit, Vol. I (Count Paul von Hoensbroech, 1911)</option>
             <option value="hoensbroech2">Fourteen Years a Jesuit, Vol. II (Count Paul von Hoensbroech, 1911)</option>
-            <option value="headley">Letters from Italy (J. T. Headley, 1853)</option>
             <option value="hopkins">The Church of Rome in Her Primitive Purity (John Henry Hopkins, 1837)</option>
             <option value="hume">The Spanish People (Martin A. S. Hume, 1901)</option>
             <option value="irving">A Chronicle of the Conquest of Granada (Washington Irving, 1850)</option>
@@ -1482,7 +1409,7 @@
             <option value="goodell">Forty Years in the Turkish Empire (E. D. G. Prime, 1876)</option>
             <option value="rycaut">A Continuation of the Lives of the Popes (Paul Rycaut, 1685)</option>
             <option value="schaff">Our Fathers’ Faith and Ours (David S. Schaff, 1928)</option>
-            <option value="schulte">Roman Catholicism, Old and New, from the Standpoint of the Infallibility Doctrine (John Schulte, 1877)</option>
+            <option value="schulte">Roman Catholicism, Old and New, from the Standpoint of the Infallibility Doctrine (John Schulte, D.D., Ph.D., 1877)</option>
             <option value="seymourevenings">Evenings with the Romanists (M. Hobart Seymour, 1856)</option>
             <option value="seymour">Mornings among the Jesuits at Rome (M. Hobart Seymour, 1850)</option>
             <option value="smyth">The Prelatical Doctrine of Apostolical Succession Examined (Thomas Smyth, 1841)</option>
@@ -1526,11 +1453,12 @@
         <a href="index.html">Library</a>
         <a href="about.html">About</a>
         <a href="index.html#feedback">Feedback</a>
-        <a href="https://librecounter.org/referer/show" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url">Visitor stats<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="feed.xml">RSS</a>
+        <a href="opds.xml">OPDS</a>
       </nav>
       <p>The original texts on this site are in the public domain.</p>
       <p class="small">Freshly typeset editions in book-style 6×9 PDF and EPUB.</p>
-      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerPolicy="unsafe-url" width="0" height="0" alt="">
+      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerpolicy="unsafe-url" width="0" height="0" alt="" aria-hidden="true">
     </div>
   </footer>
 
@@ -1588,7 +1516,7 @@
       var activeCollection = "";
       var collectionAliases = { "church-history": "church-history-and-the-papacy" };
       var announceCount = false;
-      var categoryNames = { all: "All", theology: "Theology", "church-history": "Church History", history: "History", fiction: "Fiction" };
+      var categoryNames = { all: "All", theology: "Theology", "church-history": "Church History", history: "History", fiction: "Fiction", audiobooks: "Audiobooks" };
 
       function readCategory() {
         var c = new URLSearchParams(window.location.search).get("category") || "";
@@ -1604,7 +1532,6 @@
         });
       }
 
-      // Keep the category in the address, the way collections already are.
       function writeCategoryToUrl() {
         if (!(window.history && history.pushState)) return;
         var url = new URL(window.location.href);
@@ -1639,6 +1566,27 @@
         return card.__searchText;
       }
 
+      var searchForm = document.getElementById("library-search");
+      var searchInput = document.getElementById("book-search");
+      var searchQuery = "";
+      var searchWords = [];
+
+      function readQuery() {
+        return (new URLSearchParams(window.location.search).get("q") || "").trim();
+      }
+
+      function setSearch(q, push) {
+        searchQuery = String(q || "").trim();
+        var folded = foldText(searchQuery);
+        searchWords = folded ? folded.split(/\s+/) : [];
+        if (searchInput && searchInput.value !== searchQuery) searchInput.value = searchQuery;
+        if (push && window.history && history.replaceState) {
+          var url = new URL(window.location.href);
+          if (searchQuery) url.searchParams.set("q", searchQuery); else url.searchParams.delete("q");
+          history.replaceState({ collection: activeCollection, category: activeFilter }, "", url.pathname + url.search + url.hash);
+        }
+      }
+
       function matchesSearch(card) {
         if (!searchWords.length) return true;
         var text = cardSearchText(card);
@@ -1648,10 +1596,16 @@
         return true;
       }
 
+      function matchesCategory(card) {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "audiobooks") return card.getAttribute("data-audiobook") === "true";
+        return card.getAttribute("data-category") === activeFilter;
+      }
+
       function applyFilter() {
         var shown = 0;
         cards().forEach(function (card) {
-          var show = (activeFilter === "all" || card.getAttribute("data-category") === activeFilter) && inCollection(card, activeCollection) && matchesSearch(card);
+          var show = matchesCategory(card) && inCollection(card, activeCollection) && matchesSearch(card);
           card.style.display = show ? "" : "none";
           if (show) shown++;
         });
@@ -1665,16 +1619,16 @@
         updateRecent();
         if (status && searchWords.length) {
           var nounS = shown === 1 ? " book" : " books";
-          status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
+          status.textContent = shown + nounS + (shown === 1 ? " matches “" : " match “") + searchQuery + "”" +
             (activeCollection ? " in " + collectionNames[activeCollection] : "") +
-            (activeFilter !== "all" ? " in the selected category" : "");
+            (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "");
         } else if (status) {
           var noun = shown === 1 ? " book" : " books";
           if (activeCollection) {
-            status.textContent = "Collection: " + collectionNames[activeCollection] + " \u2014 " + shown + noun +
-              (activeFilter !== "all" ? " in the selected category" : "");
+            status.textContent = "Collection: " + collectionNames[activeCollection] + " — " + shown + noun +
+              (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "");
           } else if (announceCount) {
-            status.textContent = (activeFilter !== "all" ? "Category: " + categoryNames[activeFilter] + " \u2014 " : "") +
+            status.textContent = (activeFilter !== "all" ? categoryNames[activeFilter] + " — " : "") +
               shown + noun + " shown";
           } else {
             status.textContent = "";
@@ -1741,47 +1695,25 @@
             url.searchParams.delete("collection");
             url.searchParams.delete("category");
             url.searchParams.delete("q");
-            history.pushState({ collection: "" }, "", url.pathname + url.search + url.hash);
+            history.pushState({}, "", url.pathname + url.search + url.hash);
           }
           announceCount = true;
           applyFilter();
-          var allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-          if (allBtn) allBtn.focus();
         });
       }
 
-      var searchInput = document.getElementById("book-search");
-      var searchForm = document.getElementById("library-search");
-      var searchQuery = "";
-      var searchWords = [];
-
-      function readQuery() {
-        return (new URLSearchParams(window.location.search).get("q") || "").trim();
-      }
-
-      function setSearch(q, updateUrl) {
-        searchQuery = String(q || "").trim();
-        searchWords = foldText(searchQuery).split(/\s+/).filter(Boolean);
-        if (searchInput && searchInput.value.trim() !== searchQuery) searchInput.value = searchQuery;
-        if (searchQuery) announceCount = true;
-        if (updateUrl && window.history && history.replaceState) {
-          var url = new URL(window.location.href);
-          if (searchQuery) url.searchParams.set("q", searchQuery); else url.searchParams.delete("q");
-          history.replaceState(history.state, "", url.pathname + url.search + url.hash);
-        }
-      }
-
       if (searchForm) {
-        // With JavaScript, results filter live; don't reload the page on Enter.
         searchForm.addEventListener("submit", function (ev) {
           ev.preventDefault();
           setSearch(searchInput ? searchInput.value : "", true);
+          announceCount = true;
           applyFilter();
         });
       }
       if (searchInput) {
         searchInput.addEventListener("input", function () {
           setSearch(searchInput.value, true);
+          announceCount = true;
           applyFilter();
         });
       }
@@ -1789,11 +1721,8 @@
       activeCollection = readCollection();
       setSearch(readQuery(), false);
       setCategoryUI(readCategory());
-      // A category that comes from the address (direct ?category= load, reload,
-      // or returning from a book page) gets the same status line as a click.
-      if (activeFilter !== "all") announceCount = true;
+      if (activeFilter !== "all" || activeCollection || searchWords.length) announceCount = true;
       applyFilter();
-      restoreLibraryScroll();
 
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1811,7 +1740,6 @@
 
       if (sortSel) {
         sortSel.addEventListener("change", sortCards);
-        // Apply the default sort (the selected option) on page load.
         sortCards();
       }
 
@@ -1848,6 +1776,7 @@
         window.addEventListener("load", function () { go(); setTimeout(go, 60); });
         setTimeout(go, 250);
       }
+      restoreLibraryScroll();
 
       var sel = document.getElementById("feedback-book");
       var params = new URLSearchParams(window.location.search);
